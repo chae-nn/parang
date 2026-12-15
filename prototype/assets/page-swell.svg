@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_1" data-name="레이어 1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 419.53 595.28">
+  <defs>
+    <style>
+      .cls-1 {
+        stroke: rgba(104, 143, 169, .06);
+      }
+
+      .cls-1, .cls-2, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8, .cls-9, .cls-10, .cls-11, .cls-12, .cls-13, .cls-14, .cls-15, .cls-16, .cls-17, .cls-18, .cls-19, .cls-20, .cls-21, .cls-22, .cls-23, .cls-24, .cls-25, .cls-26, .cls-27, .cls-28, .cls-29, .cls-30, .cls-31, .cls-32, .cls-33, .cls-34, .cls-35, .cls-36, .cls-37, .cls-38 {
+        fill: none;
+      }
+
+      .cls-1, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-8, .cls-9, .cls-10, .cls-11, .cls-12, .cls-13, .cls-14, .cls-15, .cls-16, .cls-17, .cls-18, .cls-19, .cls-20, .cls-21, .cls-22, .cls-23, .cls-24, .cls-25, .cls-26, .cls-27, .cls-28, .cls-29, .cls-30, .cls-31, .cls-32, .cls-33, .cls-34, .cls-35, .cls-36, .cls-37, .cls-38 {
+        stroke-miterlimit: 11.34;
+      }
+
+      .cls-1, .cls-3, .cls-4, .cls-5, .cls-6, .cls-7, .cls-9, .cls-10, .cls-12, .cls-13, .cls-14, .cls-15, .cls-17, .cls-18, .cls-19, .cls-22, .cls-25, .cls-26, .cls-27, .cls-28, .cls-29, .cls-30, .cls-31, .cls-33, .cls-35, .cls-38 {
+        stroke-width: .54px;
+      }
+
+      .cls-3 {
+        stroke: rgba(104, 143, 169, .27);
+      }
+
+      .cls-4 {
+        stroke: rgba(104, 143, 169, .15);
+      }
+
+      .cls-39 {
+        fill: rgba(94, 126, 150, .72);
+      }
+
+      .cls-5 {
+        stroke: rgba(104, 143, 169, .21);
+      }
+
+      .cls-40 {
+        fill: rgba(110, 141, 164, .62);
+      }
+
+      .cls-6 {
+        stroke: rgba(104, 143, 169, .18);
+      }
+
+      .cls-7 {
+        stroke: rgba(104, 143, 169, .16);
+      }
+
+      .cls-8 {
+        stroke: rgba(104, 143, 169, .42);
+      }
+
+      .cls-8, .cls-11, .cls-16, .cls-20, .cls-21, .cls-23, .cls-24, .cls-32, .cls-34, .cls-36, .cls-37 {
+        stroke-width: .68px;
+      }
+
+      .cls-9 {
+        stroke: rgba(104, 143, 169, .28);
+      }
+
+      .cls-10 {
+        stroke: rgba(104, 143, 169, .24);
+      }
+
+      .cls-11 {
+        stroke: rgba(104, 143, 169, .37);
+      }
+
+      .cls-12 {
+        stroke: rgba(104, 143, 169, .22);
+      }
+
+      .cls-13 {
+        stroke: rgba(104, 143, 169, .11);
+      }
+
+      .cls-41 {
+        fill: url(#_무제_그라디언트);
+      }
+
+      .cls-42 {
+        fill: rgba(94, 125, 148, .76);
+      }
+
+      .cls-14 {
+        stroke: rgba(104, 143, 169, .3);
+      }
+
+      .cls-15 {
+        stroke: rgba(104, 143, 169, .31);
+      }
+
+      .cls-16 {
+        stroke: rgba(104, 143, 169, .36);
+      }
+
+      .cls-17 {
+        stroke: rgba(104, 143, 169, .07);
+      }
+
+      .cls-18 {
+        stroke: rgba(104, 143, 169, .12);
+      }
+
+      .cls-19 {
+        stroke: rgba(104, 143, 169, .09);
+      }
+
+      .cls-43 {
+        fill: url(#_무제_그라디언트_4);
+      }
+
+      .cls-44 {
+        fill: url(#_무제_그라디언트_5);
+      }
+
+      .cls-45 {
+        fill: url(#_무제_그라디언트_2);
+      }
+
+      .cls-46 {
+        fill: url(#_무제_그라디언트_3);
+      }
+
+      .cls-47 {
+        clip-path: url(#clippath-1);
+      }
+
+      .cls-20 {
+        stroke: rgba(104, 143, 169, .35);
+      }
+
+      .cls-21 {
+        stroke: rgba(104, 143, 169, .32);
+      }
+
+      .cls-22 {
+        stroke: rgba(104, 143, 169, .14);
+      }
+
+      .cls-23 {
+        stroke: rgba(104, 143, 169, .41);
+      }
+
+      .cls-24 {
+        stroke: rgba(104, 143, 169, .33);
+      }
+
+      .cls-48 {
+        fill: rgba(107, 139, 162, .72);
+      }
+
+      .cls-25 {
+        stroke: rgba(104, 143, 169, .29);
+      }
+
+      .cls-26 {
+        stroke: rgba(104, 143, 169, .1);
+      }
+
+      .cls-27 {
+        stroke: rgba(104, 143, 169, .13);
+      }
+
+      .cls-49 {
+        opacity: .8;
+      }
+
+      .cls-50 {
+        fill: rgba(74, 104, 127, .82);
+      }
+
+      .cls-28 {
+        stroke: rgba(104, 143, 169, .26);
+      }
+
+      .cls-51 {
+        fill: rgba(106, 137, 160, .65);
+      }
+
+      .cls-29 {
+        stroke: rgba(104, 143, 169, .25);
+      }
+
+      .cls-52 {
+        fill: rgba(122, 152, 174, .66);
+      }
+
+      .cls-53 {
+        fill: rgba(90, 121, 145, .7);
+      }
+
+      .cls-30 {
+        stroke: rgba(104, 143, 169, .23);
+      }
+
+      .cls-31 {
+        stroke: rgba(104, 143, 169, .2);
+      }
+
+      .cls-32 {
+        stroke: rgba(104, 143, 169, .4);
+      }
+
+      .cls-33 {
+        stroke: rgba(104, 143, 169, .17);
+      }
+
+      .cls-34 {
+        stroke: rgba(104, 143, 169, .34);
+      }
+
+      .cls-35 {
+        stroke: rgba(104, 143, 169, .19);
+      }
+
+      .cls-36 {
+        stroke: rgba(104, 143, 169, .39);
+      }
+
+      .cls-54 {
+        clip-path: url(#clippath);
+      }
+
+      .cls-37 {
+        stroke: rgba(104, 143, 169, .38);
+      }
+
+      .cls-38 {
+        stroke: rgba(104, 143, 169, .08);
+      }
+    </style>
+    <clipPath id="clippath">
+      <rect class="cls-2" x="0" y="0" width="419.53" height="595.28"/>
+    </clipPath>
+    <radialGradient id="_무제_그라디언트" data-name="무제 그라디언트" cx="60.97" cy="506.57" fx="60.97" fy="506.57" r=".62" gradientTransform="translate(-25530.1796 301610.4739) scale(419.5275 -595.2756)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#7ea4be" stop-opacity=".52"/>
+      <stop offset=".45" stop-color="#a8c4d6" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#f5f2e8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="_무제_그라디언트_2" data-name="무제 그라디언트 2" cx="61.77" cy="506.49" fx="61.77" fy="506.49" r=".58" gradientTransform="translate(-25530.1796 301610.4739) scale(419.5275 -595.2756)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#769db8" stop-opacity=".5"/>
+      <stop offset=".5" stop-color="#acc7d8" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#f5f2e8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="_무제_그라디언트_3" data-name="무제 그라디언트 3" cx="61.67" cy="505.91" fx="61.67" fy="505.91" r=".48" gradientTransform="translate(-25530.1796 301610.4739) scale(419.5275 -595.2756)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b0c3b4" stop-opacity=".34"/>
+      <stop offset=".55" stop-color="#cedbd0" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#f5f2e8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="_무제_그라디언트_4" data-name="무제 그라디언트 4" cx="61.23" cy="506.05" fx="61.23" fy="506.05" r=".42" gradientTransform="translate(-25530.1796 301610.4739) scale(419.5275 -595.2756)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6f98b6" stop-opacity=".48"/>
+      <stop offset=".48" stop-color="#9ab9ce" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#f5f2e8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="_무제_그라디언트_5" data-name="무제 그라디언트 5" cx="61.3" cy="505.69" fx="61.3" fy="505.69" r=".62" gradientTransform="translate(-25530.1796 301610.4739) scale(419.5275 -595.2756)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#749bb8" stop-opacity=".55"/>
+      <stop offset=".5" stop-color="#a2bfcf" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#f5f2e8" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="clippath-1">
+      <rect class="cls-2" x="0" y="0" width="419.53" height="595.28"/>
+    </clipPath>
+  </defs>
+  <g id="_그라데이션" data-name="그라데이션">
+    <g class="cls-54">
+      <g id="Layer_02_Ocean_Swell_Gradients" data-name="Layer 02 Ocean Swell Gradients">
+        <rect class="cls-41" x="0" y="0" width="419.53" height="595.28"/>
+        <rect class="cls-45" x="0" y="0" width="419.53" height="595.28"/>
+        <rect class="cls-46" x="0" y="0" width="419.53" height="595.28"/>
+        <rect class="cls-43" x="0" y="0" width="419.53" height="595.28"/>
+        <rect class="cls-44" x="0" y="0" width="419.53" height="595.28"/>
+      </g>
+    </g>
+  </g>
+  <g id="_파동" data-name="파동" class="cls-49">
+    <g class="cls-47">
+      <g id="Layer_03_Concentric_Swell_Rings" data-name="Layer 03 Concentric Swell Rings">
+        <circle class="cls-8" cx="209.76" cy="592.3" r="17.01"/>
+        <circle class="cls-8" cx="209.76" cy="592.3" r="22.82"/>
+        <circle class="cls-23" cx="209.76" cy="592.3" r="28.63"/>
+        <circle class="cls-23" cx="209.76" cy="592.3" r="34.44"/>
+        <circle class="cls-23" cx="209.76" cy="592.3" r="40.25"/>
+        <circle class="cls-23" cx="209.76" cy="592.3" r="46.06"/>
+        <circle class="cls-23" cx="209.76" cy="592.3" r="51.87"/>
+        <circle class="cls-23" cx="209.76" cy="592.3" r="57.69"/>
+        <circle class="cls-23" cx="209.76" cy="592.3" r="63.5"/>
+        <circle class="cls-23" cx="209.76" cy="592.3" r="69.31"/>
+        <circle class="cls-23" cx="209.76" cy="592.3" r="75.12"/>
+        <circle class="cls-32" cx="209.76" cy="592.3" r="80.93"/>
+        <circle class="cls-32" cx="209.76" cy="592.3" r="86.74"/>
+        <circle class="cls-32" cx="209.76" cy="592.3" r="92.55"/>
+        <circle class="cls-32" cx="209.76" cy="592.3" r="98.36"/>
+        <circle class="cls-32" cx="209.76" cy="592.3" r="104.17"/>
+        <circle class="cls-32" cx="209.76" cy="592.3" r="109.98"/>
+        <circle class="cls-32" cx="209.76" cy="592.3" r="115.8"/>
+        <circle class="cls-32" cx="209.76" cy="592.3" r="121.61"/>
+        <circle class="cls-32" cx="209.76" cy="592.3" r="127.42"/>
+        <circle class="cls-36" cx="209.76" cy="592.3" r="133.23"/>
+        <circle class="cls-36" cx="209.76" cy="592.3" r="139.04"/>
+        <circle class="cls-36" cx="209.76" cy="592.3" r="144.85"/>
+        <circle class="cls-36" cx="209.76" cy="592.3" r="150.66"/>
+        <circle class="cls-36" cx="209.76" cy="592.3" r="156.47"/>
+        <circle class="cls-36" cx="209.76" cy="592.3" r="162.28"/>
+        <circle class="cls-36" cx="209.76" cy="592.3" r="168.09"/>
+        <circle class="cls-36" cx="209.76" cy="592.3" r="173.91"/>
+        <circle class="cls-36" cx="209.76" cy="592.3" r="179.72"/>
+        <circle class="cls-37" cx="209.76" cy="592.3" r="185.53"/>
+        <circle class="cls-37" cx="209.76" cy="592.3" r="191.34"/>
+        <circle class="cls-37" cx="209.76" cy="592.3" r="197.15"/>
+        <circle class="cls-37" cx="209.76" cy="592.3" r="202.96"/>
+        <circle class="cls-37" cx="209.76" cy="592.3" r="208.77"/>
+        <circle class="cls-37" cx="209.76" cy="592.3" r="214.58"/>
+        <circle class="cls-37" cx="209.76" cy="592.3" r="220.39"/>
+        <circle class="cls-37" cx="209.76" cy="592.3" r="226.2"/>
+        <circle class="cls-11" cx="209.76" cy="592.3" r="232.02"/>
+        <circle class="cls-11" cx="209.76" cy="592.3" r="237.83"/>
+        <circle class="cls-11" cx="209.76" cy="592.3" r="243.64"/>
+        <circle class="cls-11" cx="209.76" cy="592.3" r="249.45"/>
+        <circle class="cls-11" cx="209.76" cy="592.3" r="255.26"/>
+        <circle class="cls-11" cx="209.76" cy="592.3" r="261.07"/>
+        <circle class="cls-11" cx="209.76" cy="592.3" r="266.88"/>
+        <circle class="cls-11" cx="209.76" cy="592.3" r="272.69"/>
+        <circle class="cls-11" cx="209.76" cy="592.3" r="278.5"/>
+        <circle class="cls-16" cx="209.76" cy="592.3" r="284.31"/>
+        <circle class="cls-16" cx="209.76" cy="592.3" r="290.13"/>
+        <circle class="cls-16" cx="209.76" cy="592.3" r="295.94"/>
+        <circle class="cls-16" cx="209.76" cy="592.3" r="301.75"/>
+        <circle class="cls-16" cx="209.76" cy="592.3" r="307.56"/>
+        <circle class="cls-20" cx="209.76" cy="592.3" r="313.37"/>
+        <circle class="cls-20" cx="209.76" cy="592.3" r="319.18"/>
+        <circle class="cls-34" cx="209.76" cy="592.3" r="324.99"/>
+        <circle class="cls-24" cx="209.76" cy="592.3" r="330.8"/>
+        <circle class="cls-21" cx="209.76" cy="592.3" r="336.61"/>
+        <circle class="cls-15" cx="209.76" cy="592.3" r="342.43"/>
+        <circle class="cls-15" cx="209.76" cy="592.3" r="348.24"/>
+        <circle class="cls-14" cx="209.76" cy="592.3" r="354.05"/>
+        <circle class="cls-25" cx="209.76" cy="592.3" r="359.86"/>
+        <circle class="cls-9" cx="209.76" cy="592.3" r="365.67"/>
+        <circle class="cls-9" cx="209.76" cy="592.3" r="371.48"/>
+        <circle class="cls-3" cx="209.76" cy="592.3" r="377.29"/>
+        <circle class="cls-28" cx="209.76" cy="592.3" r="383.1"/>
+        <circle class="cls-29" cx="209.76" cy="592.3" r="388.91"/>
+        <circle class="cls-29" cx="209.76" cy="592.3" r="394.72"/>
+        <circle class="cls-10" cx="209.76" cy="592.3" r="400.54"/>
+        <circle class="cls-30" cx="209.76" cy="592.3" r="406.35"/>
+        <circle class="cls-12" cx="209.76" cy="592.3" r="412.16"/>
+        <circle class="cls-5" cx="209.76" cy="592.3" r="417.97"/>
+        <circle class="cls-5" cx="209.76" cy="592.3" r="423.78"/>
+        <circle class="cls-31" cx="209.76" cy="592.3" r="429.59"/>
+        <circle class="cls-35" cx="209.76" cy="592.3" r="435.4"/>
+        <circle class="cls-6" cx="209.76" cy="592.3" r="441.21"/>
+        <circle class="cls-6" cx="209.76" cy="592.3" r="447.02"/>
+        <circle class="cls-33" cx="209.76" cy="592.3" r="452.83"/>
+        <circle class="cls-7" cx="209.76" cy="592.3" r="458.65"/>
+        <circle class="cls-4" cx="209.76" cy="592.3" r="464.46"/>
+        <circle class="cls-22" cx="209.76" cy="592.3" r="470.27"/>
+        <circle class="cls-22" cx="209.76" cy="592.3" r="476.08"/>
+        <circle class="cls-27" cx="209.76" cy="592.3" r="481.89"/>
+        <circle class="cls-18" cx="209.76" cy="592.3" r="487.7"/>
+        <circle class="cls-13" cx="209.76" cy="592.3" r="493.51"/>
+        <circle class="cls-13" cx="209.76" cy="592.3" r="499.32"/>
+        <circle class="cls-26" cx="209.76" cy="592.3" r="505.13"/>
+        <circle class="cls-19" cx="209.76" cy="592.3" r="510.94"/>
+        <circle class="cls-38" cx="209.76" cy="592.3" r="516.76"/>
+        <circle class="cls-17" cx="209.76" cy="592.3" r="522.57"/>
+        <circle class="cls-17" cx="209.76" cy="592.3" r="528.38"/>
+        <circle class="cls-1" cx="209.76" cy="592.3" r="534.19"/>
+        <circle class="cls-1" cx="209.76" cy="592.3" r="540"/>
+        <circle class="cls-1" cx="209.76" cy="592.3" r="545.81"/>
+        <circle class="cls-1" cx="209.76" cy="592.3" r="551.62"/>
+        <circle class="cls-1" cx="209.76" cy="592.3" r="557.43"/>
+      </g>
+    </g>
+  </g>
+  <g id="_별_장식" data-name="별 장식">
+    <path class="cls-50" d="M377.01,543.97l.56,8.84,3.14-2.35-2.35,3.14,8.84.56-8.84.56,2.35,3.14-3.14-2.35-.56,8.84-.56-8.84-3.14,2.35,2.35-3.14-8.84-.56,8.84-.56-2.35-3.14,3.14,2.35.56-8.84Z"/>
+    <path class="cls-39" d="M391.18,520.16l.35,4.83,1.76-1.26-1.26,1.76,4.83.35-4.83.35,1.26,1.76-1.76-1.26-.35,4.83-.35-4.83-1.76,1.26,1.26-1.76-4.83-.35,4.83-.35-1.26-1.76,1.76,1.26.35-4.83Z"/>
+    <path class="cls-51" d="M358.58,559.84c.49,2.34,1.91,3.76,4.25,4.25-2.34.49-3.76,1.91-4.25,4.25-.49-2.34-1.91-3.76-4.25-4.25,2.34-.49,3.76-1.91,4.25-4.25Z"/>
+    <circle class="cls-53" cx="394.58" cy="547.09" r="1.08"/>
+    <circle class="cls-40" cx="365.67" cy="535.75" r=".85"/>
+  </g>
+  <g id="_장식_아래" data-name="장식 아래">
+    <path class="cls-42" d="M46.77,30.79l.37,5.35,1.88-1.35-1.35,1.88,5.35.37-5.35.37,1.35,1.88-1.88-1.35-.37,5.35-.37-5.35-1.88,1.35,1.35-1.88-5.35-.37,5.35-.37-1.35-1.88,1.88,1.35.37-5.35Z"/>
+    <path class="cls-52" d="M69.45,57.15c.45,2.19,1.78,3.51,3.97,3.97-2.19.45-3.51,1.78-3.97,3.97-.45-2.19-1.78-3.51-3.97-3.97,2.19-.45,3.51-1.78,3.97-3.97Z"/>
+    <circle class="cls-48" cx="32.6" cy="55.45" r=".91"/>
+  </g>
+</svg>

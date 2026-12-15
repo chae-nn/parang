@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>파랑성 한 겹 — 시안 v0.1</title>
+<title>파랑성 한 겹 — 시안 v0.2</title>
+<link rel="icon" type="image/svg+xml" href="assets/symbol.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500&family=Gaegu:wght@300;400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
@@ -46,8 +47,7 @@ input,select,textarea{font:inherit;color:inherit}
 /* ───── 공통 ───── */
 #app{position:relative;z-index:2;min-height:100vh;padding:28px 20px 80px}
 .brand{display:flex;align-items:baseline;gap:10px}
-.brand b{font-family:var(--serif);font-size:20px;letter-spacing:.12em;color:var(--deep)}
-.brand i{font-family:var(--hand);font-style:normal;font-size:20px;color:var(--blue);transform:rotate(-6deg);display:inline-block}
+.brand img{height:34px;width:auto;display:block}
 .topbar{display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto 14px}
 .pill{font-size:13px;padding:7px 14px;border-radius:99px;background:rgba(244,241,234,.7);backdrop-filter:blur(6px);border:1px solid rgba(18,48,74,.15)}
 .pill:hover{background:var(--paper)}
@@ -57,8 +57,12 @@ input,select,textarea{font:inherit;color:inherit}
 .hero{max-width:1180px;margin:34px auto 0;text-align:center}
 .hero small{display:block;font-family:var(--en);font-style:italic;letter-spacing:.3em;font-size:14px;color:rgba(18,48,74,.65)}
 .logo{position:relative;display:inline-block;margin:6px 0 4px}
-.logo h1{font-family:var(--serif);font-weight:700;font-size:clamp(54px,9vw,96px);letter-spacing:.14em;color:var(--deep);padding-left:.14em}
-.logo .gyeop{position:absolute;right:-4%;top:-22px;font-family:var(--hand);font-size:clamp(20px,3vw,30px);color:var(--blue);transform:rotate(-8deg)}
+.logo h1{margin:0}
+.logo img{width:clamp(260px,46vw,460px);height:auto;display:block;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* 밤 시간대: 배경이 어두워지면 로고와 글자를 밝게 */
+body.night .topbar .brand img,body.night .logo img{filter:brightness(0) invert(.95)}
+body.night .hero small,body.night .hero p,body.night .topbar .note,body.night .hint,body.night .cnt-tag{color:rgba(244,241,234,.85)}
 .hero p{font-family:var(--serif);font-size:15px;line-height:1.9;color:rgba(18,48,74,.82)}
 /* 책장 */
 .case{position:relative;max-width:760px;margin:56px auto 0;padding:0 24px}
@@ -69,7 +73,8 @@ input,select,textarea{font:inherit;color:inherit}
 .bk .band{position:absolute;left:0;right:0;height:10px;background:rgba(18,48,74,.18)}
 .bk .t{writing-mode:vertical-rl;font-family:var(--serif);font-size:19px;letter-spacing:.3em;color:var(--deep);position:relative}
 .bk .e{font-family:var(--en);font-size:12px;letter-spacing:.2em;color:rgba(18,48,74,.65);writing-mode:vertical-rl;position:relative}
-.bk .mk{width:26px;height:26px;border:1.4px solid rgba(232,145,107,.9);border-radius:5px;color:rgba(232,145,107,.95);font-family:var(--serif);font-size:9px;line-height:1.05;display:grid;place-items:center;text-align:center;transform:rotate(8deg);position:relative}
+.bk .mk{width:28px;height:28px;display:grid;place-items:center;position:relative;opacity:.85}
+.bk .mk img{width:100%;height:auto;display:block}
 .bk .sz{font-size:10px;letter-spacing:.06em;color:rgba(18,48,74,.7);writing-mode:vertical-rl;position:relative}
 .bk.dummy{cursor:default;opacity:.5;filter:blur(1.2px)}.bk.dummy:hover{transform:none;box-shadow:inherit}
 .b-ripple{width:62px;height:262px;background:#c3d4e1}
@@ -80,7 +85,8 @@ input,select,textarea{font:inherit;color:inherit}
 .cnt-tag{position:absolute;bottom:-34px;font-size:11.5px;color:var(--deep);white-space:nowrap}
 /* 노트 열리는 모션 */
 .opener{position:fixed;z-index:80;perspective:1600px;transition:left .8s cubic-bezier(.3,.8,.2,1),top .8s cubic-bezier(.3,.8,.2,1),width .8s cubic-bezier(.3,.8,.2,1),height .8s cubic-bezier(.3,.8,.2,1),transform .6s ease,opacity .6s ease}
-.opener .inner{position:absolute;inset:0;border-radius:2px 8px 8px 2px;background:var(--paper) repeating-linear-gradient(transparent 0 33px,rgba(31,106,154,.14) 33px 34px);box-shadow:0 26px 50px rgba(18,48,74,.35)}
+.opener .inner{position:absolute;inset:0;border-radius:2px 8px 8px 2px;background:#fff center/100% 100% no-repeat;box-shadow:0 26px 50px rgba(18,48,74,.35)}
+.opener .cv img{width:62%;max-width:180px;height:auto;position:relative}
 .opener .cover{position:absolute;inset:0;transform-origin:left center;transition:transform 1s cubic-bezier(.55,.05,.25,1);border-radius:2px 8px 8px 2px;box-shadow:0 26px 50px rgba(18,48,74,.35);transform-style:preserve-3d}
 .opener .cover.open{transform:rotateY(-172deg)}
 .opener .cover .front{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center}
@@ -105,8 +111,24 @@ input,select,textarea{font:inherit;color:inherit}
 .tabs button.on{background:var(--paper);color:var(--deep);padding-top:13px;margin-top:-4px}
 .book{position:relative;background:var(--paper);border-radius:4px 14px 10px 10px;box-shadow:0 24px 50px rgba(18,48,74,.25);padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden}
 .book::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 49%,rgba(18,48,74,.1) 50%,transparent 51%),radial-gradient(circle at 20% 10%,rgba(157,180,198,.18),transparent 45%),radial-gradient(circle at 85% 90%,rgba(169,183,154,.22),transparent 45%)}
-.book.nb-a6{max-width:920px;margin:0 auto}
+/* 속지: 다이어리_내지_1차 SVG를 펼친 두 쪽에 한 장씩 깔아요 */
+.book.paper{background:#fbfbf9;padding:0}
+.book.paper::before{background:linear-gradient(90deg,transparent 49.6%,rgba(18,48,74,.12) 50%,transparent 50.4%);z-index:1}
+.book.paper .page{background-image:var(--pg);background-repeat:no-repeat;background-size:100% 100%;padding:40px 44px 44px}
+.book.paper .page>*{position:relative;z-index:2}
+.book.paper .page + .page{border-left:0}
+.book.nb-a6{max-width:1000px;margin:0 auto}
 .book.nb-slim{max-width:860px;margin:0 auto}
+/* 쪽마다 실제 판형 비율(A6 105:148 · A5 148:210 · A5 슬림 105:210)을 기본 높이로 둬요 */
+.book.paper{container-type:inline-size}
+.book.nb-a6 .page{--pg:url(assets/page-ripple.svg);--ratio:1.41}
+.book.nb-a5 .page{--pg:url(assets/page-swell.svg);--ratio:1.42}
+.book.nb-slim .page{--pg:url(assets/page-tide.svg);--ratio:2}
+.book.paper .page{height:calc(50cqw * var(--ratio));min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(18,48,74,.25) transparent} /* 쪽은 판형 비율 그대로, 넘치는 글은 쪽 안에서 스크롤 */
+.book.paper .page::-webkit-scrollbar{width:6px}.book.paper .page::-webkit-scrollbar-thumb{background:rgba(18,48,74,.25);border-radius:3px}
+.book.paper .entries{max-height:none;overflow:visible}
+.book.paper .entry{background:rgba(255,255,255,.88)}
+.book.paper .live{background:rgba(255,255,255,.6)}
 .page{position:relative;padding:8px 26px;min-height:520px}
 .page + .page{border-left:1px dashed rgba(18,48,74,.15)}
 .page h2{font-family:var(--serif);font-size:22px;letter-spacing:.06em;color:var(--deep);margin-bottom:4px}
@@ -181,14 +203,17 @@ input,select,textarea{font:inherit;color:inherit}
 .card45 .d{font-family:var(--en);font-style:italic;letter-spacing:.14em;font-size:14px;color:var(--deep)}
 .card45 .m{font-family:var(--hand);font-size:23px;line-height:1.5;color:var(--ink);margin-bottom:12px}
 .card45 .s{font-family:var(--serif);font-size:13.5px;line-height:1.8;color:var(--blue)}
-.card45 .f{display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.08em;color:rgba(18,48,74,.7);margin-top:12px}
+.card45 .f{display:flex;justify-content:space-between;align-items:flex-end;font-size:11.5px;letter-spacing:.08em;color:rgba(18,48,74,.7);margin-top:12px}
+.card45 .f img{height:26px;width:auto;display:block}
 
 @media(max-width:820px){
   .book{grid-template-columns:1fr;padding:18px}.page + .page{border-left:0;border-top:1px dashed rgba(18,48,74,.15);margin-top:14px;padding-top:20px}
+  .book.paper{padding:0;gap:10px;background:transparent;box-shadow:none}.book.paper::before{display:none}
+  .book.paper .page{margin:0;padding:28px 20px;border:0;border-radius:4px;background-color:#fbfbf9;box-shadow:0 14px 30px rgba(18,48,74,.2);height:calc(100cqw * var(--ratio))}
   .page{min-height:0;padding:8px 6px}
   .book::before{background:radial-gradient(circle at 20% 10%,rgba(157,180,198,.18),transparent 45%),radial-gradient(circle at 85% 90%,rgba(169,183,154,.22),transparent 45%)}
   .f-a6 .body,.f-a5 .body,.f-slim .body{width:min(78vw,292px)}
-  .tabs{margin-left:6px;overflow:auto}
+  .tabs{margin-left:6px;overflow:auto}.tabs button{white-space:nowrap;padding:10px 14px 9px}
 }
 </style>
 </head>
@@ -358,6 +383,7 @@ const $app=document.getElementById('app');
 function render(){
   const band=bandOf(new Date()),p=BANDS[band];
   const sc=document.getElementById('scene');
+  document.body.classList.toggle('night',band==='밤');
   sc.style.background=band==='밤'?`linear-gradient(180deg,${p[0]},${p[1]} 60%,${p[2]})`:`linear-gradient(180deg,#e4e7e3 0%,${p[0]} 30%,#b9ccd3 56%,${p[1]} 100%)`;
   $app.innerHTML=S.screen==='pick'?viewPick():viewDiary();
   bindDiary();
@@ -365,10 +391,10 @@ function render(){
 function viewPick(){
   const cnt=id=>DB.entries.filter(e=>e.nb===id).length;
   return `
-  <div class="topbar"><div class="brand"><b>파랑성</b><i>한 겹</i></div><span class="note">prototype v0.1 · 기록은 이 브라우저에만 저장돼요</span></div>
+  <div class="topbar"><div class="brand"><img src="assets/logo-web.svg" alt="파랑성 한 겹"></div><span class="note">prototype v0.2 · 기록은 이 브라우저에만 저장돼요</span></div>
   <div class="hero">
     <small>PARANGSEONG · 波浪聲</small>
-    <div class="logo"><h1>파랑성</h1><span class="gyeop">한 겹</span></div>
+    <div class="logo"><h1><span class="sr">파랑성 한 겹</span><img src="assets/logo-web.svg" alt=""></h1></div>
     <p>파도 소리가 귓가에 쌓이듯,<br>하루를 한 겹씩 남깁니다.</p>
   </div>
   <div class="case">
@@ -377,7 +403,7 @@ function viewPick(){
       ${Object.values(NB).map(n=>`
       <div class="bk b-${n.id}" data-open="${n.id}" title="${n.name} · ${n.size}">
         <div class="band" style="top:44px"></div><div class="band" style="bottom:44px"></div>
-        <div class="mk">波浪<br>聲</div>
+        <div class="mk"><img src="assets/symbol.svg" alt=""></div>
         <div class="t">${n.name}</div>
         <div class="e">${n.en.toUpperCase()}</div>
         <div class="sz">${n.size.split(' · ')[0]}</div>
@@ -392,11 +418,11 @@ function viewDiary(){
   const nb=NB[S.nb];
   const tabs=[['write','기록'],['tide','물때'],['blue','나의 파랑'],['next','다음 바다']];
   return `
-  <div class="topbar"><div class="brand" style="cursor:pointer" data-back><b>파랑성</b><i>한 겹</i></div>
+  <div class="topbar"><div class="brand" style="cursor:pointer" data-back><img src="assets/logo-web.svg" alt="파랑성 한 겹 · 처음으로"></div>
     <div class="row"><button class="pill" data-back>← 다이어리 고르기</button><button class="pill" data-seed>샘플 기록 넣기</button><button class="pill" data-clear>기록 비우기</button></div></div>
   <div class="shell">
     <div class="tabs">${tabs.map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
-    <div class="book nb-${nb.cls.replace('f-','')}" style="--tint:${nb.tint}">${S.tab==='write'?pgWrite(nb):S.tab==='tide'?pgTide():S.tab==='blue'?pgBlue():pgNext()}</div>
+    <div class="book paper nb-${nb.cls.replace('f-','')}" style="--tint:${nb.tint}">${S.tab==='write'?pgWrite(nb):S.tab==='tide'?pgTide():S.tab==='blue'?pgBlue():pgNext()}</div>
   </div>
   ${S.modal?viewCard(S.modal):''}`;
 }
@@ -512,7 +538,7 @@ function viewCard(e){
     <div><div class="card45" onclick="event.stopPropagation()"><div class="bg" style="${bg}"></div><div class="veil"></div>
       <div class="d">${fmtDate(d)} · ${sea?sea.n:'제주'}</div>
       <div><div class="m">${esc(e.text)}</div><div class="s">${sayFor(e,idx)}</div>
-      <div class="f"><span>#오늘의한겹</span><span>파랑성 한 겹</span></div></div></div>
+      <div class="f"><span>#오늘의한겹</span><img src="assets/logo-web.svg" alt="파랑성 한 겹"></div></div></div>
     <p class="note" style="text-align:center;color:#fff;margin-top:14px;font-size:14px">SNS 공유용 4:5 카드 미리보기 · 아무 곳이나 누르면 닫혀요</p></div></div>`;
 }
 
@@ -554,9 +580,9 @@ function openBook(el){
   let h=Math.min(vh*.72,520),w=h*ratio;if(w>vw*.8){w=vw*.8;h=w/ratio}
   const ov=document.createElement('div');ov.className='opener';
   Object.assign(ov.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
-  ov.innerHTML=`<div class="inner"></div><div class="cover"><div class="front" style="background:${n.tint}">
+  ov.innerHTML=`<div class="inner" style="background-image:url(assets/page-${n.id}.svg)"></div><div class="cover"><div class="front" style="background:${n.tint}">
     <div class="sp"><span style="writing-mode:vertical-rl;font-family:var(--serif);letter-spacing:.3em;color:#12304A;font-size:19px">${n.name}</span></div>
-    <div class="cv" style="display:flex;flex-direction:column;align-items:center;gap:8px"><div class="en">${n.en}</div><h3>${n.name}</h3><div class="en" style="font-style:normal;font-size:12px;letter-spacing:.1em">${n.size}</div></div></div>
+    <div class="cv" style="display:flex;flex-direction:column;align-items:center;gap:8px"><img src="assets/logo-web.svg" alt=""><div class="en">${n.en}</div><h3>${n.name}</h3><div class="en" style="font-style:normal;font-size:12px;letter-spacing:.1em">${n.size}</div></div></div>
     <div class="back" style="background:${n.tint}"></div></div>`;
   document.body.appendChild(ov);el.style.visibility='hidden';
   ov.getBoundingClientRect();
