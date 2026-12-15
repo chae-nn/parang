@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파랑성 설문 결과</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@1&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#12304A;--blue:#1F6A9A;--ripple:#8CC8E8;--paper:#F4F1EA;--glow:#E8916B;--sage:#A9B79A;--line:rgba(18,48,74,.14);--muted:rgba(18,48,74,.62);
+  --serif:'Gowun Batang',serif;--ui:'Gowun Dodum',sans-serif;--en:'Cormorant Garamond',serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--ui);background:var(--paper);color:var(--deep);-webkit-font-smoothing:antialiased;line-height:1.6}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .35 0 0 0 0 .32 0 0 0 0 .28 0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+button,input{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 80px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}
+header h1{font-family:var(--serif);font-size:30px;letter-spacing:.08em}
+header small{font-family:var(--en);font-style:italic;font-size:15px;color:var(--muted)}
+.btn{padding:9px 16px;border-radius:99px;border:1px solid rgba(18,48,74,.3);background:transparent;cursor:pointer;font-size:13px}
+.btn:hover{background:#fff}
+.btn.solid{background:var(--deep);color:var(--paper);border-color:var(--deep)}
+.load{margin:22px 0;padding:18px;border:1px dashed rgba(18,48,74,.3);border-radius:12px;background:rgba(255,255,255,.4);display:grid;gap:12px}
+.load .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.load input[type=url]{flex:1;min-width:240px;padding:9px 12px;border-radius:8px;border:1px solid rgba(18,48,74,.2);background:#fff}
+.hint{font-size:12.5px;color:var(--muted)}
+.warn{margin:16px 0;padding:12px 16px;border-radius:10px;background:rgba(232,145,107,.16);border-left:3px solid var(--glow);font-size:14px}
+.status{font-size:13px;color:var(--muted)}
+.seg{display:inline-flex;border:1px solid rgba(18,48,74,.25);border-radius:99px;overflow:hidden}
+.seg button{border:0;background:transparent;padding:7px 14px;font-size:13px;cursor:pointer}
+.seg button.on{background:var(--deep);color:var(--paper)}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 8px}
+.tile{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.tile b{display:block;font-family:var(--serif);font-size:28px}
+.tile span{font-size:12.5px;color:var(--muted)}
+h2{font-family:var(--serif);font-size:21px;margin:38px 0 4px;letter-spacing:.04em}
+h2 + .hint{margin-bottom:14px}
+.hyp{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{font-size:14px;font-weight:400;color:var(--muted);margin-bottom:4px}
+.card .claim{font-family:var(--serif);font-size:15px;margin-bottom:12px}
+.kpi{display:flex;align-items:baseline;gap:8px;margin:4px 0}
+.kpi b{font-family:var(--serif);font-size:30px;color:var(--blue)}
+.kpi span{font-size:13px;color:var(--muted)}
+.q{break-inside:avoid}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px}
+.q .t{font-size:14.5px;margin-bottom:2px}
+.q .n{font-size:12px;color:var(--muted);margin-bottom:10px}
+.bar{display:grid;grid-template-columns:minmax(110px,42%) 1fr 74px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
+.bar .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tr{height:12px;border-radius:6px;background:rgba(18,48,74,.07);overflow:hidden}
+.bar .tr i{display:block;height:100%;border-radius:6px;background:var(--blue)}
+.bar .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.stack{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:6px 0}
+.stack i{display:block;height:100%}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.texts{max-height:220px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.texts p{font-family:var(--serif);font-size:13.5px;padding:8px 10px;background:var(--paper);border-radius:8px}
+.cmp{width:100%;border-collapse:collapse;font-size:13.5px}
+.cmp th,.cmp td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right}
+.cmp th:first-child,.cmp td:first-child{text-align:left}
+.empty{padding:60px 20px;text-align:center;font-family:var(--serif);color:var(--muted)}
+footer{margin-top:40px;font-size:12px;color:var(--muted)}
+@media print{.load,.noprint{display:none}body::after{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><small>Parangseong · Survey</small><h1>파랑성 설문 결과</h1></div>
+    <div class="row noprint" style="display:flex;gap:8px;flex-wrap:wrap">
+      <div class="seg" id="seg"><button data-g="all" class="on">전체</button><button data-g="core">제주 방문(2년 이내)</button><button data-g="comp">비교 대상</button></div>
+      <button class="btn" onclick="print()">인쇄·PDF</button>
+    </div>
+  </header>
+
+  <section class="load noprint">
+    <div class="row">
+      <label class="btn solid" style="cursor:pointer">CSV 파일 불러오기<input type="file" accept=".csv,text/csv" id="file" hidden></label>
+      <span class="hint">구글 폼 응답 시트 → 파일 → 다운로드 → CSV</span>
+    </div>
+    <div class="row">
+      <input type="url" id="url" placeholder="또는 '웹에 게시'한 CSV 링크 (…/pub?output=csv)">
+      <button class="btn" id="fetch">불러오기</button>
+      <button class="btn" id="refresh" title="같은 링크에서 최신 응답 다시 읽기">새로고침</button>
+    </div>
+    <div class="row">
+      <button class="btn" id="demo">예시 데이터로 화면 보기</button>
+      <span class="status" id="status">아직 불러온 응답이 없어요.</span>
+    </div>
+  </section>
+
+  <div id="out"><div class="empty">응답 CSV를 불러오면 결과가 여기에 나타나요.</div></div>
+  <footer>응답 데이터는 이 브라우저 안에서만 계산하고 어디에도 보내지 않아요. 이메일 문항(43번)은 읽지 않아요.</footer>
+</div>
+
+<script>
+/* ───── 문항 정의 (docs/설문지_문항.md 와 번호·보기가 같아야 해요) ───── */
+const SC5=['1','2','3','4','5'];
+const Q={
+ 1:{t:'연령대',k:'s',o:['만 19세 이하','20~24세','25~29세','30~34세','35~39세','40세 이상']},
+ 2:{t:'제주 방문 경험',k:'s',o:['최근 1년 안에','1~2년 전','2년보다 오래전','없음']},
+ 3:{t:'제주 방문 횟수',k:'s',o:['1회','2~3회','4~6회','7회 이상']},
+ 4:{t:'제주 여행에서 가장 기억에 남는 것 (최대 2개)',k:'m',o:['바다 풍경','바다 소리','음식','오름·숲','카페·공간','함께한 사람','날씨·바람'],etc:true},
+ 5:{t:'일상에서 제주가 그리운 순간',k:'l',lo:'전혀 없다',hi:'매우 자주 있다'},
+ 6:{t:'제주가 그리울 때 하는 일',k:'m',o:['사진 다시 보기','영상 보기','SNS 검색','제주 관련 물건 사용','음악·영상으로 파도 소리 듣기','다시 갈 계획 세우기','특별히 하지 않음'],etc:true},
+ 7:{t:'제주 바다의 소리를 기억하는 정도',k:'l',lo:'전혀 기억나지 않는다',hi:'또렷이 기억난다'},
+ 8:{t:'제주 바다를 떠올리면 가장 먼저 생각나는 것',k:'t'},
+ 9:{t:'여행 중 남기는 기록',k:'m',o:['사진','영상','SNS 게시물','메모앱','손으로 쓰는 일기·여행 노트','블로그','남기지 않음']},
+ 10:{t:'일상 기록 빈도',k:'s',o:['거의 매일','주 1~3회','한 달에 몇 번','예전에 했지만 지금은 안 함','해 본 적 없음']},
+ 11:{t:'기록을 오래 이어가기 어려운 이유 (최대 2개)',k:'m',o:['시간이 없어서','귀찮아서','무엇을 써야 할지 몰라서','꾸준히 쓸 동기가 없어서','예쁘게 정리하기 부담돼서','기록을 모아 둘 곳이 마땅치 않아서'],etc:true},
+ 12:{t:'여행 기록을 다시 꺼내 보는 정도',k:'l',lo:'전혀 보지 않는다',hi:'자주 본다'},
+ 13:{t:'여행 기록에서 부족한 것 (최대 2개)',k:'m',o:['그날의 분위기·감각','장소 정보','날씨·시간 같은 정보','감정','정리와 보관','특별히 없음']},
+ 14:{t:'사용해 본 기록 도구',k:'m',o:['네이버 블로그','인스타그램','노션','메모앱','일기 앱 (Day One, 하루콩, Daylio 등)','종이 다이어리','여행 기록 앱','사용해 본 적 없음'],etc:true},
+ 15:{t:'지금 쓰는 도구의 불만',k:'m',o:['기록이 단조롭다','꾸미기 어렵다','입력이 번거롭다','디자인이 취향에 안 맞는다','광고가 많다','유료 기능이 많다','여행 정보와 연결되지 않는다','불만 없음']},
+ 16:{t:'종이 다이어리·노트 사용',k:'s',o:['자주','가끔','예전에 사용','사용 안 함']},
+ 17:{t:'종이 노트 선택 기준 (최대 2개)',k:'m',o:['디자인','종이 질감','크기','휴대성','속지 구성','가격','브랜드 이야기'],etc:true},
+ 18:{t:'하루 기록에 쓸 수 있는 시간',k:'s',o:['1분 이내','1~3분','3~10분','10분 이상']},
+ 19:{t:'컨셉 이해도',k:'l',lo:'전혀 이해되지 않는다',hi:'매우 잘 이해된다'},
+ 20:{t:'컨셉 관심도',k:'l',lo:'전혀 관심이 가지 않는다',hi:'매우 관심이 간다'},
+ 21:{t:'컨셉에서 가장 눈에 띄는 부분',k:'s',o:['바다 소리를 기록한다는 점','파도 크기로 기록을 표현하는 점','한 겹씩 쌓이는 방식','제주 이야기','눈에 띄는 부분이 없다']},
+ 22:{t:'컨셉에서 이해가 안 되거나 어색한 부분',k:'t'},
+ 23:{t:'가장 관심 가는 노트',k:'s',o:['잔물결 노트','너울 노트','물때 다이어리','관심 없음']},
+ 24:{t:'노트 구매 의향 (웹 소개 전)',k:'l',lo:'전혀 없다',hi:'매우 있다'},
+ 25:{t:'서비스 사용 의향',k:'l',lo:'전혀 써 보고 싶지 않다',hi:'매우 써 보고 싶다'},
+ 26:{t:'가장 먼저 쓰고 싶은 기능',k:'s',o:['사진 속 위치 정보로 가까운 바다 자동 선택','사진 색으로 만드는 나만의 파랑 화면','그날의 물때 자동 표시','"파랑성의 한 마디" 짧은 문장 표시','다음에 가 볼 제주 바다 추천','작년 오늘의 기록 다시 보기','기록을 SNS 공유 카드(4:5)로 만들기','기록을 파일로 내려받아 보관하기(백업)']},
+ 27:{t:'가입 방식 선호',k:'s',o:['가입 없이 바로 쓰지만, 브라우저 데이터를 지우면 기록이 사라질 수 있다','가입(로그인)해야 하지만, 기기를 바꿔도 기록을 볼 수 있다','상관없다'],short:['가입 없이 (브라우저 저장)','로그인 (기기 간 보기)','상관없다']},
+ 28:{t:'서비스를 쓸 것 같은 때',k:'m',o:['제주 여행 중','여행 직후','일상에서 제주가 그리울 때','매일 습관으로','쓰지 않을 것 같다']},
+ 29:{t:'웹 체험 후 노트 구매 의향 변화',k:'s',o:['크게 낮아진다','조금 낮아진다','변화 없다','조금 높아진다','크게 높아진다']},
+ 30:{t:'노트 한 권 적정 가격',k:'s',o:['5천 원 미만','5천~9천 원','1만~1만 4천 원','1만 5천~1만 9천 원','2만 원 이상']},
+ 31:{t:'가장 사고 싶은 구성',k:'s',o:['노트 단품','노트 + 엽서','노트 + 도장(波浪聲)','3종 세트','사지 않음']},
+ 32:{t:'구매하게 만드는 요소 (최대 2개)',k:'m',o:['제주 느낌','디자인','웹 연동 기능','브랜드 이야기','가격','선물하기 좋은 점','구매하고 싶지 않다']},
+ 33:{t:'"파랑성" 이름에서 떠오르는 것',k:'t'},
+ 34:{t:'이름이 기억에 남는 정도',k:'l',lo:'전혀',hi:'매우'},
+ 35:{t:'이름과 제주 바다의 어울림',k:'l',lo:'전혀',hi:'매우'},
+ 36:{t:'이미지가 주는 느낌 (최대 3개)',k:'m',o:['차분한','지루한','감성적인','과한','따뜻한','차가운','시원한','답답한','세련된','촌스러운','제주다운','제주와 상관없어 보이는','기억에 남는','평범한'],neg:['지루한','과한','차가운','답답한','촌스러운','제주와 상관없어 보이는','평범한']},
+ 37:{t:'메시지 공감도',k:'l',lo:'전혀 공감되지 않는다',hi:'매우 공감된다'},
+ 38:{t:'추천 의향 (0~10)',k:'n'},
+ 39:{t:'아쉽거나 바꾸고 싶은 점',k:'t'},
+ 40:{t:'성별',k:'s',o:['여성','남성','응답하지 않음']},
+ 41:{t:'거주 지역',k:'s',o:['서울·경기·인천','부산·경남','대구·경북','광주·전라','대전·충청','강원','제주','해외']},
+ 42:{t:'직업',k:'s',o:['학생','직장인','프리랜서','기타']}
+ /* 43번(이메일)은 의도적으로 정의하지 않아요: 읽지도, 표시하지도 않아요. */
+};
+const SECTIONS=[
+ ['제주 경험',[3,4,5,6,7,8]],['기록 습관',[9,10,11,12,13]],['기록 도구',[14,15,16,17,18]],
+ ['컨셉 반응',[19,20,21,22]],['종이 노트',[23,24]],['웹 서비스',[25,26,27,28]],
+ ['구매 의향 변화와 가격',[29,30,31,32]],['브랜드 이미지',[33,34,35,36,37,38,39]],['응답자 정보',[1,2,40,41,42]]
+];
+
+/* ───── CSV 읽기 ───── */
+function parseCSV(text){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<text.length;i++){const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===','){row.push(f);f=''}
+    else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}
+    else f+=c}
+  if(f!==''||row.length){row.push(f);rows.push(row)}
+  return rows.filter(r=>r.some(x=>x.trim()!==''));
+}
+/* 머리글이 "12. 질문…" 처럼 번호로 시작하면 그 문항으로 연결해요 */
+function toRecords(rows){
+  const head=rows[0].map(h=>h.replace(/^﻿/,'').trim()),map={},miss=[];
+  head.forEach((h,i)=>{const m=h.match(/^(\d{1,2})\s*[.)]/);if(m&&Q[+m[1]])map[+m[1]]=i});
+  Object.keys(Q).forEach(n=>{if(map[n]==null)miss.push(+n)});
+  const recs=rows.slice(1).map(r=>{const o={};for(const n in map)o[n]=(r[map[n]]||'').trim();return o});
+  return{recs,miss};
+}
+function multi(cell,q){
+  let rest=' '+cell+' ';const hit=[];
+  [...q.o].sort((a,b)=>b.length-a.length).forEach(o=>{if(rest.includes(o)){hit.push(o);rest=rest.split(o).join(' ')}});
+  if(q.etc&&rest.replace(/[\s,;]+/g,'').replace(/^기타:?/,'').length)hit.push('기타');
+  return hit;
+}
+
+/* ───── 상태 ───── */
+let ALL=[],RAW=0,EXC={age:0,straight:0},MISS=[],DEMO=false,GROUP='all';
+const groupOf=r=>['최근 1년 안에','1~2년 전'].includes(r[2])?'core':'comp';
+function load(rows,demo){
+  if(rows.length<2){setStatus('응답이 없거나 형식이 맞지 않아요.');return}
+  const {recs,miss}=toRecords(rows);MISS=miss;RAW=recs.length;DEMO=!!demo;
+  EXC={age:0,straight:0};
+  ALL=recs.filter(r=>{
+    if(['만 19세 이하','40세 이상'].includes(r[1])){EXC.age++;return false}
+    const sc=Object.keys(Q).filter(n=>Q[n].k==='l'&&r[n]).map(n=>r[n]);
+    if(sc.length>=8&&sc.every(v=>v===sc[0])){EXC.straight++;return false}
+    return true});
+  setStatus(`${demo?'예시 데이터':'응답'} ${RAW}건을 읽었어요.`);
+  render();
+}
+const setStatus=t=>document.getElementById('status').textContent=t;
+
+/* ───── 계산 도구 ───── */
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const answered=(rs,n)=>rs.filter(r=>r[n]!==''&&r[n]!=null);
+function countS(rs,n){const q=Q[n],c=Object.fromEntries(q.o.map(o=>[o,0]));let other=0;answered(rs,n).forEach(r=>{c[r[n]]!=null?c[r[n]]++:other++});if(other)c['기타·형식 다름']=other;return c}
+function countM(rs,n){const q=Q[n],c=Object.fromEntries(q.o.map(o=>[o,0]));if(q.etc)c['기타']=0;answered(rs,n).forEach(r=>multi(r[n],q).forEach(h=>c[h]++));return c}
+function scale(rs,n,max=5){const v=answered(rs,n).map(r=>parseInt(r[n],10)).filter(x=>!isNaN(x));const d=Array(max+1).fill(0);v.forEach(x=>{if(x>=0&&x<=max)d[x]++});return{v,d,n:v.length,mean:v.length?v.reduce((a,b)=>a+b,0)/v.length:0,top2:v.filter(x=>x>=max-1).length}}
+function nps(rs){const s=scale(rs,38,10);const pro=s.v.filter(x=>x>=9).length,det=s.v.filter(x=>x<=6).length;return{...s,pro,det,score:s.n?Math.round((pro-det)/s.n*100):0}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const frac=(a,b)=>`<span>${b}명 중 ${a}명</span>`;
+
+/* ───── 그리기 ───── */
+function bars(c,base,sort=true,short){
+  let e=Object.entries(c);if(sort)e.sort((a,b)=>b[1]-a[1]);
+  const max=Math.max(1,...e.map(x=>x[1]));
+  return e.map(([k,v],i)=>`<div class="bar"><span class="lab" title="${esc(k)}">${esc(short?short[i]||k:k)}</span><span class="tr"><i style="width:${v/max*100}%"></i></span><span class="v">${v}명 · ${pct(v,base)}%</span></div>`).join('');
+}
+const SCOL=['#E8916B','#F0C3A8','#D8D4CA','#8CC8E8','#1F6A9A'];
+function stack5(s,lo,hi){
+  return `<div class="stack">${[1,2,3,4,5].map(i=>`<i style="width:${pct(s.d[i],s.n)}%;background:${SCOL[i-1]}" title="${i}점 ${s.d[i]}명"></i>`).join('')}</div>
+  <div class="legend">${[1,2,3,4,5].map(i=>`<span><i style="background:${SCOL[i-1]}"></i>${i}점 ${pct(s.d[i],s.n)}%</span>`).join('')}</div>
+  <div class="hint" style="margin-top:6px">1 = ${esc(lo)} · 5 = ${esc(hi)} · 평균 ${s.mean.toFixed(2)} · 4~5점 ${pct(s.top2,s.n)}%</div>`;
+}
+function qCard(rs,n){
+  const q=Q[n],base=answered(rs,n).length;
+  let body='';
+  if(q.k==='s')body=bars(countS(rs,n),base,!['1','2','3','10','16','18','29','30'].includes(String(n)),null);
+  if(n===27)body=bars(countS(rs,n),base,false,q.short.concat(['기타·형식 다름']));
+  if(q.k==='m')body=bars(countM(rs,n),base)+`<div class="hint" style="margin-top:6px">여러 개를 고를 수 있어 합계가 100%를 넘을 수 있어요.</div>`;
+  if(q.k==='l')body=stack5(scale(rs,n),q.lo,q.hi);
+  if(q.k==='n'){const s=nps(rs);body=`<div class="kpi"><b>${s.score}</b><span>추천 지수(NPS) · 9~10점 ${pct(s.pro,s.n)}% − 0~6점 ${pct(s.det,s.n)}%</span></div>
+    <div class="stack">${s.d.map((v,i)=>`<i style="width:${pct(v,s.n)}%;background:${i>=9?'#1F6A9A':i>=7?'#D8D4CA':'#E8916B'}" title="${i}점 ${v}명"></i>`).join('')}</div><div class="hint">평균 ${s.mean.toFixed(1)}점</div>`}
+  if(q.k==='t'){const t=answered(rs,n).map(r=>r[n]);body=t.length?`<div class="texts">${t.map(x=>`<p>${esc(x)}</p>`).join('')}</div><div class="hint" style="margin-top:6px">발표에 인용할 때는 응답자가 드러나지 않게 다듬어 주세요.</div>`:'<div class="hint">응답이 없어요.</div>'}
+  return `<div class="card q"><div class="t">${n}. ${esc(q.t)}</div><div class="n">응답 ${base}명</div>${body}</div>`;
+}
+function hypCards(rs){
+  const s5=scale(rs,5),s7=scale(rs,7),c13=countM(rs,13),b13=answered(rs,13).length,c11=countM(rs,11),b11=answered(rs,11).length;
+  const c18=countS(rs,18),b18=answered(rs,18).length,short18=c18['1분 이내']+c18['1~3분'];
+  const s19=scale(rs,19),s20=scale(rs,20),s25=scale(rs,25),s24=scale(rs,24);
+  const c26=Object.entries(countS(rs,26)).sort((a,b)=>b[1]-a[1]),b26=answered(rs,26).length;
+  const c29=countS(rs,29),b29=answered(rs,29).length,up=c29['조금 높아진다']+c29['크게 높아진다'],down=c29['조금 낮아진다']+c29['크게 낮아진다'];
+  const s34=scale(rs,34),s35=scale(rs,35),s37=scale(rs,37),np=nps(rs);
+  const top11=Object.entries(c11).sort((a,b)=>b[1]-a[1])[0]||['-',0];
+  const k=(v,label,a,b)=>`<div class="kpi"><b>${v}%</b>${frac(a,b)}</div><div class="hint">${label}</div>`;
+  const H=[
+   ['H1','제주를 다녀온 사람은 일상에서 제주를 그리워한다',k(pct(s5.top2,s5.n),'5번 "그리운 순간" 4~5점',s5.top2,s5.n)+`<div class="hint">7번 바다 소리 기억 평균 ${s7.mean.toFixed(2)}점</div>`],
+   ['H2','여행 기록에서 그날의 감각은 잘 남지 않는다',k(pct(c13['그날의 분위기·감각'],b13),'13번 "그날의 분위기·감각"이 부족하다',c13['그날의 분위기·감각'],b13)],
+   ['H3','부담 없는 짧은 기록을 원한다',k(pct(short18,b18),'18번 하루 기록 시간 3분 이하',short18,b18)+`<div class="hint">11번 가장 큰 어려움: ${esc(top11[0])} (${pct(top11[1],b11)}%)</div>`],
+   ['H4','"파도의 크기 = 기록의 크기" 개념이 통한다',k(pct(s20.top2,s20.n),'20번 컨셉 관심 4~5점',s20.top2,s20.n)+`<div class="hint">19번 이해도 4~5점 ${pct(s19.top2,s19.n)}%</div>`],
+   ['H5','제주 바다·물때 기록 서비스에 관심이 있다',k(pct(s25.top2,s25.n),'25번 사용 의향 4~5점',s25.top2,s25.n)+`<div class="hint">26번 1순위 기능: ${c26[0]?esc(c26[0][0]):'-'} (${c26[0]?pct(c26[0][1],b26):0}%)</div>`],
+   ['H6','웹 체험이 종이 노트로 이어진다',k(pct(up,b29),'29번 웹 체험 후 구매 의향 "높아진다"',up,b29)+`<div class="hint">"낮아진다" ${pct(down,b29)}% · 변화 없음 ${pct(c29['변화 없다'],b29)}% · 24번 웹 소개 전 구매 의향 4~5점 ${pct(s24.top2,s24.n)}%</div>`],
+   ['H7','이름·메시지가 기억에 남고 호감이 간다',k(pct(s34.top2,s34.n),'34번 이름이 기억에 남는다 4~5점',s34.top2,s34.n)+`<div class="hint">35번 어울림 4~5점 ${pct(s35.top2,s35.n)}% · 37번 메시지 공감 4~5점 ${pct(s37.top2,s37.n)}% · 추천 지수 ${np.score}</div>`]
+  ];
+  return H.map(([id,c,b])=>`<div class="card"><h3>${id}</h3><div class="claim">${c}</div>${b}</div>`).join('');
+}
+function compare(){
+  const core=ALL.filter(r=>groupOf(r)==='core'),comp=ALL.filter(r=>groupOf(r)==='comp');
+  const rows=[[19,'컨셉 이해도'],[20,'컨셉 관심도'],[24,'노트 구매 의향'],[25,'서비스 사용 의향'],[34,'이름 기억'],[37,'메시지 공감']];
+  const cell=(rs,n)=>{const s=scale(rs,n);return s.n?`${s.mean.toFixed(2)} <span class="hint">(${pct(s.top2,s.n)}%)</span>`:'-'};
+  return `<table class="cmp"><tr><th>문항 (평균, 4~5점 비율)</th><th>제주 방문 2년 이내 · ${core.length}명</th><th>비교 대상 · ${comp.length}명</th></tr>
+  ${rows.map(([n,l])=>`<tr><td>${n}. ${l}</td><td>${cell(core,n)}</td><td>${cell(comp,n)}</td></tr>`).join('')}</table>
+  <div class="hint" style="margin-top:8px">비교 대상: 2년보다 오래전 방문했거나 방문하지 않은 사람. 인원이 적으면 차이를 단정하지 마세요.</div>`;
+}
+function render(){
+  const rs=GROUP==='all'?ALL:ALL.filter(r=>groupOf(r)===GROUP);
+  const core=ALL.filter(r=>groupOf(r)==='core').length;
+  const out=document.getElementById('out');
+  if(!ALL.length){out.innerHTML='<div class="empty">분석할 응답이 없어요.</div>';return}
+  out.innerHTML=`
+  ${DEMO?'<div class="warn"><b>예시 데이터예요.</b> 화면 확인용으로 무작위로 만든 숫자라서 발표나 기획서에 쓰면 안 돼요.</div>':''}
+  ${MISS.length?`<div class="warn">CSV 머리글에서 찾지 못한 문항: ${MISS.join(', ')}번. 구글 폼의 질문 제목이 "번호. 질문"으로 시작하는지 확인해 주세요.</div>`:''}
+  <div class="summary">
+    <div class="tile"><b>${RAW}</b><span>받은 응답</span></div>
+    <div class="tile"><b>${ALL.length}</b><span>분석에 쓴 응답</span></div>
+    <div class="tile"><b>${core}</b><span>제주 방문 2년 이내 (핵심 대상)</span></div>
+    <div class="tile"><b>${ALL.length-core}</b><span>비교 대상</span></div>
+    <div class="tile"><b>${EXC.age+EXC.straight}</b><span>제외 · 대상 연령 밖 ${EXC.age} · 같은 점수만 ${EXC.straight}</span></div>
+  </div>
+  <div class="hint">지금 보는 범위: <b>${{all:'전체',core:'제주 방문 2년 이내',comp:'비교 대상'}[GROUP]}</b> ${rs.length}명. 표본이 작은 간이 조사라서 "경향"으로 표현해 주세요.</div>
+  <h2>가설별 핵심 지표</h2><div class="hint">발표에는 "N명 중 M명(%)" 형태로 표본 수를 함께 적어 주세요.</div>
+  <div class="hyp">${hypCards(rs)}</div>
+  <h2>핵심 대상 vs 비교 대상</h2><div class="hint">범위 선택과 상관없이 두 그룹을 나란히 보여줘요.</div>
+  <div class="card">${compare()}</div>
+  ${SECTIONS.map(([title,ns])=>`<h2>${title}</h2><div class="hint"></div><div class="qgrid">${ns.map(n=>qCard(rs,n)).join('')}</div>`).join('')}`;
+}
+
+/* ───── 예시 데이터 (화면 확인용, 무작위) ───── */
+function demoRows(N=72){
+  const rnd=a=>a[Math.floor(Math.random()*a.length)];
+  const w=(o,ws)=>{let t=ws.reduce((a,b)=>a+b,0),r=Math.random()*t;for(let i=0;i<o.length;i++){r-=ws[i];if(r<0)return o[i]}return o[o.length-1]};
+  const sc=(ws)=>String(w([1,2,3,4,5],ws));
+  const pickN=(o,k)=>[...o].sort(()=>Math.random()-.5).slice(0,1+Math.floor(Math.random()*k)).join(', ');
+  const head=['타임스탬프',...Object.keys(Q).map(n=>`${n}. ${Q[n].t}`),'43. 이메일'];
+  const texts={8:['윤슬','바람 소리','협재의 물빛','파도가 부서지는 소리','새벽 바다 냄새'],22:['','물때가 어떤 뜻인지 잘 모르겠어요','','겹이라는 말이 처음엔 낯설었어요'],33:['파도','파란 성','바다 소리','성(城)인 줄 알았어요','파랑새'],39:['','가격이 궁금해요','','종이 질감을 직접 보고 싶어요']};
+  const rows=[head];
+  for(let i=0;i<N;i++){
+    const r=['2026/12/17'];
+    for(const n of Object.keys(Q).map(Number)){const q=Q[n];let v='';
+      if(n===1)v=w(q.o,[1,14,20,14,8,1]);else if(n===2)v=w(q.o,[5,4,2,2]);
+      else if(q.k==='s')v=rnd(q.o);else if(q.k==='m')v=pickN(q.o,q.t.includes('최대 3')?3:2);
+      else if(q.k==='l')v=sc([1,2,4,5,3]);else if(q.k==='n')v=String(Math.floor(Math.random()*11));
+      else if(q.k==='t')v=rnd(texts[n]||['']);
+      r.push(v)}
+    r.push('');rows.push(r)}
+  return rows;
+}
+
+/* ───── 이벤트 ───── */
+document.getElementById('file').onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>load(parseCSV(t),false))};
+const urlIn=document.getElementById('url');urlIn.value=localStorage.getItem('prs-survey-url')||'';
+async function fetchURL(){
+  const u=urlIn.value.trim();if(!u)return;
+  if(!/^https:\/\/docs\.google\.com\/spreadsheets\//.test(u)){setStatus('구글 스프레드시트의 "웹에 게시" CSV 링크만 받아요.');return}
+  setStatus('불러오는 중…');
+  try{const r=await fetch(u,{cache:'no-store'});if(!r.ok)throw 0;const t=await r.text();localStorage.setItem('prs-survey-url',u);load(parseCSV(t),false);setStatus(`응답 ${RAW}건을 읽었어요 · ${new Date().toLocaleTimeString('ko-KR')}`)}
+  catch(e){setStatus('불러오지 못했어요. 시트가 CSV 형식으로 웹에 게시되었는지 확인해 주세요.')}
+}
+document.getElementById('fetch').onclick=fetchURL;
+document.getElementById('refresh').onclick=fetchURL;
+document.getElementById('demo').onclick=()=>load(demoRows(),true);
+document.querySelectorAll('#seg button').forEach(b=>b.onclick=()=>{GROUP=b.dataset.g;document.querySelectorAll('#seg button').forEach(x=>x.classList.toggle('on',x===b));render()});
+if(urlIn.value)fetchURL();
+</script>
+</body>
+</html>
