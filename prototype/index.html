@@ -60,24 +60,42 @@ input,select,textarea{font:inherit;color:inherit}
 .logo h1{font-family:var(--serif);font-weight:700;font-size:clamp(54px,9vw,96px);letter-spacing:.14em;color:var(--deep);padding-left:.14em}
 .logo .gyeop{position:absolute;right:-4%;top:-22px;font-family:var(--hand);font-size:clamp(20px,3vw,30px);color:var(--blue);transform:rotate(-8deg)}
 .hero p{font-family:var(--serif);font-size:15px;line-height:1.9;color:rgba(18,48,74,.82)}
-.shelf{max-width:1180px;margin:46px auto 0;display:flex;gap:34px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
-.folder{position:relative;cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s;filter:drop-shadow(0 14px 18px rgba(18,48,74,.22))}
-.folder:hover{transform:translateY(-16px) rotate(-1.2deg)}
-.folder:nth-child(2):hover{transform:translateY(-16px) rotate(.8deg)}
-.folder .tab{position:absolute;top:-26px;left:18px;height:28px;padding:0 18px;border-radius:12px 12px 0 0;font-family:var(--en);font-size:15px;letter-spacing:.14em;display:flex;align-items:center;color:var(--deep)}
-.folder .body{position:relative;border-radius:4px 14px 6px 6px;padding:22px 20px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
-.folder .body::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.35),transparent 45%);pointer-events:none}
-.folder h3{font-family:var(--serif);font-size:26px;letter-spacing:.1em;color:var(--deep)}
-.folder .en{font-family:var(--en);font-style:italic;font-size:15px;color:rgba(18,48,74,.65)}
-.folder .size{font-size:12px;letter-spacing:.06em;color:rgba(18,48,74,.75)}
-.folder .desc{font-family:var(--serif);font-size:13px;line-height:1.8;color:rgba(18,48,74,.85)}
-.folder .lines{display:flex;flex-direction:column;gap:9px;margin:14px 0}
-.folder .lines i{display:block;height:1px;background:rgba(18,48,74,.3)}
-.folder .stamp{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border:1.5px solid rgba(232,145,107,.85);color:rgba(232,145,107,.95);border-radius:6px;display:grid;place-items:center;font-family:var(--serif);font-size:13px;line-height:1.1;transform:rotate(8deg);text-align:center}
-.f-a6 .body{width:230px;height:322px;background:#cbd9e3}.f-a6 .tab{background:#cbd9e3}
-.f-a5 .body{width:292px;height:414px;background:#d4dcc7}.f-a5 .tab{background:#d4dcc7}
-.f-slim .body{width:230px;height:460px;background:#efe6d2}.f-slim .tab{background:#efe6d2}
-.folder .count{font-size:12px;margin-top:6px;color:var(--deep)}
+/* 책장 */
+.case{position:relative;max-width:760px;margin:56px auto 0;padding:0 24px}
+.books{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:6px;height:400px;z-index:2}
+.bk{position:relative;flex:none;border-radius:3px 5px 5px 3px;cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;box-shadow:3px 0 6px rgba(18,48,74,.18),inset -3px 0 5px rgba(0,0,0,.08),inset 3px 0 4px rgba(255,255,255,.35);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 0}
+.bk::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.28),transparent 22%,transparent 78%,rgba(0,0,0,.1))}
+.bk:hover{transform:translateY(-22px) rotate(-.8deg);box-shadow:8px 14px 18px rgba(18,48,74,.28)}
+.bk .band{position:absolute;left:0;right:0;height:10px;background:rgba(18,48,74,.18)}
+.bk .t{writing-mode:vertical-rl;font-family:var(--serif);font-size:19px;letter-spacing:.3em;color:var(--deep);position:relative}
+.bk .e{font-family:var(--en);font-size:12px;letter-spacing:.2em;color:rgba(18,48,74,.65);writing-mode:vertical-rl;position:relative}
+.bk .mk{width:26px;height:26px;border:1.4px solid rgba(232,145,107,.9);border-radius:5px;color:rgba(232,145,107,.95);font-family:var(--serif);font-size:9px;line-height:1.05;display:grid;place-items:center;text-align:center;transform:rotate(8deg);position:relative}
+.bk .sz{font-size:10px;letter-spacing:.06em;color:rgba(18,48,74,.7);writing-mode:vertical-rl;position:relative}
+.bk.dummy{cursor:default;opacity:.5;filter:blur(1.2px)}.bk.dummy:hover{transform:none;box-shadow:inherit}
+.b-ripple{width:62px;height:262px;background:#c3d4e1}
+.b-swell{width:80px;height:372px;background:#ccd7bd}
+.b-tide{width:56px;height:372px;background:#ece2cc}
+.plank{position:relative;height:20px;margin-top:-2px;z-index:3;border-radius:2px;background:linear-gradient(180deg,#d8cfbb,#b9ad94);box-shadow:0 18px 26px rgba(18,48,74,.28)}
+.plank::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.05) 46px 47px)}
+.cnt-tag{position:absolute;bottom:-34px;font-size:11.5px;color:var(--deep);white-space:nowrap}
+/* 노트 열리는 모션 */
+.opener{position:fixed;z-index:80;perspective:1600px;transition:left .8s cubic-bezier(.3,.8,.2,1),top .8s cubic-bezier(.3,.8,.2,1),width .8s cubic-bezier(.3,.8,.2,1),height .8s cubic-bezier(.3,.8,.2,1),transform .6s ease,opacity .6s ease}
+.opener .inner{position:absolute;inset:0;border-radius:2px 8px 8px 2px;background:var(--paper) repeating-linear-gradient(transparent 0 33px,rgba(31,106,154,.14) 33px 34px);box-shadow:0 26px 50px rgba(18,48,74,.35)}
+.opener .cover{position:absolute;inset:0;transform-origin:left center;transition:transform 1s cubic-bezier(.55,.05,.25,1);border-radius:2px 8px 8px 2px;box-shadow:0 26px 50px rgba(18,48,74,.35);transform-style:preserve-3d}
+.opener .cover.open{transform:rotateY(-172deg)}
+.opener .cover .front{position:absolute;inset:0;border-radius:inherit;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;text-align:center}
+.opener .cover .front::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.35),transparent 50%)}
+.opener .cover .back{position:absolute;inset:0;border-radius:inherit;transform:rotateY(180deg);backface-visibility:hidden;filter:brightness(.94)}
+.opener h3{font-family:var(--serif);font-size:30px;letter-spacing:.14em;color:var(--deep);position:relative}
+.opener .en{font-family:var(--en);font-style:italic;color:rgba(18,48,74,.65);position:relative}
+.opener .sp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transition:opacity .35s}
+.opener .cv{opacity:0;transition:opacity .45s .25s}
+.opener.grown .sp{opacity:0}.opener.grown .cv{opacity:1}
+.opener.out{transform:scale(1.5);opacity:0}
+#app.enter{animation:appin .9s ease both}
+@keyframes appin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(max-width:560px){.books{transform:scale(.8);transform-origin:bottom center;gap:3px}}
+@media(prefers-reduced-motion:reduce){.opener,.opener .cover{transition:none}}
 .hint{text-align:center;margin-top:42px;font-size:13px;color:rgba(18,48,74,.7)}
 
 /* ───── 화면 2: 다이어리 ───── */
@@ -353,18 +371,22 @@ function viewPick(){
     <div class="logo"><h1>파랑성</h1><span class="gyeop">한 겹</span></div>
     <p>파도 소리가 귓가에 쌓이듯,<br>하루를 한 겹씩 남깁니다.</p>
   </div>
-  <div class="shelf">
-    ${Object.values(NB).map(n=>`
-    <div class="folder ${n.cls}" data-open="${n.id}">
-      <div class="tab">${n.en.toUpperCase()}</div>
-      <div class="body" style="background:${n.tint}">
-        <div><div class="en">${n.en}</div><h3>${n.name}</h3><div class="lines"><i></i><i></i><i></i></div><div class="desc">${n.desc.replace('\n','<br>')}</div></div>
-        <div><div class="size">${n.size}</div><div class="count">${cnt(n.id)?`${cnt(n.id)}겹 쌓였어요`:'아직 비어 있어요'}</div></div>
-        <div class="stamp">波浪<br>聲</div>
-      </div>
-    </div>`).join('')}
+  <div class="case">
+    <div class="books">
+      <div class="bk dummy b-ripple" style="height:300px;width:44px;background:#d9cfc0"></div>
+      ${Object.values(NB).map(n=>`
+      <div class="bk b-${n.id}" data-open="${n.id}" title="${n.name} · ${n.size}">
+        <div class="band" style="top:44px"></div><div class="band" style="bottom:44px"></div>
+        <div class="mk">波浪<br>聲</div>
+        <div class="t">${n.name}</div>
+        <div class="e">${n.en.toUpperCase()}</div>
+        <div class="sz">${n.size.split(' · ')[0]}</div>
+      </div>`).join('')}
+      <div class="bk dummy" style="height:330px;width:50px;background:#aebfa4"></div>
+    </div>
+    <div class="plank"></div>
   </div>
-  <p class="hint">다이어리를 하나 골라 열어 보세요 · 판형 비율은 실제 크기를 따라가요</p>`;
+  <p class="hint">책장에서 노트를 하나 꺼내 보세요 · 책의 높이와 두께는 실제 판형을 따라가요</p>`;
 }
 function viewDiary(){
   const nb=NB[S.nb];
@@ -497,7 +519,7 @@ function viewCard(e){
 /* ════════════════ 이벤트 ════════════════ */
 function bindDiary(){
   const q=s=>$app.querySelectorAll(s);
-  q('[data-open]').forEach(el=>el.onclick=()=>{S.screen='diary';S.nb=el.dataset.open;S.tab='write';scrollTo(0,0);render()});
+  q('[data-open]').forEach(el=>el.onclick=()=>openBook(el));
   q('[data-back]').forEach(el=>el.onclick=()=>{S.screen='pick';render()});
   q('[data-tab]').forEach(el=>el.onclick=()=>{S.tab=el.dataset.tab;render()});
   q('[data-area]').forEach(el=>el.onclick=()=>{S.area=el.dataset.area;render()});
@@ -520,6 +542,29 @@ function bindDiary(){
       DB.entries.push(e);save();S.draft={photo:null,colors:[],exif:null,sea:null,when:null};S.modal=e;render();
     };
   }
+}
+
+/* 책장에서 노트를 뽑아 표지를 여는 모션 */
+function openBook(el){
+  if(document.querySelector('.opener'))return;
+  const n=NB[el.dataset.open],r=el.getBoundingClientRect(),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const go=()=>{S.screen='diary';S.nb=n.id;S.tab='write';scrollTo(0,0);render();$app.classList.add('enter');setTimeout(()=>$app.classList.remove('enter'),1000)};
+  if(reduce){go();return}
+  const ratio={ripple:105/148,swell:148/210,tide:105/210}[n.id],vh=innerHeight,vw=innerWidth;
+  let h=Math.min(vh*.72,520),w=h*ratio;if(w>vw*.8){w=vw*.8;h=w/ratio}
+  const ov=document.createElement('div');ov.className='opener';
+  Object.assign(ov.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+  ov.innerHTML=`<div class="inner"></div><div class="cover"><div class="front" style="background:${n.tint}">
+    <div class="sp"><span style="writing-mode:vertical-rl;font-family:var(--serif);letter-spacing:.3em;color:#12304A;font-size:19px">${n.name}</span></div>
+    <div class="cv" style="display:flex;flex-direction:column;align-items:center;gap:8px"><div class="en">${n.en}</div><h3>${n.name}</h3><div class="en" style="font-style:normal;font-size:12px;letter-spacing:.1em">${n.size}</div></div></div>
+    <div class="back" style="background:${n.tint}"></div></div>`;
+  document.body.appendChild(ov);el.style.visibility='hidden';
+  ov.getBoundingClientRect();
+  Object.assign(ov.style,{left:(vw-w)/2+'px',top:(vh-h)/2+'px',width:w+'px',height:h+'px'});ov.classList.add('grown');
+  const cover=ov.querySelector('.cover');
+  setTimeout(()=>cover.classList.add('open'),850);
+  setTimeout(()=>{ov.classList.add('out');go()},1950);
+  setTimeout(()=>ov.remove(),2700);
 }
 function seed(){
   if(DB.entries.length&&!confirm('샘플 기록을 추가할까요?'))return;
