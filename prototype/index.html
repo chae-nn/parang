@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파랑성 한 겹 — 시안 v0.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500&family=Gaegu:wght@300;400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#12304A; --blue:#1F6A9A; --ripple:#8CC8E8; --paper:#F4F1EA; --glow:#E8916B;
+  --dust:#9DB4C6; --sage:#A9B79A; --sage-d:#6F8068; --cream:#EFE8D8; --ink:#1B2B3A;
+  --hand:'Gaegu','Gowun Dodum',cursive;
+  --ui:'Gowun Dodum','Pretendard',sans-serif;
+  --serif:'Gowun Batang','MaruBuri',serif;
+  --en:'Cormorant Garamond',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%}
+body{font-family:var(--ui);color:var(--ink);background:#c9d4d8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+
+/* ───── 배경: 번지는 풍경 + 물결 + 보케 + 필름 그레인 ───── */
+.scene{position:fixed;inset:0;z-index:0;overflow:hidden;
+  background:linear-gradient(180deg,#d9e0e2 0%,#c3d0d6 38%,#a9bcc6 58%,#8da7b4 100%);transition:background 1.2s}
+.scene .land{position:absolute;left:-10%;right:-10%;bottom:0;height:46%;filter:blur(18px);
+  background:
+   linear-gradient(176deg,transparent 0 30%,rgba(111,128,104,.55) 31% 52%,transparent 53%),
+   linear-gradient(184deg,transparent 0 44%,rgba(70,100,120,.5) 45% 70%,transparent 71%),
+   linear-gradient(180deg,transparent 0 62%,rgba(31,106,154,.55) 63% 100%);
+  animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-2%) skewX(-1deg)}to{transform:translateX(2%) skewX(1deg)}}
+.bokeh{position:absolute;border-radius:50%;filter:blur(6px);opacity:.55;mix-blend-mode:screen;animation:float 14s ease-in-out infinite alternate}
+@keyframes float{from{transform:translate(0,0) scale(1)}to{transform:translate(24px,-34px) scale(1.15)}}
+.ring{position:absolute;border:1px solid rgba(255,255,255,.55);border-radius:50%;width:120px;height:120px;opacity:0;animation:ripple 7s ease-out infinite}
+@keyframes ripple{0%{transform:scale(.2);opacity:.7}100%{transform:scale(4.2);opacity:0}}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .32  0 0 0 0 .28  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1.2s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.stars{position:fixed;inset:0;z-index:1;pointer-events:none}
+.stars span{position:absolute;font-family:var(--en);color:rgba(27,43,58,.55)}
+
+/* ───── 공통 ───── */
+#app{position:relative;z-index:2;min-height:100vh;padding:28px 20px 80px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:var(--serif);font-size:20px;letter-spacing:.12em;color:var(--deep)}
+.brand i{font-family:var(--hand);font-style:normal;font-size:20px;color:var(--blue);transform:rotate(-6deg);display:inline-block}
+.topbar{display:flex;justify-content:space-between;align-items:center;max-width:1180px;margin:0 auto 14px}
+.pill{font-size:13px;padding:7px 14px;border-radius:99px;background:rgba(244,241,234,.7);backdrop-filter:blur(6px);border:1px solid rgba(18,48,74,.15)}
+.pill:hover{background:var(--paper)}
+.note{font-family:var(--en);font-style:italic;color:rgba(18,48,74,.7)}
+
+/* ───── 화면 1: 다이어리 고르기 ───── */
+.hero{max-width:1180px;margin:34px auto 0;text-align:center}
+.hero small{display:block;font-family:var(--en);font-style:italic;letter-spacing:.3em;font-size:14px;color:rgba(18,48,74,.65)}
+.logo{position:relative;display:inline-block;margin:6px 0 4px}
+.logo h1{font-family:var(--serif);font-weight:700;font-size:clamp(54px,9vw,96px);letter-spacing:.14em;color:var(--deep);padding-left:.14em}
+.logo .gyeop{position:absolute;right:-4%;top:-22px;font-family:var(--hand);font-size:clamp(20px,3vw,30px);color:var(--blue);transform:rotate(-8deg)}
+.hero p{font-family:var(--serif);font-size:15px;line-height:1.9;color:rgba(18,48,74,.82)}
+.shelf{max-width:1180px;margin:46px auto 0;display:flex;gap:34px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+.folder{position:relative;cursor:pointer;transition:transform .5s cubic-bezier(.2,.8,.2,1),filter .5s;filter:drop-shadow(0 14px 18px rgba(18,48,74,.22))}
+.folder:hover{transform:translateY(-16px) rotate(-1.2deg)}
+.folder:nth-child(2):hover{transform:translateY(-16px) rotate(.8deg)}
+.folder .tab{position:absolute;top:-26px;left:18px;height:28px;padding:0 18px;border-radius:12px 12px 0 0;font-family:var(--en);font-size:15px;letter-spacing:.14em;display:flex;align-items:center;color:var(--deep)}
+.folder .body{position:relative;border-radius:4px 14px 6px 6px;padding:22px 20px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+.folder .body::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.35),transparent 45%);pointer-events:none}
+.folder h3{font-family:var(--serif);font-size:26px;letter-spacing:.1em;color:var(--deep)}
+.folder .en{font-family:var(--en);font-style:italic;font-size:15px;color:rgba(18,48,74,.65)}
+.folder .size{font-size:12px;letter-spacing:.06em;color:rgba(18,48,74,.75)}
+.folder .desc{font-family:var(--serif);font-size:13px;line-height:1.8;color:rgba(18,48,74,.85)}
+.folder .lines{display:flex;flex-direction:column;gap:9px;margin:14px 0}
+.folder .lines i{display:block;height:1px;background:rgba(18,48,74,.3)}
+.folder .stamp{position:absolute;right:14px;bottom:14px;width:46px;height:46px;border:1.5px solid rgba(232,145,107,.85);color:rgba(232,145,107,.95);border-radius:6px;display:grid;place-items:center;font-family:var(--serif);font-size:13px;line-height:1.1;transform:rotate(8deg);text-align:center}
+.f-a6 .body{width:230px;height:322px;background:#cbd9e3}.f-a6 .tab{background:#cbd9e3}
+.f-a5 .body{width:292px;height:414px;background:#d4dcc7}.f-a5 .tab{background:#d4dcc7}
+.f-slim .body{width:230px;height:460px;background:#efe6d2}.f-slim .tab{background:#efe6d2}
+.folder .count{font-size:12px;margin-top:6px;color:var(--deep)}
+.hint{text-align:center;margin-top:42px;font-size:13px;color:rgba(18,48,74,.7)}
+
+/* ───── 화면 2: 다이어리 ───── */
+.shell{max-width:1180px;margin:0 auto}
+.tabs{display:flex;gap:4px;margin-left:26px;position:relative;z-index:3}
+.tabs button{padding:10px 20px 9px;border-radius:12px 12px 0 0;font-size:14px;letter-spacing:.06em;background:rgba(255,255,255,.35);color:rgba(18,48,74,.75);backdrop-filter:blur(4px);transition:.3s}
+.tabs button.on{background:var(--paper);color:var(--deep);padding-top:13px;margin-top:-4px}
+.book{position:relative;background:var(--paper);border-radius:4px 14px 10px 10px;box-shadow:0 24px 50px rgba(18,48,74,.25);padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:0;overflow:hidden}
+.book::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 49%,rgba(18,48,74,.1) 50%,transparent 51%),radial-gradient(circle at 20% 10%,rgba(157,180,198,.18),transparent 45%),radial-gradient(circle at 85% 90%,rgba(169,183,154,.22),transparent 45%)}
+.book.nb-a6{max-width:920px;margin:0 auto}
+.book.nb-slim{max-width:860px;margin:0 auto}
+.page{position:relative;padding:8px 26px;min-height:520px}
+.page + .page{border-left:1px dashed rgba(18,48,74,.15)}
+.page h2{font-family:var(--serif);font-size:22px;letter-spacing:.06em;color:var(--deep);margin-bottom:4px}
+.page .sub{font-family:var(--en);font-style:italic;font-size:14px;color:rgba(18,48,74,.6);margin-bottom:16px}
+.field{margin:14px 0}
+.field label{display:block;font-size:12px;letter-spacing:.08em;color:rgba(18,48,74,.65);margin-bottom:6px}
+.field input[type=datetime-local],.field select,.field textarea{width:100%;background:rgba(255,255,255,.55);border:1px solid rgba(18,48,74,.18);border-radius:8px;padding:10px 12px;outline:none}
+.field textarea{min-height:140px;resize:vertical;font-family:var(--hand);font-size:21px;line-height:1.7;background-image:repeating-linear-gradient(transparent 0 34px,rgba(31,106,154,.18) 34px 35px);background-attachment:local}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{padding:11px 22px;border-radius:99px;background:var(--deep);color:var(--paper);font-size:14px;letter-spacing:.06em;transition:.3s}
+.btn:hover{background:var(--blue)}
+.btn.ghost{background:transparent;border:1px solid rgba(18,48,74,.3);color:var(--deep)}
+.btn.ghost:hover{background:rgba(255,255,255,.6)}
+.drop{display:flex;gap:14px;align-items:center;padding:12px;border:1px dashed rgba(18,48,74,.3);border-radius:10px;background:rgba(255,255,255,.35)}
+.drop img{width:74px;height:74px;object-fit:cover;border-radius:3px;box-shadow:0 3px 8px rgba(0,0,0,.2);background:#ddd}
+.chips{display:flex;gap:6px;margin-top:6px}
+.chips i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.exif{font-size:12px;line-height:1.7;color:rgba(18,48,74,.75)}
+.exif em{font-style:normal;color:var(--blue)}
+.live{margin-top:16px;padding:12px 14px;border-radius:10px;background:rgba(140,200,232,.2);font-size:13px;line-height:1.8}
+.live b{font-family:var(--serif)}
+.entries{display:flex;flex-direction:column;gap:14px;max-height:620px;overflow:auto;padding:4px 6px 14px 2px}
+.entry{position:relative;display:flex;gap:14px;background:#fffdf7;border-radius:3px;padding:14px;box-shadow:0 5px 14px rgba(18,48,74,.14);transform:rotate(var(--r,0deg));transition:.3s}
+.entry:hover{transform:rotate(0) translateY(-2px)}
+.entry .thumb{flex:none;width:84px;height:104px;object-fit:cover;background:linear-gradient(160deg,var(--c1),var(--c2));border-radius:2px}
+.entry .meta{font-size:11.5px;letter-spacing:.05em;color:rgba(18,48,74,.65);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.entry .txt{font-family:var(--hand);font-size:20px;line-height:1.5;margin:6px 0}
+.entry .say{font-family:var(--serif);font-size:12.5px;color:var(--blue);line-height:1.7}
+.badge{padding:2px 9px;border-radius:99px;font-size:11px;background:var(--dust);color:var(--deep)}
+.badge.n{background:var(--sage);}.badge.m{background:#EBC9A8}
+.del{position:absolute;top:8px;right:10px;font-size:12px;color:rgba(18,48,74,.4)}
+.del:hover{color:#b34}
+.empty{font-family:var(--serif);color:rgba(18,48,74,.6);line-height:2;padding:40px 10px;text-align:center}
+.yearago{padding:12px 14px;margin-bottom:12px;border-left:3px solid var(--glow);background:rgba(232,145,107,.12);font-family:var(--serif);font-size:13px;line-height:1.8}
+
+/* 물때 */
+.tide svg{width:100%;height:auto;display:block}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.tbl td{padding:7px 4px;border-bottom:1px dotted rgba(18,48,74,.25)}
+.tbl td:last-child{text-align:right;font-family:var(--en);font-size:16px}
+.caveat{font-size:11.5px;color:rgba(18,48,74,.55);margin-top:12px;line-height:1.7}
+.seas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sea{padding:11px 12px;border-radius:8px;background:rgba(255,255,255,.55);border:1px solid rgba(18,48,74,.12);font-size:12.5px;line-height:1.55;position:relative;overflow:hidden}
+.sea b{font-family:var(--serif);font-size:15px;display:block}
+.sea .dot{position:absolute;right:-14px;top:-14px;width:44px;height:44px;border-radius:50%;opacity:.75}
+.areas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.areas button{padding:5px 12px;border-radius:99px;font-size:12px;border:1px solid rgba(18,48,74,.25)}
+.areas button.on{background:var(--deep);color:var(--paper)}
+
+/* 나의 파랑 */
+.strip{display:flex;height:64px;border-radius:6px;overflow:hidden;box-shadow:0 3px 10px rgba(18,48,74,.18)}
+.strip i{flex:1}
+.bars{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.bar{display:grid;grid-template-columns:64px 1fr 30px;gap:8px;align-items:center;font-size:12.5px}
+.bar span{height:10px;border-radius:5px;background:var(--blue);opacity:.8}
+.bigname{font-family:var(--serif);font-size:30px;color:var(--deep);letter-spacing:.06em;margin:10px 0 4px}
+
+/* 다음 바다 */
+.next{padding:22px;border-radius:12px;background:linear-gradient(160deg,rgba(140,200,232,.35),rgba(169,183,154,.35));position:relative;overflow:hidden}
+.next .big{font-family:var(--serif);font-size:34px;color:var(--deep);letter-spacing:.08em}
+.next p{font-family:var(--serif);line-height:1.9;font-size:14px;margin-top:8px}
+.maplike{position:relative;height:300px;border-radius:12px;background:rgba(140,200,232,.18);border:1px solid rgba(18,48,74,.12);overflow:hidden}
+.maplike svg{width:100%;height:100%}
+
+/* 모달: 공유 카드 4:5 */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(18,48,74,.5);backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.card45{width:min(360px,86vw);aspect-ratio:4/5;position:relative;overflow:hidden;border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.4);background:var(--paper);padding:26px;display:flex;flex-direction:column;justify-content:space-between}
+.card45 .bg{position:absolute;inset:0;background-size:cover;background-position:center;filter:saturate(.8)}
+.card45 .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(244,241,234,.1),rgba(244,241,234,.86) 62%)}
+.card45>*:not(.bg):not(.veil){position:relative}
+.card45 .d{font-family:var(--en);font-style:italic;letter-spacing:.14em;font-size:14px;color:var(--deep)}
+.card45 .m{font-family:var(--hand);font-size:23px;line-height:1.5;color:var(--ink);margin-bottom:12px}
+.card45 .s{font-family:var(--serif);font-size:13.5px;line-height:1.8;color:var(--blue)}
+.card45 .f{display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.08em;color:rgba(18,48,74,.7);margin-top:12px}
+
+@media(max-width:820px){
+  .book{grid-template-columns:1fr;padding:18px}.page + .page{border-left:0;border-top:1px dashed rgba(18,48,74,.15);margin-top:14px;padding-top:20px}
+  .page{min-height:0;padding:8px 6px}
+  .book::before{background:radial-gradient(circle at 20% 10%,rgba(157,180,198,.18),transparent 45%),radial-gradient(circle at 85% 90%,rgba(169,183,154,.22),transparent 45%)}
+  .f-a6 .body,.f-a5 .body,.f-slim .body{width:min(78vw,292px)}
+  .tabs{margin-left:6px;overflow:auto}
+}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <div class="land"></div>
+</div>
+<div class="stars" id="stars"></div>
+<div id="app"></div>
+<div class="grain"></div>
+
+<script>
+/* ════════════════ 데이터 ════════════════ */
+const SEAS=[
+ {id:'hyeopjae',n:'협재',a:'서',lat:33.394,lng:126.239,t:'잔잔',c:'#8CC8E8',d:'비양도가 보이는 옥빛 얕은 물'},
+ {id:'geumneung',n:'금능',a:'서',lat:33.390,lng:126.231,t:'잔잔',c:'#A9D6D0',d:'협재 옆, 조금 더 조용한 모래'},
+ {id:'panpo',n:'판포포구',a:'서',lat:33.389,lng:126.200,t:'소리',c:'#7FB8C9',d:'포구 안쪽 투명한 물과 바위'},
+ {id:'gwakji',n:'곽지',a:'북',lat:33.450,lng:126.305,t:'노을',c:'#E8B49A',d:'해 질 무렵 넓게 퍼지는 빛'},
+ {id:'iho',n:'이호테우',a:'북',lat:33.498,lng:126.453,t:'노을',c:'#E8916B',d:'말 모양 등대와 저녁 하늘'},
+ {id:'hamdeok',n:'함덕',a:'북',lat:33.544,lng:126.670,t:'잔잔',c:'#9DD3E0',d:'서우봉 아래 에메랄드빛 물'},
+ {id:'gimnyeong',n:'김녕',a:'북',lat:33.558,lng:126.760,t:'소리',c:'#6FB0D0',d:'바람 부는 날 더 선명한 파랑'},
+ {id:'wolljeong',n:'월정리',a:'북',lat:33.557,lng:126.796,t:'소리',c:'#8CC8E8',d:'해안도로를 따라 길게 이어진 물결'},
+ {id:'sehwa',n:'세화',a:'동',lat:33.525,lng:126.860,t:'잔잔',c:'#B7D8D6',d:'낮은 파도, 느린 오후'},
+ {id:'udo',n:'우도 서빈백사',a:'우도',lat:33.502,lng:126.957,t:'잔잔',c:'#A8E0DA',d:'하얀 모래가 만드는 옅은 물빛'},
+ {id:'gwangchigi',n:'광치기',a:'동',lat:33.458,lng:126.929,t:'일출',c:'#F0C9A8',d:'성산 일출봉 앞 이른 아침'},
+ {id:'pyoseon',n:'표선',a:'남',lat:33.326,lng:126.837,t:'잔잔',c:'#C9DCC4',d:'물이 빠지면 열리는 넓은 모래'},
+ {id:'soesokkak',n:'쇠소깍',a:'남',lat:33.253,lng:126.623,t:'고요',c:'#7FA8A0',d:'민물과 바닷물이 만나는 짙은 초록'},
+ {id:'saekdal',n:'중문 색달',a:'남',lat:33.241,lng:126.409,t:'소리',c:'#5E9CC0',d:'서퍼들과 높은 파도'},
+ {id:'sagye',n:'사계',a:'남',lat:33.231,lng:126.310,t:'소리',c:'#6C9FB8',d:'산방산과 형제섬이 보이는 바다'}
+];
+const BANDS={ '새벽':['#D6DFEC','#93A8C9','#4A5F8A'],'한낮':['#E1F2F7','#7FCADB','#1F7FA8'],'노을':['#F6DCC8','#E8916B','#6E5A86'],'밤':['#34466B','#18263F','#0B1424'] };
+const NB={
+ ripple:{id:'ripple',name:'잔물결 노트',en:'Ripple',size:'A6 · 105 × 148 mm',cls:'f-a6',desc:'짧은 글 한두 줄.\n주머니에 넣고 다니는 크기.',tint:'#cbd9e3'},
+ swell:{id:'swell',name:'너울 노트',en:'Swell',size:'A5 · 148 × 210 mm',cls:'f-a5',desc:'긴 글, 사진 한 장.\n오래 남기고 싶은 날의 크기.',tint:'#d4dcc7'},
+ tide:{id:'tide',name:'물때 다이어리',en:'Tide',size:'A5 슬림 · 105 × 210 mm',cls:'f-slim',desc:'하루에 여러 번.\n물이 드는 시간과 나는 시간.',tint:'#efe6d2'}
+};
+/* 파랑성의 한 마디 — 해요체 / 느낌표·이모지·칭찬·조언 없음 (시안용 샘플 문장) */
+const SAY={
+ band:{'새벽':['{바다}의 새벽은 소리가 먼저 도착해요.','아직 푸른 빛 속에서 {바다}가 숨을 쉬어요.'],
+       '한낮':['{바다}의 한낮이 {겹}번째 겹으로 쌓였어요.','빛이 물 위에서 잘게 부서지는 시간이에요.'],
+       '노을':['{바다}에 노을이 내려앉는 시간이에요.','하늘색이 천천히 물색으로 옮겨가요.'],
+       '밤':['밤의 {바다}는 소리만 남아요.','어둠 속에서도 파도는 같은 박자예요.']},
+ size:{'잔물결':['작은 물결 하나가 귓가에 남았어요.'],'너울':['긴 숨처럼 너울이 한 겹 밀려왔어요.'],'물때':['오늘은 {겹}겹이 한꺼번에 쌓였어요.']},
+ tide:{'만조':['물이 가장 높이 차오른 때예요.'],'간조':['물이 멀리 물러나 바닥이 열린 때예요.'],'밀물':['물이 조금씩 들어오는 때예요.'],'썰물':['물이 조금씩 빠져나가는 때예요.']},
+ season:{'봄':['{계절}의 {바다}를 한 겹 더했어요.'],'여름':['{계절}의 {바다}는 소리가 두꺼워요.'],'가을':['{계절}의 {바다}는 조금 멀리서 들려요.'],'겨울':['{계절}의 {바다}는 소리가 맑아요.']}
+};
+
+/* ════════════════ 상태·저장 ════════════════ */
+const KEY='parangseong-hangyeop-proto-v1';
+let DB;
+try{DB=JSON.parse(localStorage.getItem(KEY)||'{"entries":[]}')}catch(e){DB={entries:[]}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){console.warn('저장 불가(미리보기 환경이거나 저장 공간 부족)')}};
+let S={screen:'pick',nb:null,tab:'write',draft:{photo:null,colors:[],exif:null,sea:null,when:null},area:'전체',tideDate:null,modal:null};
+
+/* ════════════════ 규칙 로직 ════════════════ */
+const pad=n=>String(n).padStart(2,'0');
+const bandOf=d=>{const h=d.getHours();return h>=5&&h<8?'새벽':h>=8&&h<17?'한낮':h>=17&&h<20?'노을':'밤'};
+const seasonOf=d=>{const m=d.getMonth()+1;return m>=3&&m<=5?'봄':m<=8&&m>=6?'여름':m>=9&&m<=11?'가을':'겨울'};
+const fmtDate=d=>`${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}`;
+const fmtTime=d=>`${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const toLocalInput=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const seaBy=id=>SEAS.find(s=>s.id===id);
+const hav=(a,b,c,d)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(c-a),dn=r(d-b);const x=Math.sin(dl/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(x))};
+const nearestSea=(lat,lng)=>SEAS.map(s=>({s,km:hav(lat,lng,s.lat,s.lng)})).sort((a,b)=>a.km-b.km)[0];
+const waveOf=(text,sameDay)=>sameDay>=2?'물때':(text.length>40?'너울':'잔물결');
+
+/* 물때: 달의 나이로 계산한 '시안용 추정값' (실제 서비스는 해양조사원 자료를 내장) */
+function moonAge(d){const jd=d.getTime()/86400000+2440587.5;const syn=29.530588853;return(((jd-2451550.1)%syn)+syn)%syn}
+function tideInfo(day){
+  const mid=new Date(day.getFullYear(),day.getMonth(),day.getDate());
+  const age=moonAge(mid), n=Math.floor(age%14.765)+1;
+  const kind=(n<=2||n>=13)?'사리':(n>=6&&n<=9)?'조금':'보통';
+  const amp=kind==='사리'?1:kind==='조금'?.45:.72;
+  const P=12.42, hw0=((12+age*0.8417+6)%P+P)%P;
+  const ev=[];for(let k=-1;k<4;k++){const t=hw0+P*k;if(t>=0&&t<24)ev.push({t,type:'만조'});const l=t+P/2;if(l>=0&&l<24)ev.push({t:l,type:'간조'})}
+  ev.sort((a,b)=>a.t-b.t);
+  return{n,kind,amp,P,hw0,ev,age};
+}
+const hh=t=>`${pad(Math.floor(t))}:${pad(Math.floor((t%1)*60))}`;
+function tideAt(d){
+  const ti=tideInfo(d),t=d.getHours()+d.getMinutes()/60;
+  const ph=(((t-ti.hw0)/ti.P)%1+1)%1;
+  const st=(ph<.08||ph>.92)?'만조':(ph>.42&&ph<.58)?'간조':(ph<.5?'썰물':'밀물');
+  return{...ti,state:st};
+}
+function pick(arr,seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;return arr[h%arr.length]}
+function sayFor(e,idx){
+  const d=new Date(e.date),sea=seaBy(e.sea),band=bandOf(d),tid=tideAt(d);
+  const same=DB.entries.filter(x=>x.nb===e.nb&&new Date(x.date).toDateString()===d.toDateString()).length;
+  const wave=waveOf(e.text,same);
+  /* 판정 규칙: 물때(하루 여러 번) > 만조·간조 > 시간대 > 계절 > 글 크기  순으로 고르되, 기록 번호로 돌려가며 변주 */
+  const pools=[];
+  if(wave==='물때')pools.push(SAY.size['물때']);
+  if(tid.state==='만조'||tid.state==='간조')pools.push(SAY.tide[tid.state]);
+  pools.push(SAY.band[band],SAY.season[seasonOf(d)],SAY.size[wave==='물때'?'잔물결':wave],SAY.tide[tid.state]);
+  const pool=pools[(idx)%pools.length];
+  return pick(pool,e.id).replace('{바다}',sea?sea.n:'제주').replace('{겹}',idx+1).replace('{계절}',seasonOf(d)).replace('{시간}',band).replace('{권역}',sea?sea.a:'');
+}
+const entriesOf=nb=>DB.entries.filter(e=>e.nb===nb).sort((a,b)=>new Date(b.date)-new Date(a.date));
+
+/* 다음 제주 바다 추천: 안 가본 곳 중, 가장 자주 남긴 분위기 태그와 맞고, 마지막 권역과 다른 곳 */
+function recommend(){
+  const es=DB.entries.filter(e=>e.sea).sort((a,b)=>new Date(b.date)-new Date(a.date));
+  if(!es.length)return null;
+  const visited=new Set(es.map(e=>e.sea)), tagCount={};
+  es.forEach(e=>{const t=seaBy(e.sea).t;tagCount[t]=(tagCount[t]||0)+1});
+  const topTag=Object.entries(tagCount).sort((a,b)=>b[1]-a[1])[0][0];
+  const lastArea=seaBy(es[0].sea).a;
+  const cand=SEAS.filter(s=>!visited.has(s.id)).map(s=>({s,score:(s.t===topTag?3:0)+(s.a!==lastArea?2:0)}));
+  if(!cand.length)return{all:true};
+  cand.sort((a,b)=>b.score-a.score);
+  const r=cand[0].s;
+  return{sea:r,topTag,lastArea,reason:`'${topTag}' 분위기의 바다를 가장 자주 남겼어요. 가장 최근 기록은 ${lastArea}쪽이라, ${r.a===lastArea?'같은 권역의':'다른 권역의'} ${r.n}을 골랐어요.`};
+}
+
+/* ════════════════ 사진: EXIF(날짜·GPS) · 색 추출 · 썸네일 ════════════════ */
+function parseExif(buf){
+  try{
+    const v=new DataView(buf);if(v.getUint16(0)!==0xFFD8)return{};
+    let off=2;
+    while(off<v.byteLength-4){
+      const m=v.getUint16(off);off+=2;
+      if(m===0xFFE1){
+        const len=v.getUint16(off);
+        if(v.getUint32(off+2)===0x45786966)return readTiff(v,off+8);
+        off+=len;
+      }else if((m&0xFF00)===0xFF00)off+=v.getUint16(off);else break;
+    }
+  }catch(e){}
+  return{};
+}
+function readTiff(v,s){
+  const le=v.getUint16(s)===0x4949,g16=o=>v.getUint16(o,le),g32=o=>v.getUint32(o,le);
+  const ifd=o=>{const map={},n=g16(o);for(let i=0;i<n;i++){const p=o+2+i*12,tag=g16(p),type=g16(p+2),cnt=g32(p+4);const size=({1:1,2:1,3:2,4:4,5:8}[type]||1)*cnt;map[tag]={type,cnt,pos:size>4?s+g32(p+8):p+8,val:g32(p+8)}}return map};
+  const str=e=>{let r='';for(let i=0;i<e.cnt-1;i++)r+=String.fromCharCode(v.getUint8(e.pos+i));return r};
+  const rat=(e,i)=>g32(e.pos+i*8)/(g32(e.pos+i*8+4)||1);
+  const i0=ifd(s+g32(s+4)),out={};
+  if(i0[0x8769]){const ex=ifd(s+i0[0x8769].val);const dt=ex[0x9003]&&str(ex[0x9003]);if(dt){const m=dt.match(/(\d+):(\d+):(\d+) (\d+):(\d+):(\d+)/);if(m)out.date=new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+m[6])}}
+  if(i0[0x8825]){const g=ifd(s+i0[0x8825].val);
+    if(g[2]&&g[4]){const dms=e=>rat(e,0)+rat(e,1)/60+rat(e,2)/3600;let lat=dms(g[2]),lng=dms(g[4]);
+      if(g[1]&&str(g[1])==='S')lat=-lat;if(g[3]&&str(g[3])==='W')lng=-lng;out.lat=lat;out.lng=lng}}
+  return out;
+}
+function extractColors(img){
+  const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.drawImage(img,0,0,48,48);
+  const px=x.getImageData(0,0,48,48).data,b={};
+  for(let i=0;i<px.length;i+=4){const r=px[i],g=px[i+1],bl=px[i+2],l=.3*r+.59*g+.11*bl;if(l<28||l>238)continue;const k=(r>>5)+','+(g>>5)+','+(bl>>5);(b[k]=b[k]||{n:0,r:0,g:0,b:0});b[k].n++;b[k].r+=r;b[k].g+=g;b[k].b+=bl}
+  const list=Object.values(b).sort((a,b)=>b.n-a.n).map(o=>[o.r/o.n,o.g/o.n,o.b/o.n]),out=[];
+  for(const c of list){if(out.every(o=>Math.hypot(o[0]-c[0],o[1]-c[1],o[2]-c[2])>55))out.push(c);if(out.length===3)break}
+  return out.map(c=>'#'+c.map(v=>pad(Math.round(v).toString(16))).join(''));
+}
+function thumb(img,max=360){const r=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)}
+async function onPhoto(file){
+  const buf=await file.arrayBuffer(),ex=parseExif(buf);
+  const url=URL.createObjectURL(file);const img=new Image();
+  img.onload=()=>{
+    S.draft.photo=thumb(img);S.draft.colors=extractColors(img);
+    const info={date:ex.date||null,lat:ex.lat,lng:ex.lng,fromFile:!ex.date};
+    if(ex.date){S.draft.when=ex.date.getTime()}else if(file.lastModified){S.draft.when=file.lastModified;info.date=new Date(file.lastModified)}
+    if(ex.lat!=null){const n=nearestSea(ex.lat,ex.lng);info.near=n;if(n.km<40)S.draft.sea=n.s.id}
+    S.draft.exif=info;URL.revokeObjectURL(url);render();
+  };img.src=url;
+}
+
+/* ════════════════ 화면 렌더 ════════════════ */
+const $app=document.getElementById('app');
+function render(){
+  const band=bandOf(new Date()),p=BANDS[band];
+  const sc=document.getElementById('scene');
+  sc.style.background=band==='밤'?`linear-gradient(180deg,${p[0]},${p[1]} 60%,${p[2]})`:`linear-gradient(180deg,#e4e7e3 0%,${p[0]} 30%,#b9ccd3 56%,${p[1]} 100%)`;
+  $app.innerHTML=S.screen==='pick'?viewPick():viewDiary();
+  bindDiary();
+}
+function viewPick(){
+  const cnt=id=>DB.entries.filter(e=>e.nb===id).length;
+  return `
+  <div class="topbar"><div class="brand"><b>파랑성</b><i>한 겹</i></div><span class="note">prototype v0.1 · 기록은 이 브라우저에만 저장돼요</span></div>
+  <div class="hero">
+    <small>PARANGSEONG · 波浪聲</small>
+    <div class="logo"><h1>파랑성</h1><span class="gyeop">한 겹</span></div>
+    <p>파도 소리가 귓가에 쌓이듯,<br>하루를 한 겹씩 남깁니다.</p>
+  </div>
+  <div class="shelf">
+    ${Object.values(NB).map(n=>`
+    <div class="folder ${n.cls}" data-open="${n.id}">
+      <div class="tab">${n.en.toUpperCase()}</div>
+      <div class="body" style="background:${n.tint}">
+        <div><div class="en">${n.en}</div><h3>${n.name}</h3><div class="lines"><i></i><i></i><i></i></div><div class="desc">${n.desc.replace('\n','<br>')}</div></div>
+        <div><div class="size">${n.size}</div><div class="count">${cnt(n.id)?`${cnt(n.id)}겹 쌓였어요`:'아직 비어 있어요'}</div></div>
+        <div class="stamp">波浪<br>聲</div>
+      </div>
+    </div>`).join('')}
+  </div>
+  <p class="hint">다이어리를 하나 골라 열어 보세요 · 판형 비율은 실제 크기를 따라가요</p>`;
+}
+function viewDiary(){
+  const nb=NB[S.nb];
+  const tabs=[['write','기록'],['tide','물때'],['blue','나의 파랑'],['next','다음 바다']];
+  return `
+  <div class="topbar"><div class="brand" style="cursor:pointer" data-back><b>파랑성</b><i>한 겹</i></div>
+    <div class="row"><button class="pill" data-back>← 다이어리 고르기</button><button class="pill" data-seed>샘플 기록 넣기</button><button class="pill" data-clear>기록 비우기</button></div></div>
+  <div class="shell">
+    <div class="tabs">${tabs.map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
+    <div class="book nb-${nb.cls.replace('f-','')}" style="--tint:${nb.tint}">${S.tab==='write'?pgWrite(nb):S.tab==='tide'?pgTide():S.tab==='blue'?pgBlue():pgNext()}</div>
+  </div>
+  ${S.modal?viewCard(S.modal):''}`;
+}
+
+function pgWrite(nb){
+  const d=S.draft,now=d.when?new Date(d.when):new Date(),tid=tideAt(now),band=bandOf(now);
+  const es=entriesOf(nb.id),today=new Date();
+  const ago=es.filter(e=>{const x=new Date(e.date);return x.getMonth()===today.getMonth()&&x.getDate()===today.getDate()&&x.getFullYear()<today.getFullYear()})[0];
+  const ex=d.exif;
+  return `
+  <div class="page">
+    <h2>오늘의 한 겹</h2><div class="sub">${nb.name} · ${nb.size}</div>
+    <div class="field"><label>사진 (날짜·위치는 이 기기 안에서만 읽어요)</label>
+      <div class="drop">${d.photo?`<img src="${d.photo}">`:`<img alt="" style="opacity:.25">`}
+        <div><label class="btn ghost" style="display:inline-block;cursor:pointer;margin:0">사진 고르기<input type="file" accept="image/*" hidden data-photo></label>
+        <div class="chips">${d.colors.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div></div></div>
+      ${ex?`<div class="exif" style="margin-top:8px">
+        촬영 ${ex.date?`<em>${fmtDate(ex.date)} ${fmtTime(ex.date)}</em>${ex.fromFile?' (사진 정보에는 없어 파일 날짜를 썼어요)':''}`:'날짜 정보 없음'} ·
+        위치 ${ex.lat!=null?`<em>${ex.lat.toFixed(3)}, ${ex.lng.toFixed(3)}</em> → 가까운 바다 <em>${ex.near.s.n}</em> (${ex.near.km.toFixed(1)}km)${ex.near.km>=40?' · 제주 밖이라 자동 선택은 하지 않았어요':''}`:'GPS 정보가 없어요. 바다를 직접 골라 주세요'}
+        <br>추출한 색 ${d.colors.length}개 → 나의 파랑에 쌓여요</div>`:''}
+    </div>
+    <div class="field"><label>날짜와 시간</label><input type="datetime-local" id="when" value="${toLocalInput(now)}"></div>
+    <div class="field"><label>바다</label><select id="sea"><option value="">제주 어딘가</option>${SEAS.map(s=>`<option value="${s.id}" ${d.sea===s.id?'selected':''}>${s.n} · ${s.a}</option>`).join('')}</select></div>
+    <div class="field"><label>오늘의 소리 (40자 이하는 잔물결, 넘으면 너울)</label><textarea id="text" placeholder="귓가에 남은 것을 적어 보세요"></textarea></div>
+    <div class="row"><button class="btn" data-save>한 겹 남기기</button><span class="exif" id="wc"></span></div>
+    <div class="live" id="live">${liveHTML(now,tid,band)}</div>
+  </div>
+  <div class="page">
+    <h2>쌓인 겹</h2><div class="sub">${es.length} layers</div>
+    ${ago?`<div class="yearago"><b>작년 오늘의 바다</b><br>${fmtDate(new Date(ago.date))} · ${seaBy(ago.sea)?seaBy(ago.sea).n:'제주'}<br>“${ago.text}”</div>`:''}
+    <div class="entries">${es.length?es.map((e,i)=>entryHTML(e,es.length-i-1)).join(''):`<div class="empty">아직 한 겹도 없어요.<br>왼쪽에 오늘의 소리를 적으면<br>이곳에 한 겹씩 쌓여요.<br><br><small>“샘플 기록 넣기”를 누르면 화면을 미리 볼 수 있어요.</small></div>`}</div>
+  </div>`;
+}
+const liveHTML=(now,tid,band)=>`<b>${fmtDate(now)} ${fmtTime(now)}</b> · ${band} · ${seasonOf(now)}<br>물때 <b>${tid.n}물</b> (${tid.kind}) · 지금은 <b>${tid.state}</b> 즈음 <span style="opacity:.55">— 시안용 추정값</span>`;
+function entryHTML(e,idx){
+  const d=new Date(e.date),sea=seaBy(e.sea),same=DB.entries.filter(x=>x.nb===e.nb&&new Date(x.date).toDateString()===d.toDateString()).length;
+  const w=waveOf(e.text,same),cols=e.colors&&e.colors.length?e.colors:BANDS[bandOf(d)];
+  const bc=w==='잔물결'?'':w==='너울'?'n':'m';
+  const r=((e.id.charCodeAt(2)||0)%5-2)*.5;
+  return `<div class="entry" style="--r:${r}deg;--c1:${cols[0]};--c2:${cols[cols.length-1]}">
+    ${e.photo?`<img class="thumb" src="${e.photo}">`:`<div class="thumb"></div>`}
+    <div style="flex:1;min-width:0"><div class="meta"><span class="badge ${bc}">${w}${w==='물때'?` · 하루 ${same}겹`:''}</span><span>${fmtDate(d)} ${fmtTime(d)}</span><span>${sea?sea.n:'제주'}</span></div>
+    <div class="txt">${esc(e.text)}</div><div class="say">${sayFor(e,idx)}</div></div>
+    <button class="del" data-del="${e.id}">지우기</button></div>`;
+}
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function pgTide(){
+  const day=S.tideDate?new Date(S.tideDate):new Date(),ti=tideInfo(day);
+  const W=420,H=190,x=t=>20+t/24*(W-40),y=v=>H/2-v*ti.amp*62;
+  let path='';for(let t=0;t<=24;t+=.25){path+=(t?'L':'M')+x(t).toFixed(1)+','+y(Math.cos(2*Math.PI*(t-ti.hw0)/ti.P)).toFixed(1)}
+  const nowD=new Date(),isToday=nowD.toDateString()===day.toDateString(),nt=nowD.getHours()+nowD.getMinutes()/60;
+  const areas=['전체','북','동','남','서','우도'],list=SEAS.filter(s=>S.area==='전체'||s.a===S.area);
+  const cnt=id=>DB.entries.filter(e=>e.sea===id).length;
+  return `
+  <div class="page tide"><h2>물때</h2><div class="sub">tide table · ${fmtDate(day)}</div>
+    <div class="field"><input type="date" id="tdate" value="${day.getFullYear()}-${pad(day.getMonth()+1)}-${pad(day.getDate())}" style="padding:8px 10px;border-radius:8px;border:1px solid rgba(18,48,74,.2);background:rgba(255,255,255,.55)"></div>
+    <div class="bigname">${ti.n}물 · ${ti.kind}</div>
+    <svg viewBox="0 0 ${W} ${H}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8CC8E8" stop-opacity=".7"/><stop offset="1" stop-color="#1F6A9A" stop-opacity=".12"/></linearGradient></defs>
+      <path d="${path}L${x(24)},${H}L${x(0)},${H}Z" fill="url(#g)"/><path d="${path}" fill="none" stroke="#12304A" stroke-width="1.6"/>
+      ${[0,6,12,18,24].map(t=>`<text x="${x(t)}" y="${H-4}" font-size="10" text-anchor="middle" fill="#12304A" opacity=".6">${pad(t)}</text>`).join('')}
+      ${ti.ev.map(e=>`<circle cx="${x(e.t)}" cy="${y(e.type==='만조'?1:-1)}" r="4" fill="${e.type==='만조'?'#1F6A9A':'#E8916B'}"/>`).join('')}
+      ${isToday?`<line x1="${x(nt)}" x2="${x(nt)}" y1="8" y2="${H-18}" stroke="#E8916B" stroke-dasharray="3 3"/><text x="${x(nt)}" y="14" font-size="10" fill="#E8916B" text-anchor="middle">지금</text>`:''}</svg>
+    <table class="tbl">${ti.ev.map(e=>`<tr><td>${e.type}</td><td>${hh(e.t)}</td></tr>`).join('')}</table>
+    <p class="caveat">※ 시안용 계산값이에요. 달의 나이로 어림한 것이고, 실제 서비스에서는 국립해양조사원 자료를 내장해 바다별로 정확한 시각을 보여줄 거예요.</p>
+  </div>
+  <div class="page"><h2>제주 바다 15곳</h2><div class="sub">${list.length} seas</div>
+    <div class="areas">${areas.map(a=>`<button class="${S.area===a?'on':''}" data-area="${a}">${a}</button>`).join('')}</div>
+    <div class="seas">${list.map(s=>`<div class="sea"><span class="dot" style="background:${s.c}"></span><b>${s.n}</b>${s.a} · ${s.t}<br><span style="opacity:.75">${s.d}</span>${cnt(s.id)?`<br><span style="color:var(--blue)">${cnt(s.id)}겹 남김</span>`:''}</div>`).join('')}</div>
+  </div>`;
+}
+function pgBlue(){
+  const es=DB.entries,cols=[];es.forEach(e=>(e.colors&&e.colors.length?e.colors:BANDS[bandOf(new Date(e.date))]).forEach(c=>cols.push(c)));
+  const byBand={'새벽':0,'한낮':0,'노을':0,'밤':0},bySea={};
+  es.forEach(e=>{byBand[bandOf(new Date(e.date))]++;if(e.sea)bySea[e.sea]=(bySea[e.sea]||0)+1});
+  const max=Math.max(1,...Object.values(byBand)),topBand=Object.entries(byBand).sort((a,b)=>b[1]-a[1])[0];
+  const topSea=Object.entries(bySea).sort((a,b)=>b[1]-a[1])[0];
+  return `
+  <div class="page"><h2>나의 파랑</h2><div class="sub">my blue · ${es.length} layers</div>
+    ${es.length?`<div class="strip">${cols.map(c=>`<i style="background:${c}"></i>`).join('')}</div>
+    <p class="caveat" style="margin-top:8px">사진에서 뽑은 색과, 사진이 없는 날은 그 시간대의 색을 한 줄로 이었어요.</p>
+    <div class="bigname">${topBand[1]?`${topBand[0]}의 사람`:''}</div>
+    <p style="font-family:var(--serif);line-height:1.9;font-size:14px">${topSea?`가장 많이 남긴 바다는 <b>${seaBy(topSea[0]).n}</b>(${topSea[1]}겹)이에요.<br>`:''}${topBand[1]?`기록의 ${Math.round(topBand[1]/es.length*100)}%가 ${topBand[0]}에 쌓였어요.`:''}</p>`:`<div class="empty">기록이 쌓이면 이곳에<br>나만의 파랑이 한 줄로 이어져요.</div>`}
+  </div>
+  <div class="page"><h2>시간대별 겹</h2><div class="sub">by time of day</div>
+    <div class="bars">${Object.entries(byBand).map(([k,v])=>`<div class="bar"><b style="font-family:var(--serif)">${k}</b><span style="width:${v/max*100}%;background:${BANDS[k][1]}"></span><i style="font-style:normal">${v}</i></div>`).join('')}</div>
+    <h2 style="margin-top:28px">바다별 겹</h2><div class="sub">by sea</div>
+    <div class="bars">${Object.entries(bySea).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="bar"><b style="font-family:var(--serif)">${seaBy(k).n}</b><span style="width:${v/Math.max(...Object.values(bySea))*100}%;background:${seaBy(k).c}"></span><i style="font-style:normal">${v}</i></div>`).join('')||'<div class="empty">아직 바다가 없어요.</div>'}</div>
+  </div>`;
+}
+function pgNext(){
+  const r=recommend();
+  const bx=lng=>(lng-126.15)/(127.0-126.15)*100,by=lat=>(33.6-lat)/(33.6-33.2)*100;
+  const visited=new Set(DB.entries.map(e=>e.sea));
+  return `
+  <div class="page"><h2>다음 제주 바다</h2><div class="sub">where next</div>
+    ${!r?`<div class="empty">바다를 하나 이상 남기면<br>다음 바다를 골라 드려요.</div>`:r.all?`<div class="next"><div class="big">15곳 모두</div><p>열다섯 곳을 모두 한 겹씩 남겼어요.</p></div>`:
+    `<div class="next"><div class="sub" style="margin:0">next</div><div class="big">${r.sea.n}</div><p>${r.sea.a}쪽 · ${r.sea.t}<br>${r.sea.d}.</p><p style="font-size:13px;opacity:.85">${r.reason}</p></div>`}
+    <p class="caveat">규칙: ① 안 가 본 곳 ② 가장 자주 남긴 분위기 태그와 같은 곳 ③ 마지막 기록과 다른 권역. 점수가 높은 곳을 골라요. 서버나 AI 없이 이 브라우저 안에서 계산해요.</p>
+  </div>
+  <div class="page"><h2>바다 지도</h2><div class="sub">visited · not yet</div>
+    <div class="maplike"><svg viewBox="0 0 100 100" preserveAspectRatio="none">
+      <ellipse cx="50" cy="52" rx="45" ry="26" fill="rgba(169,183,154,.45)"/>
+      ${SEAS.map(s=>{const v=visited.has(s.id),rec=r&&r.sea&&r.sea.id===s.id;return `<g><circle cx="${bx(s.lng)}" cy="${by(s.lat)}" r="${rec?3.2:1.7}" fill="${v?'#1F6A9A':rec?'#E8916B':'rgba(255,255,255,.8)'}" stroke="#12304A" stroke-width=".3">${rec?'<animate attributeName="r" values="2.4;3.8;2.4" dur="2.4s" repeatCount="indefinite"/>':''}</circle><text x="${bx(s.lng)}" y="${by(s.lat)-3}" font-size="3" text-anchor="middle" fill="#12304A">${s.n}</text></g>`}).join('')}
+    </svg></div>
+    <p class="caveat">파란 점은 다녀온 바다, 주황 점은 다음 바다예요. 좌표는 대략값이고 실제 지도는 나중에 붙일 수 있어요.</p>
+  </div>`;
+}
+function viewCard(e){
+  const d=new Date(e.date),sea=seaBy(e.sea),b=BANDS[bandOf(d)],idx=entriesOf(e.nb).length-1;
+  const bg=e.photo?`background-image:url(${e.photo})`:`background:linear-gradient(160deg,${b[0]},${b[1]} 60%,${b[2]})`;
+  return `<div class="modal" data-closemodal>
+    <div><div class="card45" onclick="event.stopPropagation()"><div class="bg" style="${bg}"></div><div class="veil"></div>
+      <div class="d">${fmtDate(d)} · ${sea?sea.n:'제주'}</div>
+      <div><div class="m">${esc(e.text)}</div><div class="s">${sayFor(e,idx)}</div>
+      <div class="f"><span>#오늘의한겹</span><span>파랑성 한 겹</span></div></div></div>
+    <p class="note" style="text-align:center;color:#fff;margin-top:14px;font-size:14px">SNS 공유용 4:5 카드 미리보기 · 아무 곳이나 누르면 닫혀요</p></div></div>`;
+}
+
+/* ════════════════ 이벤트 ════════════════ */
+function bindDiary(){
+  const q=s=>$app.querySelectorAll(s);
+  q('[data-open]').forEach(el=>el.onclick=()=>{S.screen='diary';S.nb=el.dataset.open;S.tab='write';scrollTo(0,0);render()});
+  q('[data-back]').forEach(el=>el.onclick=()=>{S.screen='pick';render()});
+  q('[data-tab]').forEach(el=>el.onclick=()=>{S.tab=el.dataset.tab;render()});
+  q('[data-area]').forEach(el=>el.onclick=()=>{S.area=el.dataset.area;render()});
+  q('[data-seed]').forEach(el=>el.onclick=seed);
+  q('[data-clear]').forEach(el=>el.onclick=()=>{if(confirm('이 브라우저에 저장된 모든 기록을 지울까요? 되돌릴 수 없어요.')){DB={entries:[]};save();render()}});
+  q('[data-del]').forEach(el=>el.onclick=()=>{DB.entries=DB.entries.filter(e=>e.id!==el.dataset.del);save();render()});
+  q('[data-closemodal]').forEach(el=>el.onclick=()=>{S.modal=null;render()});
+  const ph=$app.querySelector('[data-photo]');if(ph)ph.onchange=()=>ph.files[0]&&onPhoto(ph.files[0]);
+  const td=$app.querySelector('#tdate');if(td)td.onchange=()=>{S.tideDate=td.value?td.value+'T12:00':null;render()};
+  const when=$app.querySelector('#when'),sea=$app.querySelector('#sea'),text=$app.querySelector('#text');
+  if(when){
+    const upd=()=>{const d=new Date(when.value||Date.now());S.draft.when=d.getTime();document.getElementById('live').innerHTML=liveHTML(d,tideAt(d),bandOf(d))};
+    when.onchange=upd;
+    sea.onchange=()=>{S.draft.sea=sea.value||null};
+    text.oninput=()=>{const n=text.value.length;document.getElementById('wc').textContent=`${n}자 · ${n>40?'너울':'잔물결'}`;S.draft.text=text.value};
+    if(S.draft.text){text.value=S.draft.text;text.oninput()}
+    $app.querySelector('[data-save]').onclick=()=>{
+      const t=text.value.trim();if(!t){text.focus();return}
+      const e={id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),nb:S.nb,date:new Date(when.value||Date.now()).toISOString(),text:t,sea:sea.value||null,photo:S.draft.photo,colors:S.draft.colors};
+      DB.entries.push(e);save();S.draft={photo:null,colors:[],exif:null,sea:null,when:null};S.modal=e;render();
+    };
+  }
+}
+function seed(){
+  if(DB.entries.length&&!confirm('샘플 기록을 추가할까요?'))return;
+  const now=new Date(),ly=new Date(now);ly.setFullYear(now.getFullYear()-1);
+  const mk=(d,h,sea,text)=>{const x=new Date(d);x.setHours(h,20);return{id:'s'+Math.random().toString(36).slice(2,8),nb:S.nb,date:x.toISOString(),text,sea,photo:null,colors:[]}};
+  const dAgo=n=>{const x=new Date(now);x.setDate(x.getDate()-n);return x};
+  DB.entries.push(
+    mk(ly,17,'iho','말 등대 뒤로 하늘이 천천히 식었다. 파도 소리가 오래 따라왔다.'),
+    mk(dAgo(21),6,'gwangchigi','새벽 물이 차가웠다.'),
+    mk(dAgo(14),12,'hyeopjae','비양도가 또렷한 날. 물빛이 투명해서 한참 서 있었다. 발목까지 들어가니 모래가 천천히 빠져나갔다.'),
+    mk(dAgo(14),18,'hyeopjae','같은 자리, 노을.'),
+    mk(dAgo(9),15,'gimnyeong','바람이 센 날의 파랑.'),
+    mk(dAgo(3),20,'wolljeong','밤바다는 소리만 남는다.'),
+    mk(dAgo(1),9,'sehwa','낮은 파도, 느린 아침.'));
+  save();render();
+}
+
+/* 장식: 흩뿌려진 잉크 별 · 보케 · 물결 */
+(function deco(){
+  const sc=document.getElementById('scene'),st=document.getElementById('stars');
+  [[12,18,120,'#F6DCC8'],[78,12,160,'#E1F2F7'],[64,40,90,'#E8B49A'],[28,52,140,'#fff'],[90,62,110,'#F6DCC8'],[8,72,100,'#E1F2F7']].forEach(([x,y,s,c],i)=>{
+    const b=document.createElement('div');b.className='bokeh';b.style.cssText=`left:${x}%;top:${y}%;width:${s}px;height:${s}px;background:radial-gradient(circle,${c},transparent 70%);animation-delay:${-i*2.3}s;animation-duration:${12+i*2}s`;sc.appendChild(b)});
+  [[22,70],[68,78],[48,64]].forEach(([x,y],i)=>{const r=document.createElement('div');r.className='ring';r.style.cssText=`left:${x}%;top:${y}%;animation-delay:${-i*2.4}s`;sc.appendChild(r)});
+  [[5,22,'✦',22],[94,30,'✧',18],[17,86,'✦',16],[88,84,'✦',26],[50,5,'✧',14],[72,92,'✧',18],[35,34,'·',30],[60,58,'·',26]].forEach(([x,y,c,s])=>{const e=document.createElement('span');e.textContent=c;e.style.cssText=`left:${x}%;top:${y}%;font-size:${s}px`;st.appendChild(e)});
+})();
+render();
+</script>
+</body>
+</html>
