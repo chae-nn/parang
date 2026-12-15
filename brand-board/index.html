@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파랑성 브랜드 보드 만들기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#12304A;--paper:#F4F1EA}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Gowun Dodum',sans-serif;background:#e6e2d9;color:var(--deep)}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+h1{font-family:'Gowun Batang',serif;font-size:24px;letter-spacing:.06em;margin-bottom:4px}
+.sub{font-size:13px;color:rgba(18,48,74,.65);margin-bottom:18px}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 16px;background:rgba(255,255,255,.55);border-radius:12px;margin-bottom:16px;font-size:13.5px}
+.btn{padding:9px 16px;border-radius:99px;border:1px solid rgba(18,48,74,.3);background:#fff;cursor:pointer;font:inherit}
+.btn.solid{background:var(--deep);color:var(--paper);border-color:var(--deep)}
+label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+input[type=range]{width:120px}
+canvas{width:100%;height:auto;display:block;border-radius:6px;box-shadow:0 16px 40px rgba(18,48,74,.25)}
+.drop{outline:2px dashed transparent;outline-offset:6px;border-radius:8px;transition:outline-color .2s}
+.drop.over{outline-color:#1F6A9A}
+.note{font-size:12.5px;color:rgba(18,48,74,.65);margin-top:12px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>브랜드 보드 만들기</h1>
+  <p class="sub">설문 "브랜드 소개" 쪽에 넣을 이미지 1장 · 1600 × 900 px (16:9)</p>
+
+  <div class="tools">
+    <label class="btn solid">로고 파일 넣기<input type="file" id="logo" accept="image/svg+xml,image/png,image/jpeg,image/webp" hidden></label>
+    <label>배경 <select id="bg"><option value="paper">모래 종이 (밝게)</option><option value="deep">깊은 바다 (어둡게)</option></select></label>
+    <label>로고 크기 <input type="range" id="scale" min="40" max="100" value="78"></label>
+    <label><input type="checkbox" id="hex" checked> 색 코드 표시</label>
+    <label><input type="checkbox" id="grain" checked> 종이 질감</label>
+    <button class="btn" id="save">PNG로 저장</button>
+  </div>
+
+  <div class="drop" id="dropzone"><canvas id="cv" width="1600" height="900"></canvas></div>
+  <p class="note">
+    로고 파일(SVG 권장, PNG도 가능)을 버튼으로 고르거나 보드 위로 끌어다 놓으세요. 배경이 투명한 로고가 가장 잘 어울려요.<br>
+    설문 응답에 영향을 주지 않도록 이름의 뜻(波浪聲)이나 "감성적인" 같은 평가 문구는 넣지 않았어요.<br>
+    파일은 이 브라우저 안에서만 처리되고 어디에도 올라가지 않아요.
+  </p>
+</div>
+
+<script>
+const PALETTE=[['깊은 바다','#12304A'],['물빛 파랑','#1F6A9A'],['잔물결','#8CC8E8'],['모래 종이','#F4F1EA'],['노을','#E8916B']];
+const MESSAGE='파도 소리가 귓가에 쌓이듯, 하루를 한 겹씩 남깁니다.';
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),W=1600,H=900;
+let logo=null;
+
+/* 종이 질감: 한 번 만들어 두고 재사용 */
+const grain=(()=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),d=g.createImageData(W,H);
+  for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=14}g.putImageData(d,0,0);return c})();
+
+function draw(){
+  const dark=document.getElementById('bg').value==='deep';
+  const fg=dark?'#F4F1EA':'#12304A',muted=dark?'rgba(244,241,234,.6)':'rgba(18,48,74,.55)',line=dark?'rgba(244,241,234,.18)':'rgba(18,48,74,.14)';
+  x.clearRect(0,0,W,H);
+  x.fillStyle=dark?'#12304A':'#F4F1EA';x.fillRect(0,0,W,H);
+  if(document.getElementById('grain').checked){x.save();x.globalCompositeOperation=dark?'screen':'multiply';x.drawImage(grain,0,0);x.restore()}
+
+  /* 머리말 */
+  x.fillStyle=muted;x.font='22px "Gowun Dodum"';x.textBaseline='alphabetic';
+  x.fillText('브랜드 소개',96,96);
+  x.textAlign='right';x.fillText('로고 시안',W-96,96);x.textAlign='left';
+  x.strokeStyle=line;x.lineWidth=1.5;x.beginPath();x.moveTo(96,120);x.lineTo(W-96,120);x.stroke();
+
+  /* 로고 영역 */
+  const box={x:96,y:150,w:W-192,h:430};
+  if(logo){
+    const s=document.getElementById('scale').value/100;
+    const r=Math.min(box.w*s/logo.width,box.h*s/logo.height);
+    const lw=logo.width*r,lh=logo.height*r;
+    x.drawImage(logo,box.x+(box.w-lw)/2,box.y+(box.h-lh)/2,lw,lh);
+  }else{
+    x.setLineDash([10,10]);x.strokeStyle=muted;x.strokeRect(box.x+box.w*.2,box.y+40,box.w*.6,box.h-80);x.setLineDash([]);
+    x.fillStyle=muted;x.font='28px "Gowun Dodum"';x.textAlign='center';x.fillText('여기에 로고가 들어가요',W/2,box.y+box.h/2+10);x.textAlign='left';
+  }
+
+  /* 메시지 */
+  x.fillStyle=fg;x.font='40px "Gowun Batang"';x.textAlign='center';
+  x.fillText(MESSAGE,W/2,650);x.textAlign='left';
+
+  /* 색 팔레트 */
+  const n=PALETTE.length,gap=20,top=708,sw=(W-192-gap*(n-1))/n,sh=86;
+  PALETTE.forEach(([name,hex],i)=>{
+    const px=96+i*(sw+gap);
+    x.fillStyle=hex;roundRect(px,top,sw,sh,10);x.fill();
+    if(hex==='#F4F1EA'||(dark&&hex==='#12304A')){x.strokeStyle=dark?'rgba(244,241,234,.45)':'rgba(18,48,74,.25)';x.lineWidth=2;roundRect(px,top,sw,sh,10);x.stroke()}
+    x.fillStyle=fg;x.font='24px "Gowun Dodum"';x.fillText(name,px,top+sh+40);
+    if(document.getElementById('hex').checked){x.fillStyle=muted;x.font='20px "Gowun Dodum"';x.textAlign='right';x.fillText(hex,px+sw,top+sh+40);x.textAlign='left'}
+  });
+}
+function roundRect(px,py,w,h,r){x.beginPath();x.moveTo(px+r,py);x.arcTo(px+w,py,px+w,py+h,r);x.arcTo(px+w,py+h,px,py+h,r);x.arcTo(px,py+h,px,py,r);x.arcTo(px,py,px+w,py,r);x.closePath()}
+
+function loadLogo(file){
+  if(!file||!/^image\//.test(file.type))return;
+  const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{
+    /* 크기 정보가 없는 SVG는 기본 크기로 */
+    if(!img.width||!img.height){img.width=1200;img.height=400}
+    logo=img;draw();
+  };
+  img.src=url;
+}
+document.getElementById('logo').onchange=e=>loadLogo(e.target.files[0]);
+['bg','scale','hex','grain'].forEach(id=>document.getElementById(id).oninput=draw);
+const dz=document.getElementById('dropzone');
+dz.ondragover=e=>{e.preventDefault();dz.classList.add('over')};
+dz.ondragleave=()=>dz.classList.remove('over');
+dz.ondrop=e=>{e.preventDefault();dz.classList.remove('over');loadLogo(e.dataTransfer.files[0])};
+document.getElementById('save').onclick=()=>{
+  const a=document.createElement('a');a.download='파랑성_브랜드보드_1600x900.png';a.href=cv.toDataURL('image/png');a.click();
+};
+document.fonts.ready.then(draw);draw();
+</script>
+</body>
+</html>
