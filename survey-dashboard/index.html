@@ -182,14 +182,17 @@ let ALL=[],RAW=0,EXC={age:0,straight:0},MISS=[],DEMO=false,GROUP='all';
 const groupOf=r=>['최근 1년 안에','1~2년 전'].includes(r[2])?'core':'comp';
 function load(rows,demo){
   if(rows.length<2){setStatus('응답이 없거나 형식이 맞지 않아요.');return}
-  const {recs,miss}=toRecords(rows);MISS=miss;RAW=recs.length;DEMO=!!demo;
+  const {recs,miss}=toRecords(rows);MISS=miss;RAW=recs.length;
+  // '구분' 열에 '가상'이 있는 파일(가상 CSV)도 예시 데이터로 표시해요
+  const gi=rows[0].findIndex(h=>String(h).trim()==='구분');
+  DEMO=!!demo||(gi>=0&&rows.slice(1).some(r=>r[gi]==='가상'));
   EXC={age:0,straight:0};
   ALL=recs.filter(r=>{
     if(['만 19세 이하','40세 이상'].includes(r[1])){EXC.age++;return false}
     const sc=Object.keys(Q).filter(n=>Q[n].k==='l'&&r[n]).map(n=>r[n]);
     if(sc.length>=8&&sc.every(v=>v===sc[0])){EXC.straight++;return false}
     return true});
-  setStatus(`${demo?'예시 데이터':'응답'} ${RAW}건을 읽었어요.`);
+  setStatus(`${DEMO?'예시 데이터':'응답'} ${RAW}건을 읽었어요.`);
   render();
 }
 const setStatus=t=>document.getElementById('status').textContent=t;
