@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파랑성 한 겹 — 화면별 주소 (피그마 가져오기용)</title>
+<link rel="icon" href="assets/symbol.svg">
+<style>
+:root{--deep:#12304A;--blue:#1F6A9A;--sand:#F4F1EA;--line:#DDD8CC;--mute:#5B6670}
+*{box-sizing:border-box}
+body{margin:0;background:var(--sand);color:var(--deep);font:15px/1.6 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{max-width:980px;margin:0 auto;padding:36px 20px 64px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+header img{height:34px}
+h1{font-size:22px;margin:0}
+h2{font-size:17px;margin:34px 0 10px}
+p.lead{color:var(--mute);margin:6px 0 18px}
+ol.how{margin:0 0 8px;padding-left:20px;color:var(--deep)}
+ol.how li{margin:2px 0}
+.tip{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--mute);font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid #EEEAE0;vertical-align:middle}
+th{background:var(--deep);color:#fff;font-weight:600;font-size:13px}
+tr:last-child td{border-bottom:0}
+td.n{width:34px;color:var(--mute);font-variant-numeric:tabular-nums}
+td.name b{display:block}
+td.name span{color:var(--mute);font-size:13px}
+td.act{white-space:nowrap;text-align:right;width:170px}
+code{display:block;font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--mute);word-break:break-all;margin-top:2px}
+a.btn,button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;color:var(--deep);border-radius:999px;padding:5px 12px;cursor:pointer;text-decoration:none;margin-left:4px}
+button{background:var(--deep);color:#fff;border-color:var(--deep)}
+button.ok{background:var(--blue);border-color:var(--blue)}
+a.btn:hover{background:#E7F0F6}
+</style>
+</head>
+<body>
+<main>
+<header><img src="assets/logo-web.svg" alt="파랑성 한 겹"><h1>화면별 주소</h1></header>
+<p class="lead">피그마로 가져올 화면을 하나씩 바로 여는 주소예요. 샘플 기록이 채워진 상태로 열리고, 이 주소로 연 화면의 기록은 저장되지 않아요.</p>
+<ol class="how">
+<li>피그마에서 html.to.design 플러그인을 열어요.</li>
+<li>아래에서 <b>주소 복사</b>를 눌러 플러그인 주소 칸에 붙여 넣어요.</li>
+<li>화면 크기는 모바일 390, 데스크톱 1440을 추천해요. 화면마다 반복해요.</li>
+</ol>
+<p class="tip">모든 주소에는 <b>motion=0</b>이 붙어 있어서 물결·별 같은 장식 움직임이 멈춘 상태로 열려요. 책이 뽑혀 나오는 모션과 화면 사이 이동은 피그마로 들어가지 않으니, 피그마 Prototype 탭에서 화면끼리 이어 주세요.</p>
+<div id="lists"></div>
+</main>
+<script>
+const NB={ripple:'잔물결 노트',swell:'너울 노트',tide:'물때 다이어리'};
+const TAB={write:'기록',tide:'물때',blue:'나의 파랑',next:'다음 바다'};
+const groups=[
+  ['책장 (시작 화면)',[
+    ['책장 · 한낮','노트 3종이 꽂힌 첫 화면','band=day'],
+    ['책장 · 밤','밤 시간대 색','band=night']]],
+  ...Object.entries(NB).map(([id,name])=>[name,[
+    [`${name} · 기록 (빈 상태)`,'기록이 하나도 없을 때',`nb=${id}&tab=write&band=day`],
+    ...Object.entries(TAB).map(([k,l])=>[`${name} · ${l}`,'샘플 기록 7겹',`nb=${id}&tab=${k}&sample=1&band=day`])]]),
+  ['시간대와 공유 카드 (너울 노트 기준)',[
+    ['기록 · 새벽','새벽 시간대 색','nb=swell&tab=write&sample=1&band=dawn'],
+    ['기록 · 노을','노을 시간대 색','nb=swell&tab=write&sample=1&band=sunset'],
+    ['기록 · 밤','밤 시간대 색','nb=swell&tab=write&sample=1&band=night'],
+    ['SNS 공유 카드 4:5','기록을 저장하면 뜨는 카드 미리보기','nb=swell&tab=write&sample=1&band=day&card=1']]]
+];
+const base=new URL('./',location.href).href;
+let i=0;
+document.getElementById('lists').innerHTML=groups.map(([g,rows])=>`<h2>${g}</h2><table><tr><th>#</th><th>화면</th><th></th></tr>${rows.map(([n,d,q])=>{
+  const url=base+'?'+q+'&motion=0';i++;
+  return `<tr><td class="n">${String(i).padStart(2,'0')}</td><td class="name"><b>${n}</b><span>${d}</span><code>${url}</code></td><td class="act"><a class="btn" href="${url}" target="_blank" rel="noopener">열기</a><button data-url="${url}">주소 복사</button></td></tr>`}).join('')}</table>`).join('');
+document.querySelectorAll('button[data-url]').forEach(b=>b.onclick=async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.url)}catch(e){const t=document.createElement('textarea');t.value=b.dataset.url;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}
+  b.textContent='복사됨';b.classList.add('ok');setTimeout(()=>{b.textContent='주소 복사';b.classList.remove('ok')},1400)});
+</script>
+</body>
+</html>

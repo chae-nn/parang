@@ -265,7 +265,7 @@ const SAY={
 const KEY='parangseong-hangyeop-proto-v1';
 let DB;
 try{DB=JSON.parse(localStorage.getItem(KEY)||'{"entries":[]}')}catch(e){DB={entries:[]}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){console.warn('저장 불가(미리보기 환경이거나 저장 공간 부족)')}};
+const save=()=>{if(window.SCREEN_MODE)return;try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){console.warn('저장 불가(미리보기 환경이거나 저장 공간 부족)')}};
 let S={screen:'pick',nb:null,tab:'write',draft:{photo:null,colors:[],exif:null,sea:null,when:null},area:'전체',tideDate:null,modal:null};
 
 /* ════════════════ 규칙 로직 ════════════════ */
@@ -381,7 +381,7 @@ async function onPhoto(file){
 /* ════════════════ 화면 렌더 ════════════════ */
 const $app=document.getElementById('app');
 function render(){
-  const band=bandOf(new Date()),p=BANDS[band];
+  const band=window.BAND_FIX||bandOf(new Date()),p=BANDS[band];
   const sc=document.getElementById('scene');
   document.body.classList.toggle('night',band==='밤');
   sc.style.background=band==='밤'?`linear-gradient(180deg,${p[0]},${p[1]} 60%,${p[2]})`:`linear-gradient(180deg,#e4e7e3 0%,${p[0]} 30%,#b9ccd3 56%,${p[1]} 100%)`;
@@ -593,19 +593,22 @@ function openBook(el){
   setTimeout(()=>ov.remove(),2700);
 }
 function seed(){
-  if(DB.entries.length&&!confirm('샘플 기록을 추가할까요?'))return;
+  if(entriesOf(S.nb).length&&!confirm('샘플 기록을 추가할까요?'))return;
+  DB.entries.push(...sampleEntries(S.nb));
+  save();render();
+}
+function sampleEntries(nb){
   const now=new Date(),ly=new Date(now);ly.setFullYear(now.getFullYear()-1);
-  const mk=(d,h,sea,text)=>{const x=new Date(d);x.setHours(h,20);return{id:'s'+Math.random().toString(36).slice(2,8),nb:S.nb,date:x.toISOString(),text,sea,photo:null,colors:[]}};
+  const mk=(d,h,sea,text)=>{const x=new Date(d);x.setHours(h,20);return{id:'s'+Math.random().toString(36).slice(2,8),nb,date:x.toISOString(),text,sea,photo:null,colors:[]}};
   const dAgo=n=>{const x=new Date(now);x.setDate(x.getDate()-n);return x};
-  DB.entries.push(
+  return [
     mk(ly,17,'iho','말 등대 뒤로 하늘이 천천히 식었다. 파도 소리가 오래 따라왔다.'),
     mk(dAgo(21),6,'gwangchigi','새벽 물이 차가웠다.'),
     mk(dAgo(14),12,'hyeopjae','비양도가 또렷한 날. 물빛이 투명해서 한참 서 있었다. 발목까지 들어가니 모래가 천천히 빠져나갔다.'),
     mk(dAgo(14),18,'hyeopjae','같은 자리, 노을.'),
     mk(dAgo(9),15,'gimnyeong','바람이 센 날의 파랑.'),
     mk(dAgo(3),20,'wolljeong','밤바다는 소리만 남는다.'),
-    mk(dAgo(1),9,'sehwa','낮은 파도, 느린 아침.'));
-  save();render();
+    mk(dAgo(1),9,'sehwa','낮은 파도, 느린 아침.')];
 }
 
 /* 장식: 흩뿌려진 잉크 별 · 보케 · 물결 */
@@ -615,6 +618,25 @@ function seed(){
     const b=document.createElement('div');b.className='bokeh';b.style.cssText=`left:${x}%;top:${y}%;width:${s}px;height:${s}px;background:radial-gradient(circle,${c},transparent 70%);animation-delay:${-i*2.3}s;animation-duration:${12+i*2}s`;sc.appendChild(b)});
   [[22,70],[68,78],[48,64]].forEach(([x,y],i)=>{const r=document.createElement('div');r.className='ring';r.style.cssText=`left:${x}%;top:${y}%;animation-delay:${-i*2.4}s`;sc.appendChild(r)});
   [[5,22,'✦',22],[94,30,'✧',18],[17,86,'✦',16],[88,84,'✦',26],[50,5,'✧',14],[72,92,'✧',18],[35,34,'·',30],[60,58,'·',26]].forEach(([x,y,c,s])=>{const e=document.createElement('span');e.textContent=c;e.style.cssText=`left:${x}%;top:${y}%;font-size:${s}px`;st.appendChild(e)});
+})();
+
+/* 화면별 주소 (피그마 가져오기용) — 예: ?nb=swell&tab=blue&sample=1&band=night
+   nb: ripple·swell·tide · tab: write·tide·blue·next · sample=1: 샘플 기록(저장 안 함)
+   band: dawn·day·sunset·night · card=1: 4:5 공유 카드 · motion=0: 장식 움직임 멈춤 */
+(function screenFromURL(){
+  const u=new URLSearchParams(location.search);if(![...u.keys()].length)return;
+  window.SCREEN_MODE=true;
+  const B={dawn:'새벽',day:'한낮',sunset:'노을',night:'밤'};
+  if(B[u.get('band')])window.BAND_FIX=B[u.get('band')];
+  if(u.get('motion')==='0'){const st=document.createElement('style');st.textContent='*,*::before,*::after{animation:none!important;transition:none!important}';document.head.appendChild(st)}
+  const nb=u.get('nb');
+  DB={entries:[]};
+  if(NB[nb]){
+    S.screen='diary';S.nb=nb;
+    if(['write','tide','blue','next'].includes(u.get('tab')))S.tab=u.get('tab');
+    DB={entries:u.get('sample')==='1'?sampleEntries(nb):[]};
+    if(u.get('card')==='1'&&DB.entries.length)S.modal=entriesOf(nb)[0];
+  }
 })();
 render();
 </script>
