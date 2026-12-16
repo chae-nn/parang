@@ -31,6 +31,10 @@ h1{font-family:'Gowun Batang',serif;font-size:30px;color:var(--deep);letter-spac
 @media (max-width:599px){.plans{grid-template-columns:1fr}}
 .plan>h2{display:flex;align-items:baseline;gap:12px;font-family:'Gowun Batang',serif;font-size:22px;color:var(--deep);margin-bottom:4px}
 .plan>h2 .ab{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;color:var(--blue)}
+.plan>h2 .pick,.plan>h2 .drop{font-family:'Gowun Dodum',sans-serif;font-size:13px;padding:3px 12px;border-radius:20px;letter-spacing:.04em}
+.plan>h2 .pick{background:var(--deep);color:#fff}
+.plan>h2 .drop{border:1px solid rgba(18,48,74,.35);color:rgba(18,48,74,.65)}
+.plan.b{opacity:.78}
 .plan>.lead{font-size:13.5px;color:rgba(18,48,74,.75);margin-bottom:14px;line-height:1.6}
 .plan>.lead b{color:var(--deep)}
 
@@ -106,7 +110,7 @@ td .good,td .bad{font-weight:700;margin-right:4px}
   <header>
     <div>
       <small>PARANGSEONG · MENU MAP</small>
-      <h1>파랑성 한 겹 메뉴 구조도 · 두 가지 안</h1>
+      <h1>파랑성 한 겹 메뉴 구조도 · A안 확정</h1>
       <p class="who">기준: <b>핵심 페르소나 한지우</b> (32, 직장인 · 하루 1~3분) · docs/기능목록.md의 '꼭 필요' 4개</p>
     </div>
     <div class="legend">
@@ -119,7 +123,7 @@ td .good,td .bad{font-weight:700;margin-right:4px}
   <div class="plans">
   <!-- ───────── A안 ───────── -->
   <section class="plan">
-    <h2><span class="ab">A</span>아래 탭 3개 · 바다 단면 물결 겹</h2>
+    <h2><span class="ab">A</span>아래 탭 3개 · 바다 단면 물결 겹 <span class="pick">확정</span></h2>
     <p class="lead">메뉴를 <b>남기기 · 쌓인 겹 · 나의 파랑</b> 세 탭으로 나눠요. 탭 하나가 바다의 한 겹이에요.</p>
     <div class="sea">
       <section class="layer l0">
@@ -190,8 +194,8 @@ td .good,td .bad{font-weight:700;margin-right:4px}
   </section>
 
   <!-- ───────── B안 ───────── -->
-  <section class="plan">
-    <h2><span class="ab">B</span>탭 없는 한 화면 · 잔물결 동심원</h2>
+  <section class="plan b">
+    <h2><span class="ab">B</span>탭 없는 한 화면 · 잔물결 동심원 <span class="drop">비교안</span></h2>
     <p class="lead">메뉴 탭 없이 <b>한 화면</b>이에요. 가운데 <b>'한 겹 남기기' 버튼</b> 하나로 쓰고, 화면을 열면 나의 파랑과 쌓인 겹이 바로 보여요.</p>
     <div class="pond">
       <svg viewBox="0 0 800 820" aria-hidden="true">
@@ -286,7 +290,7 @@ td .good,td .bad{font-weight:700;margin-right:4px}
           <td><span class="bad">단점</span>화면 짜임을 새로 만들어야 해요. 쓰기 시트와 배경 물결 작업이 늘어요.</td></tr>
       </tbody>
     </table>
-    <p class="note">근거 숫자는 AI를 사용한 가상 응답 50건 기준이에요. 두 안 모두 '꼭 필요' 4개는 같고, 배치와 들어가는 길만 달라요.</p>
+    <p class="note"><b>결정: A안으로 확정했어요.</b> 처음 쓰는 사람도 바로 알아보고, 기능이 늘어도 자리가 분명하며, 지금 프로토타입에서 바꿀 것이 가장 적어요. B안은 비교 기록으로 남겨 둬요. · 근거 숫자는 AI를 사용한 가상 응답 50건 기준이에요. 두 안 모두 '꼭 필요' 4개는 같고, 배치와 들어가는 길만 달라요.</p>
   </section>
 </div>
 <script>
