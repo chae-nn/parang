@@ -84,7 +84,7 @@ body.night .hero small,body.night .hero p,body.night .topbar .note,body.night .h
 .bk::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.28),transparent 22%,transparent 78%,rgba(0,0,0,.1))}
 .bk:hover{transform:translateY(-22px) rotate(-.8deg);box-shadow:8px 14px 18px rgba(18,48,74,.28)}
 .bk .band{position:absolute;left:0;right:0;height:10px;background:rgba(18,48,74,.18)}
-.bk .t{writing-mode:vertical-rl;font-family:var(--serif);font-size:19px;letter-spacing:.3em;color:var(--deep);position:relative}
+.bk .t{writing-mode:vertical-rl;font-family:var(--small);font-size:19px;letter-spacing:.3em;color:var(--deep);position:relative}
 .bk .e{font-family:var(--en);font-size:12px;letter-spacing:.2em;color:rgba(18,48,74,.65);writing-mode:vertical-rl;position:relative}
 .bk .mk{width:28px;height:28px;display:grid;place-items:center;position:relative;opacity:.85}
 .bk .mk img{width:100%;height:auto;display:block}
@@ -439,10 +439,9 @@ function viewPick(){
       <div class="bk dummy b-ripple" style="height:300px;width:44px;background:#d9cfc0"></div>
       ${Object.values(NB).map(n=>`
       <div class="bk b-${n.id}" data-open="${n.id}" title="${n.name} · ${n.size}">
-        <div class="band" style="top:44px"></div><div class="band" style="bottom:44px"></div>
+        <!-- 띠지·영문 이름은 일단 뺌 (되살릴 때: .band 두 개, .e 영문) -->
         <div class="mk"><img src="assets/symbol.svg" alt=""></div>
         <div class="t">${n.name}</div>
-        <div class="e">${n.en.toUpperCase()}</div>
         <div class="sz">${n.size.split(' · ')[0]}</div>
       </div>`).join('')}
       <div class="bk dummy" style="height:330px;width:50px;background:#aebfa4"></div>
