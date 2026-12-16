@@ -80,7 +80,7 @@ body.night .hero small,body.night .hero p,body.night .topbar .note,body.night .h
 /* 책장 */
 .case{position:relative;max-width:760px;margin:24px auto 0;padding:0 24px}
 .books{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:8px;height:400px;z-index:2}
-.bk{position:relative;flex:none;border-radius:3px 5px 5px 3px;cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;box-shadow:3px 0 6px rgba(18,48,74,.18),inset -3px 0 5px rgba(0,0,0,.08),inset 3px 0 4px rgba(255,255,255,.35);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 0}
+.bk{position:relative;flex:none;border-radius:3px 5px 5px 3px;cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s;box-shadow:3px 0 6px rgba(18,48,74,.18),inset -3px 0 5px rgba(0,0,0,.08),inset 3px 0 4px rgba(255,255,255,.35);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:16px;padding:16px 0} /* 심볼-이름 간격은 세 권 모두 16 */
 .bk::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.28),transparent 22%,transparent 78%,rgba(0,0,0,.1))}
 .bk:hover{transform:translateY(-22px) rotate(-.8deg);box-shadow:8px 14px 18px rgba(18,48,74,.28)}
 .bk .band{position:absolute;left:0;right:0;height:10px;background:rgba(18,48,74,.18)}
@@ -88,7 +88,7 @@ body.night .hero small,body.night .hero p,body.night .topbar .note,body.night .h
 .bk .e{font-family:var(--en);font-size:12px;letter-spacing:.2em;color:rgba(18,48,74,.65);writing-mode:vertical-rl;position:relative}
 .bk .mk{width:28px;height:28px;display:grid;place-items:center;position:relative;opacity:.85}
 .bk .mk img{width:100%;height:auto;display:block}
-.bk .sz{font-size:10px;letter-spacing:.06em;color:rgba(18,48,74,.7);writing-mode:vertical-rl;position:relative}
+.bk .sz{margin-top:auto;font-size:10px;letter-spacing:.06em;color:rgba(18,48,74,.7);writing-mode:vertical-rl;position:relative}
 .bk.dummy{cursor:default;opacity:.5;filter:blur(1.2px)}.bk.dummy:hover{transform:none;box-shadow:inherit}
 .b-ripple{width:62px;height:262px;background:#c3d4e1}
 .b-swell{width:80px;height:372px;background:#ccd7bd}
