@@ -258,7 +258,10 @@ body.night .tabs .savenote{color:rgba(255,255,255,.6)}
   .topbar{flex-wrap:wrap;gap:8px}.topbar .row{max-width:100%;flex-wrap:nowrap;overflow-x:auto}.topbar .pill{white-space:nowrap;flex:none} /* 좁은 화면: 위 버튼은 한 줄로 */
   .book{grid-template-columns:1fr;padding:16px}.page + .page{border-left:0;border-top:1px dashed rgba(18,48,74,.15);margin-top:16px;padding-top:24px}
   .book.paper{padding:0;gap:8px;background:transparent;box-shadow:none}.book.paper::before{display:none}
-  .book.paper .page{margin:0;padding:24px 24px;border:0;border-radius:4px;background-color:#fbfbf9;box-shadow:0 14px 30px rgba(18,48,74,.2);height:auto;min-height:calc(100cqw * var(--ratio));overflow:visible;background-size:100% calc(100cqw * var(--ratio));background-position:top} /* 안쪽 스크롤 없이 쪽이 내용만큼 늘어나요 */
+  .book.paper .page{margin:0;padding:24px 24px;border:0;border-radius:4px;background-color:#fbfbf9;box-shadow:0 14px 30px rgba(18,48,74,.2);height:auto;min-height:calc(100cqw * var(--ratio));overflow:visible;background-image:none} /* 좁은 화면: 속지 그림은 아래 위·아래 두 조각으로 */
+  .book.paper .page::before,.book.paper .page::after{content:"";position:absolute;left:0;right:0;inset:auto 0;height:50%;background:var(--pg) no-repeat;background-size:100% auto;opacity:.55;pointer-events:none;z-index:1} /* 쪽이 길어져도 그림이 끊기지 않게: 윗부분은 위에, 아랫부분은 아래에 붙여요 */
+  .book.paper .page::before{top:0;background-position:top}
+  .book.paper .page::after{bottom:0;background-position:bottom} /* 안쪽 스크롤 없이 쪽이 내용만큼 늘어나요 */
   .page{min-height:0;padding:8px 8px}
   .book::before{background:radial-gradient(circle at 20% 10%,rgba(157,180,198,.18),transparent 45%),radial-gradient(circle at 85% 90%,rgba(169,183,154,.22),transparent 45%)}
   .f-a6 .body,.f-a5 .body,.f-slim .body{width:min(78vw,292px)}
@@ -499,7 +502,7 @@ function pgWrite(nb){
       ${ex?`<div class="exif-list">
         <div><b>촬영</b><span>${ex.date?`<em>${fmtDate(ex.date)} ${fmtTime(ex.date)}</em>${ex.fromFile?'<br>사진 정보에 날짜가 없어 파일 날짜를 썼어요.':''}`:'날짜 정보가 없어요.'}</span></div>
         <div><b>위치</b><span>${ex.lat!=null?`가까운 바다 <em>${ex.near.s.n}</em> (${ex.near.km.toFixed(1)}km)${ex.near.km>=40?'<br>제주 밖이라 바다는 직접 골라 주세요.':''}`:'GPS 정보가 없어요.<br>바다를 직접 골라 주세요.'}</span></div>
-        <div><b>색</b><span>${d.colors.length}가지 색이 나의 파랑에 쌓여요.</span></div></div>`:''}
+        <div><b>색</b><span>${d.colors.length?`${d.colors.length}가지 색이 나의 파랑에 쌓여요.`:'뽑을 색이 없어요.<br>그 시간대의 바다색으로 쌓여요.'}</span></div></div>`:''}
       ${d.err?`<div class="err" role="alert">${d.err}</div>`:''}
     </div>
     <div class="field"><label>② 자동 채움 · 날짜와 시간 (틀리면 고치기만)</label><input type="datetime-local" id="when" value="${toLocalInput(now)}"></div>
@@ -511,7 +514,8 @@ function pgWrite(nb){
     <div class="field"><label>③ 한 줄 (40자 이하는 잔물결, 넘으면 너울)</label><textarea id="text" placeholder="오늘 바다에서 남기고 싶은 한 줄"></textarea><div class="err" id="texterr" role="alert" hidden>한 줄을 적어야 남길 수 있어요.</div></div>
     <div class="field"><label>④ 그날 들린 소리 (선택)</label><input type="text" id="sound" maxlength="30" placeholder="예) 자갈 위로 파도가 구르는 소리" value="${esc(d.sound||'')}"></div>
     <div class="row"><button class="btn" data-save>한 겹 남기기</button><span class="exif" id="wc"></span></div>
-    <p class="caveat" style="margin-top:16px">남긴 한 겹은 '쌓인 겹'에 카드로 정리돼요.<br>사진 색은 '나의 파랑'에 더해져요.<br>물때는 달의 나이로 어림해 카드에 붙어요.</p>
+    <p class="caveat" style="margin-top:16px">남긴 한 겹은 '쌓인 겹'에 카드로 정리돼요.<br>사진 색은 '나의 파랑'에 더해져요.</p>
+    <p class="caveat" style="margin-top:16px">물때는 달의 나이로 어림해 카드에 붙어요.</p>
   </div>`;
 }
 /* 쌓인 겹: 왼쪽 = 카드 목록(작년 오늘이 맨 위), 오른쪽 = 고른 카드 크게 보기 */
