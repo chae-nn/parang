@@ -88,7 +88,7 @@ body.night .hero small,body.night .hero p,body.night .topbar .note,body.night .h
 .bk .e{font-family:var(--en);font-size:12px;letter-spacing:.2em;color:rgba(18,48,74,.65);writing-mode:vertical-rl;position:relative}
 .bk .mk{width:28px;height:28px;display:grid;place-items:center;position:relative;opacity:.85}
 .bk .mk img{width:100%;height:auto;display:block}
-.bk .sz{margin-top:auto;font-size:10px;letter-spacing:.06em;color:rgba(18,48,74,.7);writing-mode:vertical-rl;position:relative}
+.bk .sz{margin-top:auto;font-size:12px;letter-spacing:.06em;color:rgba(18,48,74,.8);writing-mode:vertical-rl;position:relative}
 .bk.dummy{cursor:default;opacity:.5;filter:blur(1.2px)}.bk.dummy:hover{transform:none;box-shadow:inherit}
 .b-ripple{width:62px;height:262px;background:#c3d4e1}
 .b-swell{width:80px;height:372px;background:#ccd7bd}
@@ -129,6 +129,7 @@ body.night .hero small,body.night .hero p,body.night .topbar .note,body.night .h
 .book.paper::before{background:linear-gradient(90deg,transparent 49.6%,rgba(18,48,74,.12) 50%,transparent 50.4%);z-index:1}
 .book.paper .page{background-image:var(--pg);background-repeat:no-repeat;background-size:100% 100%;padding:24px 24px 24px}
 .book.paper .page>*{position:relative;z-index:2}
+.book.paper .page{position:relative}.book.paper .page::before{content:"";position:absolute;inset:0;background:rgba(251,251,249,.45);pointer-events:none;z-index:1} /* 속지 별 장식을 한 톤 낮춰 글자가 먼저 읽히게 */
 .book.paper .page + .page{border-left:0}
 .book.nb-a6{max-width:1000px;margin:0 auto}
 .shell.sh-a6{max-width:1000px}.shell.sh-slim{max-width:860px} /* 탭이 노트 폭에 맞춰 붙도록 */
@@ -149,7 +150,7 @@ body.night .hero small,body.night .hero p,body.night .topbar .note,body.night .h
 .page .sub{font-family:var(--small);font-size:12px;letter-spacing:.04em;color:rgba(18,48,74,.6);margin-bottom:24px}
 .field{margin:24px 0}
 .field label{display:block;font-size:12px;letter-spacing:.08em;color:rgba(18,48,74,.65);margin-bottom:8px}
-.field input[type=datetime-local],.field input[type=text],.field select,.field textarea{width:100%;background:rgba(255,255,255,.55);border:1px solid rgba(18,48,74,.18);border-radius:8px;padding:8px 16px;outline:none}
+.field input[type=datetime-local],.field input[type=text],.field select,.field textarea{width:100%;min-height:48px;background:rgba(255,255,255,.55);border:1px solid rgba(18,48,74,.18);border-radius:8px;padding:8px 16px;outline:none}
 .field textarea{min-height:140px;resize:vertical;font-family:var(--hand);font-size:21px;line-height:1.7;background-image:repeating-linear-gradient(transparent 0 34px,rgba(31,106,154,.18) 34px 35px);background-attachment:local}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -163,6 +164,8 @@ body.night .hero small,body.night .hero p,body.night .topbar .note,body.night .h
 .chips{display:flex;gap:8px;margin-top:8px}
 .chips i{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .exif{font-size:12px;line-height:1.7;color:rgba(18,48,74,.75)}
+.err{font-size:13px;line-height:1.7;color:#A4452C;margin-top:8px} /* 오류 안내: 노을빛 붉은 갈색 */
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:120;background:var(--deep);color:#fff;font-size:14px;line-height:1.6;padding:16px 24px;border-radius:8px;box-shadow:0 14px 30px rgba(18,48,74,.3);width:max-content;max-width:min(420px,calc(100vw - 48px));text-align:center}
 .exif em{font-style:normal;color:var(--blue)}
 .live{margin-top:24px;padding:16px;border-radius:10px;background:rgba(140,200,232,.2);font-size:13px;line-height:1.8}
 .live b{font-family:var(--serif)}
@@ -170,7 +173,7 @@ body.night .hero small,body.night .hero p,body.night .topbar .note,body.night .h
 .entry{position:relative;display:flex;gap:16px;background:#fffdf7;border-radius:3px;padding:16px;box-shadow:0 5px 14px rgba(18,48,74,.14);transform:rotate(var(--r,0deg));transition:.3s}
 .entry:hover{transform:rotate(0) translateY(-2px)}
 .entry .thumb{flex:none;width:84px;height:104px;object-fit:cover;background:linear-gradient(160deg,var(--c1),var(--c2));border-radius:2px}
-.entry .meta{font-size:11.5px;letter-spacing:.05em;color:rgba(18,48,74,.65);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.entry .meta{font-size:12px;letter-spacing:.05em;color:rgba(18,48,74,.65);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .entry .txt{font-family:var(--hand);font-size:20px;line-height:1.5;margin:8px 0}
 .entry .say{font-family:var(--serif);font-size:12.5px;color:var(--blue);line-height:1.7}
 .badge{padding:0 8px;border-radius:99px;font-size:11px;background:var(--dust);color:var(--deep)}
@@ -182,8 +185,8 @@ body.night .hero small,body.night .hero p,body.night .topbar .note,body.night .h
 .detail .meta{font-size:12px;color:rgba(18,48,74,.7);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .detail .txt{font-family:var(--hand);font-size:24px;line-height:1.5;margin:8px 0 8px}
 .detail .say{font-family:var(--serif);font-size:13px;color:var(--blue);line-height:1.8}
-.foot{text-align:center;font-family:var(--ui);font-size:13px;color:rgba(18,48,74,.6);padding:24px 16px 24px}
-body.night .foot{color:rgba(255,255,255,.6)}
+.foot{text-align:center;font-family:var(--ui);font-size:13px;color:rgba(18,48,74,.8);padding:24px 16px 24px}
+body.night .foot{color:rgba(255,255,255,.8)}
 .tabs .savenote{margin-left:auto;margin-right:24px;align-self:flex-end;padding-bottom:8px;font-family:var(--serif);font-size:13px;letter-spacing:.04em;color:rgba(18,48,74,.6);white-space:nowrap}
 body.night .tabs .savenote{color:rgba(255,255,255,.6)}
 .foot.narrow-only{display:none}
@@ -198,7 +201,7 @@ body.night .tabs .savenote{color:rgba(255,255,255,.6)}
 .tbl{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
 .tbl td{padding:8px 8px;border-bottom:1px dotted rgba(18,48,74,.25)}
 .tbl td:last-child{text-align:right;font-family:var(--en);font-size:16px}
-.caveat{font-size:11.5px;color:rgba(18,48,74,.55);margin-top:16px;line-height:1.7}
+.caveat{font-size:12px;color:rgba(18,48,74,.7);margin-top:16px;line-height:1.7}
 .seas{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .sea{padding:8px 16px;border-radius:8px;background:rgba(255,255,255,.55);border:1px solid rgba(18,48,74,.12);font-size:12.5px;line-height:1.55;position:relative;overflow:hidden}
 .sea b{font-family:var(--serif);font-size:15px;display:block}
@@ -246,7 +249,7 @@ body.night .tabs .savenote{color:rgba(255,255,255,.6)}
   .topbar{flex-wrap:wrap;gap:8px}.topbar .row{width:100%;flex-wrap:nowrap;overflow-x:auto}.topbar .pill{white-space:nowrap;flex:none} /* 좁은 화면: 위 버튼은 한 줄로 */
   .book{grid-template-columns:1fr;padding:16px}.page + .page{border-left:0;border-top:1px dashed rgba(18,48,74,.15);margin-top:16px;padding-top:24px}
   .book.paper{padding:0;gap:8px;background:transparent;box-shadow:none}.book.paper::before{display:none}
-  .book.paper .page{margin:0;padding:24px 24px;border:0;border-radius:4px;background-color:#fbfbf9;box-shadow:0 14px 30px rgba(18,48,74,.2);height:auto;min-height:calc(100cqw * var(--ratio));overflow:visible} /* 안쪽 스크롤 없이 쪽이 내용만큼 늘어나요 */
+  .book.paper .page{margin:0;padding:24px 24px;border:0;border-radius:4px;background-color:#fbfbf9;box-shadow:0 14px 30px rgba(18,48,74,.2);height:auto;min-height:calc(100cqw * var(--ratio));overflow:visible;background-size:100% calc(100cqw * var(--ratio));background-position:top} /* 안쪽 스크롤 없이 쪽이 내용만큼 늘어나요 */
   .page{min-height:0;padding:8px 8px}
   .book::before{background:radial-gradient(circle at 20% 10%,rgba(157,180,198,.18),transparent 45%),radial-gradient(circle at 85% 90%,rgba(169,183,154,.22),transparent 45%)}
   .f-a6 .body,.f-a5 .body,.f-slim .body{width:min(78vw,292px)}
@@ -302,7 +305,9 @@ const SAY={
 const KEY='parangseong-hangyeop-proto-v1';
 let DB;
 try{DB=JSON.parse(localStorage.getItem(KEY)||'{"entries":[]}')}catch(e){DB={entries:[]}}
-const save=()=>{if(window.SCREEN_MODE)return;try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){console.warn('저장 불가(미리보기 환경이거나 저장 공간 부족)')}};
+window.DEV=new URLSearchParams(location.search).get('dev')==='1'; /* 샘플·비우기 버튼과 버전 표시는 ?dev=1 에서만 */
+const save=()=>{if(window.SCREEN_MODE)return true;try{localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){toast('기록을 저장하지 못했어요. 브라우저 저장 공간이 꽉 찼거나 개인정보 보호 모드일 수 있어요.');return false}};
+function toast(msg){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','alert');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),5000)}
 let S={screen:'pick',nb:null,tab:'write',draft:{photo:null,colors:[],exif:null,sea:null,when:null},sel:null,modal:null};
 /* 메뉴 A안: 책장은 첫 방문만. 마지막으로 연 노트를 기억해 다음부터는 '남기기'가 바로 열려요 */
 const LAST=KEY+'-last-nb';
@@ -408,8 +413,11 @@ function extractColors(img){
 }
 function thumb(img,max=360){const r=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)}
 async function onPhoto(file){
-  const buf=await file.arrayBuffer(),ex=parseExif(buf);
+  const fail=()=>{S.draft.err='이 사진은 열 수 없어요. 아이폰 사진(HEIC)이라면 JPG로 저장하거나 스크린샷으로 다시 골라 주세요. 사진 없이도 남길 수 있어요.';render()};
+  S.draft.err=null;let buf,ex={};
+  try{buf=await file.arrayBuffer();ex=parseExif(buf)||{}}catch(_){ex={}}
   const url=URL.createObjectURL(file);const img=new Image();
+  img.onerror=()=>{URL.revokeObjectURL(url);fail()};
   img.onload=()=>{
     S.draft.photo=thumb(img);S.draft.colors=extractColors(img);
     const info={date:ex.date||null,lat:ex.lat,lng:ex.lng,fromFile:!ex.date};
@@ -433,7 +441,7 @@ function render(){
 function viewPick(){
   const cnt=id=>DB.entries.filter(e=>e.nb===id).length;
   return `
-  <div class="topbar"><div class="brand"><img src="assets/logo-web.svg" alt="파랑성 한 겹"></div><span class="note">prototype v0.3</span></div>
+  <div class="topbar"><div class="brand"><img src="assets/logo-web.svg" alt="파랑성 한 겹"></div>${window.DEV?'<span class="note">prototype v0.3</span>':''}</div>
   <div class="hero">
     <small>PARANGSEONG · 波浪聲</small>
     <div class="logo"><h1><span class="sr">파랑성 한 겹</span><img src="assets/logo-web.svg" alt=""></h1></div>
@@ -460,7 +468,7 @@ function viewDiary(){
   const tabs=[['write','남기기'],['layers','쌓인 겹'],['blue','나의 파랑']];
   return `
   <div class="topbar"><div class="brand" style="cursor:pointer" data-back><img src="assets/logo-web.svg" alt="파랑성 한 겹 · 처음으로"></div>
-    <div class="row"><button class="pill" data-back>← 다른 노트 고르기</button><button class="pill" data-seed>샘플 기록 넣기</button><button class="pill" data-clear>기록 비우기</button></div></div>
+    <div class="row"><button class="pill" data-back>← 다른 노트 고르기</button>${window.DEV?'<button class="pill" data-seed>샘플 기록 넣기</button><button class="pill" data-clear>기록 비우기</button>':''}</div></div>
   <div class="shell sh-${nb.cls.replace('f-','')}">
     <div class="tabs">${tabs.map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}<span class="savenote">기록은 이 브라우저에만 저장돼요</span></div>
     <div class="book paper nb-${nb.cls.replace('f-','')}" style="--tint:${nb.tint}">${S.tab==='layers'?pgLayers(nb):S.tab==='blue'?pgBlue():pgWrite(nb)}</div>
@@ -482,6 +490,7 @@ function pgWrite(nb){
         촬영 ${ex.date?`<em>${fmtDate(ex.date)} ${fmtTime(ex.date)}</em>${ex.fromFile?' (사진 정보에는 없어 파일 날짜를 썼어요)':''}`:'날짜 정보 없음'} ·
         위치 ${ex.lat!=null?`<em>${ex.lat.toFixed(3)}, ${ex.lng.toFixed(3)}</em> → 가까운 바다 <em>${ex.near.s.n}</em> (${ex.near.km.toFixed(1)}km)${ex.near.km>=40?' · 제주 밖이라 자동 선택은 하지 않았어요':''}`:'GPS 정보가 없어요. 바다를 직접 골라 주세요'}
         <br>추출한 색 ${d.colors.length}개 → 나의 파랑에 쌓여요</div>`:''}
+      ${d.err?`<div class="err" role="alert">${d.err}</div>`:''}
     </div>
     <div class="field"><label>② 자동 채움 · 날짜와 시간 (틀리면 고치기만)</label><input type="datetime-local" id="when" value="${toLocalInput(now)}"></div>
     <div class="field"><label>바다</label><select id="sea"><option value="">제주 어딘가</option>${SEAS.map(s=>`<option value="${s.id}" ${d.sea===s.id?'selected':''}>${s.n} · ${s.a}</option>`).join('')}</select></div>
@@ -489,10 +498,10 @@ function pgWrite(nb){
   </div>
   <div class="page">
     <h2>한 줄과 소리</h2><div class="sub">one line · one sound</div>
-    <div class="field"><label>③ 한 줄 (40자 이하는 잔물결, 넘으면 너울)</label><textarea id="text" placeholder="오늘 바다에서 남기고 싶은 한 줄"></textarea></div>
+    <div class="field"><label>③ 한 줄 (40자 이하는 잔물결, 넘으면 너울)</label><textarea id="text" placeholder="오늘 바다에서 남기고 싶은 한 줄"></textarea><div class="err" id="texterr" role="alert" hidden>한 줄을 적어야 남길 수 있어요.</div></div>
     <div class="field"><label>④ 그날 들린 소리 (선택)</label><input type="text" id="sound" maxlength="30" placeholder="예) 자갈 위로 파도가 구르는 소리" value="${esc(d.sound||'')}"></div>
     <div class="row"><button class="btn" data-save>한 겹 남기기</button><span class="exif" id="wc"></span></div>
-    <p class="caveat" style="margin-top:16px">남긴 한 겹은 '쌓인 겹'에 카드로 정리되고, 사진 색은 '나의 파랑'에 더해져요. 물때는 카드에 자동으로 붙어요.</p>
+    <p class="caveat" style="margin-top:16px">남긴 한 겹은 '쌓인 겹'에 카드로 정리되고, 사진 색은 '나의 파랑'에 더해져요. 물때는 달의 나이로 어림한 값이고, 카드에 자동으로 붙어요.</p>
   </div>`;
 }
 /* 쌓인 겹: 왼쪽 = 카드 목록(작년 오늘이 맨 위), 오른쪽 = 고른 카드 크게 보기 */
@@ -504,9 +513,9 @@ function pgLayers(nb){
   <div class="page">
     <h2>쌓인 겹</h2><div class="sub">${es.length} layers</div>
     ${ago?`<div class="yearago" data-sel="${ago.id}" style="cursor:pointer"><b>작년 오늘의 바다</b><br>${fmtDate(new Date(ago.date))} · ${seaBy(ago.sea)?seaBy(ago.sea).n:'제주'}<br>“${esc(ago.text)}”</div>`:''}
-    <div class="entries">${es.length?es.map((e,i)=>entryHTML(e,es.length-i-1,sel&&sel.id===e.id)).join(''):`<div class="empty">아직 한 겹도 없어요.<br>'남기기'에서 한 줄을 적으면<br>이곳에 한 겹씩 쌓여요.<br><br><small>“샘플 기록 넣기”를 누르면 화면을 미리 볼 수 있어요.</small></div>`}</div>
+    <div class="entries">${es.length?es.map((e,i)=>entryHTML(e,es.length-i-1,sel&&sel.id===e.id)).join(''):`<div class="empty">아직 한 겹도 없어요.<br>'남기기'에서 한 줄을 적으면<br>이곳에 한 겹씩 쌓여요.${window.DEV?'<br><br><small>“샘플 기록 넣기”를 누르면 화면을 미리 볼 수 있어요.</small>':''}</div>`}</div>
   </div>
-  <div class="page">${sel?detailHTML(sel,es.length-1-es.indexOf(sel)):`<h2>한 겹 크게 보기</h2><div class="sub">detail</div><div class="empty">왼쪽에서 한 겹을 고르면<br>이곳에 크게 펼쳐져요.</div>`}</div>`;
+  <div class="page">${sel?detailHTML(sel,es.length-1-es.indexOf(sel)):`<h2>한 겹 크게 보기</h2><div class="sub">detail</div><div class="empty">${es.length?'목록에서 한 겹을 고르면<br>이곳에 크게 펼쳐져요.':'첫 한 겹을 남기면<br>이곳에 크게 펼쳐져요.'}</div>`}</div>`;
 }
 function detailHTML(e,idx){
   const d=new Date(e.date),sea=seaBy(e.sea),ti=tideAt(d),cols=e.colors&&e.colors.length?e.colors:BANDS[bandOf(d)];
@@ -520,7 +529,7 @@ function detailHTML(e,idx){
       <div class="row" style="margin-top:24px"><button class="btn ghost" data-card="${e.id}">공유 카드 보기</button></div>
     </div>`;
 }
-const liveHTML=(now,tid,band)=>`<b>${fmtDate(now)} ${fmtTime(now)}</b> · ${band} · ${seasonOf(now)}<br>물때 <b>${tid.n}물</b> (${tid.kind}) · 지금은 <b>${tid.state}</b> 즈음 <span style="opacity:.55">— 시안용 추정값</span>`;
+const liveHTML=(now,tid,band)=>`<b>${fmtDate(now)} ${fmtTime(now)}</b> · ${band} · ${seasonOf(now)}<br>물때 <b>${tid.n}물</b> (${tid.kind}) · 지금은 <b>${tid.state}</b> 즈음`;
 function entryHTML(e,idx,on){
   const d=new Date(e.date),sea=seaBy(e.sea),same=DB.entries.filter(x=>x.nb===e.nb&&new Date(x.date).toDateString()===d.toDateString()).length;
   const w=waveOf(e.text,same),cols=e.colors&&e.colors.length?e.colors:BANDS[bandOf(d)];
@@ -644,12 +653,12 @@ function bindDiary(){
     when.onchange=upd;
     sea.onchange=()=>{S.draft.sea=sea.value||null};
     sound.oninput=()=>{S.draft.sound=sound.value};
-    text.oninput=()=>{const n=text.value.length;document.getElementById('wc').textContent=`${n}자 · ${n>40?'너울':'잔물결'}`;S.draft.text=text.value};
+    text.oninput=()=>{$app.querySelector('#texterr').hidden=true;const n=text.value.length;document.getElementById('wc').textContent=`${n}자 · ${n>40?'너울':'잔물결'}`;S.draft.text=text.value};
     if(S.draft.text){text.value=S.draft.text;text.oninput()}
     $app.querySelector('[data-save]').onclick=()=>{
-      const t=text.value.trim();if(!t){text.focus();return}
+      const t=text.value.trim();if(!t){$app.querySelector('#texterr').hidden=false;text.focus();return}
       const e={id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),nb:S.nb,date:new Date(when.value||Date.now()).toISOString(),text:t,sound:sound.value.trim()||null,sea:sea.value||null,photo:S.draft.photo,colors:S.draft.colors};
-      DB.entries.push(e);save();S.draft={photo:null,colors:[],exif:null,sea:null,when:null};S.sel=e.id;S.tab='layers';S.modal=e;render();
+      DB.entries.push(e);if(!save()){DB.entries.pop();return}S.draft={photo:null,colors:[],exif:null,sea:null,when:null};S.sel=e.id;S.tab='layers';S.modal=e;render();
     };
   }
 }
