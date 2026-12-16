@@ -14,7 +14,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Gowun Dodum',sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
-.wrap{max-width:1320px;margin:0 auto;padding:36px 28px 48px}
+.wrap{max-width:1720px;margin:0 auto;padding:32px 28px 48px}
 header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
 header small{font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:.28em;color:rgba(18,48,74,.6);font-size:14px}
 h1{font-family:'Gowun Batang',serif;font-size:30px;color:var(--deep);letter-spacing:.06em;margin-top:4px}
@@ -26,50 +26,79 @@ h1{font-family:'Gowun Batang',serif;font-size:30px;color:var(--deep);letter-spac
 .legend .solid{border:2px solid var(--deep)}
 .legend .dash{border:2px dashed var(--blue);background:rgba(255,255,255,.4)}
 
-/* 바다 단면: 겹 */
+/* 두 안 나란히 */
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media (max-width:599px){.plans{grid-template-columns:1fr}}
+.plan>h2{display:flex;align-items:baseline;gap:12px;font-family:'Gowun Batang',serif;font-size:22px;color:var(--deep);margin-bottom:4px}
+.plan>h2 .ab{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:26px;color:var(--blue)}
+.plan>.lead{font-size:13.5px;color:rgba(18,48,74,.75);margin-bottom:14px;line-height:1.6}
+.plan>.lead b{color:var(--deep)}
+
+/* 공통 박스 */
+.node{position:relative;background:#fff;border:2px solid var(--deep);border-radius:16px;padding:10px 13px 9px;white-space:nowrap;flex:none;color:var(--ink);box-shadow:0 4px 12px rgba(18,48,74,.08)}
+.node b{display:block;font-family:'Gowun Batang',serif;font-size:14.5px;color:var(--deep);line-height:1.35}
+.node span{display:block;font-size:11px;line-height:1.5;color:rgba(27,43,58,.72);margin-top:2px}
+.node .no{position:absolute;top:-10px;left:12px;font-size:12px;font-style:normal;font-weight:700;background:var(--deep);color:#fff;border-radius:10px;padding:1px 9px;letter-spacing:.04em}
+.node.opt{border:2px dashed var(--blue);background:rgba(255,255,255,.6);box-shadow:none}
+.node.opt .no{background:var(--blue)}
+.node.home{background:var(--deep);border-color:var(--deep)}
+.node.home b,.node.home span{color:#fff}
+
+/* A: 바다 단면 겹 */
 .sea{border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(18,48,74,.14)}
-.layer{position:relative;display:grid;grid-template-columns:170px 1fr;gap:20px;padding:26px 28px 30px}
-.layer .tag{display:flex;flex-direction:column;gap:6px}
+.layer{position:relative;padding:20px 24px 24px}
+.layer .tag{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:14px}
 .layer .tag em{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;letter-spacing:.14em;opacity:.75}
-.layer .tag h2{font-family:'Gowun Batang',serif;font-size:21px;letter-spacing:.04em}
-.layer .tag p{font-size:12.5px;line-height:1.6;opacity:.85}
-.layer .tag .when{display:inline-block;margin-top:4px;font-size:12px;padding:3px 9px;border-radius:20px;background:rgba(255,255,255,.55);color:var(--deep);width:max-content}
+.layer .tag h3{font-family:'Gowun Batang',serif;font-size:19px;letter-spacing:.04em}
+.layer .tag p{font-size:12.5px;opacity:.85}
+.layer .tag .when{font-size:11.5px;padding:2px 9px;border-radius:20px;background:rgba(255,255,255,.55);color:var(--deep)}
 .l0{background:var(--l0);color:var(--deep)}
 .l1{background:var(--l1);color:var(--deep)}
 .l2{background:var(--l2);color:var(--deep)}
 .l3{background:var(--l3);color:#fff}
 .l3 .tag .when{background:rgba(255,255,255,.2);color:#fff}
-.wave{display:block;width:100%;height:34px;margin-bottom:-1px}
-
-/* 흐름 */
-.flow{display:flex;align-items:center;flex-wrap:wrap;gap:0;row-gap:16px}
-.node{position:relative;background:#fff;border:2px solid var(--deep);border-radius:16px;padding:11px 14px 10px;min-width:118px;white-space:nowrap;flex:none;color:var(--ink);box-shadow:0 4px 12px rgba(18,48,74,.08)}
-.node b{display:block;font-family:'Gowun Batang',serif;font-size:15px;color:var(--deep);line-height:1.35}
-.node span{display:block;font-size:11px;line-height:1.5;color:rgba(27,43,58,.72);margin-top:3px}
-.node .no{position:absolute;top:-10px;left:12px;font-size:12px;font-style:normal;font-weight:700;background:var(--deep);color:#fff;border-radius:10px;padding:1px 9px;letter-spacing:.04em}
-.node.opt{border:2px dashed var(--blue);background:rgba(255,255,255,.55);box-shadow:none}
-.node.opt .no{background:var(--blue)}
-.node.home{background:var(--deep);border-color:var(--deep)}
-.node.home b,.node.home span{color:#fff}
-.arrow{width:24px;height:2px;background:var(--deep);position:relative;flex:none;margin:0 4px}
+.wave{display:block;width:100%;height:30px;margin-bottom:-1px}
+.flow{display:flex;align-items:center;flex-wrap:wrap;row-gap:16px}
+.arrow{width:20px;height:2px;background:var(--deep);position:relative;flex:none;margin:0 4px}
 .arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--deep);border-right:0}
-.arrow.dash{background:none;border-top:2px dashed var(--blue);height:0}
-.arrow.dash::after{border-left-color:var(--blue);top:-6px}
 .branch{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .sub{display:flex;align-items:center;margin-left:26px}
 .sub .elbow{width:22px;height:26px;border-left:2px dashed var(--blue);border-bottom:2px dashed var(--blue);border-bottom-left-radius:10px;margin-top:-26px;margin-right:4px}
-
-/* 아래 탭 */
-.tabs{display:flex;justify-content:center;gap:0;margin:0;background:var(--deep);padding:14px 20px}
-.tabs div{flex:1;max-width:260px;text-align:center;color:#fff;font-family:'Gowun Batang',serif;font-size:15px;letter-spacing:.06em;padding:6px 0;border-right:1px solid rgba(255,255,255,.2)}
+.tabs{display:flex;background:var(--deep);padding:12px 16px}
+.tabs div{flex:1;text-align:center;color:#fff;font-family:'Gowun Batang',serif;font-size:15px;letter-spacing:.06em;padding:4px 0;border-right:1px solid rgba(255,255,255,.2)}
 .tabs div:last-child{border-right:0}
 .tabs div small{display:block;font-family:'Gowun Dodum',sans-serif;font-size:11.5px;opacity:.7;letter-spacing:0;margin-top:2px}
-.tabs .lead{flex:none;max-width:none;padding:6px 18px 6px 0;font-family:'Gowun Dodum',sans-serif;font-size:12.5px;opacity:.8;border-right:1px solid rgba(255,255,255,.2)}
+.tabs .lead{flex:none;padding:4px 16px 4px 0;font-family:'Gowun Dodum',sans-serif;font-size:12.5px;opacity:.8}
 
-.why{margin-top:26px;padding:20px 24px;border-left:4px solid var(--blue);background:#fff;border-radius:0 14px 14px 0;font-size:14.5px;line-height:1.9;color:var(--ink)}
+/* B: 잔물결 동심원 */
+.pond{position:relative;width:100%;max-width:820px;aspect-ratio:800/820;margin:0 auto;border-radius:22px;background:var(--paper);box-shadow:0 18px 40px rgba(18,48,74,.14);overflow:hidden}
+.pond svg{position:absolute;inset:0;width:100%;height:100%}
+.pond .node{position:absolute;transform:translate(-50%,-50%);padding:7px 11px 6px;border-radius:14px}
+.pond .node b{font-size:13.5px}
+.pond .node span{font-size:10.5px}
+.pond .ring{position:absolute;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;color:var(--deep)}
+.pond .ring em{display:block;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12.5px;letter-spacing:.14em;opacity:.75}
+.pond .ring b{font-family:'Gowun Batang',serif;font-size:16px;letter-spacing:.04em}
+.pond .ring small{display:block;font-size:11px;opacity:.85;margin-top:1px}
+.pond .ring.light{color:#fff}
+.pond .btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:13.5%;aspect-ratio:1;border-radius:50%;background:var(--deep);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 0 6px rgba(18,48,74,.12),0 8px 20px rgba(18,48,74,.3)}
+.pond .btn b{font-family:'Gowun Batang',serif;font-size:14px;line-height:1.3;white-space:nowrap}
+.pond .btn span{font-size:10.5px;opacity:.8;white-space:nowrap}
+
+.why{margin-top:16px;padding:16px 20px;border-left:4px solid var(--blue);background:#fff;border-radius:0 14px 14px 0;font-size:13.5px;line-height:1.85;color:var(--ink)}
 .why b{color:var(--deep)}
+
+/* 비교 */
+.compare{margin-top:34px}
+.compare h2{font-family:'Gowun Batang',serif;font-size:22px;color:var(--deep);margin-bottom:12px}
+table{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 10px 26px rgba(18,48,74,.08);font-size:13.5px;line-height:1.7}
+th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(18,48,74,.08)}
+thead th{background:var(--deep);color:#fff;font-family:'Gowun Batang',serif;font-weight:400;font-size:15px}
+tbody th{width:170px;color:var(--deep);font-family:'Gowun Batang',serif;font-weight:700;background:rgba(217,236,245,.4)}
+tr:last-child th,tr:last-child td{border-bottom:0}
+.good{color:#2F6B4F}.bad{color:#9A4A2E}
+td .good,td .bad{font-weight:700;margin-right:4px}
 .note{margin-top:12px;font-size:12px;color:rgba(18,48,74,.6);line-height:1.7}
-@media (max-width:760px){.layer{grid-template-columns:1fr}.tabs{flex-wrap:wrap}.tabs .lead{width:100%;border:0;text-align:center;padding:0 0 6px}}
 </style>
 </head>
 <body>
@@ -77,7 +106,7 @@ h1{font-family:'Gowun Batang',serif;font-size:30px;color:var(--deep);letter-spac
   <header>
     <div>
       <small>PARANGSEONG · MENU MAP</small>
-      <h1>파랑성 한 겹 메뉴 구조도</h1>
+      <h1>파랑성 한 겹 메뉴 구조도 · 두 가지 안</h1>
       <p class="who">기준: <b>핵심 페르소나 한지우</b> (32, 직장인 · 하루 1~3분) · docs/기능목록.md의 '꼭 필요' 4개</p>
     </div>
     <div class="legend">
@@ -87,104 +116,183 @@ h1{font-family:'Gowun Batang',serif;font-size:30px;color:var(--deep);letter-spac
     </div>
   </header>
 
-  <div class="sea">
-    <!-- 수면: 들어가기 -->
-    <section class="layer l0">
-      <div class="tag">
-        <em>surface</em>
-        <h2>수면 · 들어가기</h2>
-        <p>처음 한 번만 노트를 골라요.<br>그다음부터는 바로 '남기기'가 열려요.</p>
-      </div>
-      <div class="branch">
-        <div class="flow">
-          <div class="node home"><b>책장</b><span>잔물결 · 너울 · 물때 노트 중 하나 고르기 (첫 방문만)</span></div>
-          <div class="arrow"></div>
-          <div class="node"><b>고른 노트가 열림</b><span>다음 방문부터는 마지막 노트로 바로</span></div>
+  <div class="plans">
+  <!-- ───────── A안 ───────── -->
+  <section class="plan">
+    <h2><span class="ab">A</span>아래 탭 3개 · 바다 단면 물결 겹</h2>
+    <p class="lead">메뉴를 <b>남기기 · 쌓인 겹 · 나의 파랑</b> 세 탭으로 나눠요. 탭 하나가 바다의 한 겹이에요.</p>
+    <div class="sea">
+      <section class="layer l0">
+        <div class="tag"><em>surface</em><h3>수면 · 들어가기</h3><p>처음 한 번만 노트를 골라요</p></div>
+        <div class="branch">
+          <div class="flow">
+            <div class="node home"><b>책장</b><span>잔물결 · 너울 · 물때 중 고르기</span></div>
+            <div class="arrow"></div>
+            <div class="node"><b>고른 노트가 열림</b><span>다음부터는 바로 '남기기'</span></div>
+          </div>
+          <div class="sub"><div class="elbow"></div><div class="node opt"><i class="no">8</i><b>노트 이름 뜻풀이 · 종이 질감</b><span>너울 = 크고 느린 물결</span></div></div>
         </div>
-        <div class="sub"><div class="elbow"></div><div class="node opt"><i class="no">8</i><b>노트 이름 뜻풀이 · 종이 질감</b><span>너울 = 크고 느린 물결</span></div></div>
+      </section>
+      <div class="tabs">
+        <div class="lead">아래 탭 3개</div>
+        <div>남기기<small>기본 탭</small></div>
+        <div>쌓인 겹<small>기록 모아 보기</small></div>
+        <div>나의 파랑<small>다시 열 이유</small></div>
       </div>
-    </section>
-
-    <div class="tabs">
-      <div class="lead">아래 탭 3개</div>
-      <div>남기기<small>기본 탭</small></div>
-      <div>쌓인 겹<small>기록 모아 보기</small></div>
-      <div>나의 파랑<small>다시 열 이유</small></div>
-    </div>
-
-    <!-- 첫 번째 겹 -->
-    <svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none" style="background:var(--deep)"><path d="M0 34V14 C150 0 300 28 450 14 S750 0 900 14 S1100 28 1200 12V34Z" fill="#D9ECF5"/></svg>
-    <section class="layer l1">
-      <div class="tag">
-        <em>first layer</em>
-        <h2>남기기</h2>
-        <p>사진 한 장에서 시작해<br>1분 안에 한 겹이 끝나요.</p>
-        <span class="when">바다 앞 카페 · 1~2분</span>
-      </div>
-      <div class="branch">
-        <div class="flow">
-          <div class="node"><b>사진 고르기</b><span>오늘 찍은 한 장</span></div>
-          <div class="arrow"></div>
-          <div class="node"><i class="no">1</i><b>자동 채움</b><span>날짜 · 가까운 바다 · 그날 물때 (고치기만)</span></div>
-          <div class="arrow"></div>
-          <div class="node"><i class="no">2</i><b>한 줄 쓰기</b><span>40자 안팎 잔물결</span></div>
-          <div class="arrow"></div>
-          <div class="node"><i class="no">3</i><b>그날 들린 소리</b><span>소리 한 줄</span></div>
-          <div class="arrow"></div>
-          <div class="node"><i class="no">2</i><b>한 겹 카드</b><span>꾸미지 않아도 자동 정리</span></div>
+      <svg class="wave" viewBox="0 0 1200 30" preserveAspectRatio="none" style="background:var(--deep)"><path d="M0 30V12 C150 0 300 24 450 12 S750 0 900 12 S1100 24 1200 10V30Z" fill="#D9ECF5"/></svg>
+      <section class="layer l1">
+        <div class="tag"><em>first layer</em><h3>남기기</h3><p>사진 한 장에서 시작해 1분 안에 끝나요</p><span class="when">바다 앞 카페 · 1~2분</span></div>
+        <div class="branch">
+          <div class="flow">
+            <div class="node"><b>사진 고르기</b><span>오늘 찍은 한 장</span></div>
+            <div class="arrow"></div>
+            <div class="node"><i class="no">1</i><b>자동 채움</b><span>날짜 · 바다 · 물때</span></div>
+            <div class="arrow"></div>
+            <div class="node"><i class="no">2</i><b>한 줄 쓰기</b><span>40자 안팎</span></div>
+            <div class="arrow"></div>
+            <div class="node"><i class="no">3</i><b>그날 들린 소리</b><span>소리 한 줄</span></div>
+            <div class="arrow"></div>
+            <div class="node"><i class="no">2</i><b>한 겹 카드</b><span>자동 정리</span></div>
+          </div>
+          <div class="sub"><div class="elbow"></div><div class="node opt"><i class="no">7</i><b>사진 여러 장 한꺼번에</b><span>날짜 · 바다별로 나눠 쌓기</span></div></div>
         </div>
-        <div class="sub"><div class="elbow"></div><div class="node opt"><i class="no">7</i><b>사진 여러 장 한꺼번에</b><span>여행 뒤 몰아서, 날짜·바다별로 나눠 쌓기</span></div></div>
-      </div>
-    </section>
-
-    <!-- 두 번째 겹 -->
-    <svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none" style="background:#D9ECF5"><path d="M0 34V18 C200 4 350 30 600 16 S1000 2 1200 18V34Z" fill="#A9CFE3"/></svg>
-    <section class="layer l2">
-      <div class="tag">
-        <em>second layer</em>
-        <h2>쌓인 겹</h2>
-        <p>남긴 카드가 날짜순으로<br>한 겹씩 쌓여요.</p>
-        <span class="when">숙소에서 잠들기 전</span>
-      </div>
-      <div class="branch">
-        <div class="flow">
-          <div class="node"><i class="no">2</i><b>카드 목록</b><span>날짜 · 바다 · 물때가 붙은 한 겹들</span></div>
-          <div class="arrow"></div>
-          <div class="node"><b>카드 크게 보기</b><span>사진 · 한 줄 · 소리</span></div>
+      </section>
+      <svg class="wave" viewBox="0 0 1200 30" preserveAspectRatio="none" style="background:#D9ECF5"><path d="M0 30V16 C200 4 350 26 600 14 S1000 2 1200 16V30Z" fill="#A9CFE3"/></svg>
+      <section class="layer l2">
+        <div class="tag"><em>second layer</em><h3>쌓인 겹</h3><p>카드가 날짜순으로 쌓여요</p><span class="when">숙소에서 잠들기 전</span></div>
+        <div class="branch">
+          <div class="flow">
+            <div class="node"><i class="no">2</i><b>카드 목록</b><span>날짜 · 바다 · 물때가 붙은 한 겹</span></div>
+            <div class="arrow"></div>
+            <div class="node"><b>카드 크게 보기</b><span>사진 · 한 줄 · 소리</span></div>
+          </div>
+          <div class="flow" style="gap:12px">
+            <div class="sub"><div class="elbow"></div><div class="node opt"><i class="no">6</i><b>작년 오늘의 바다</b><span>목록 맨 위에</span></div></div>
+            <div class="node opt"><i class="no">5</i><b>백업 · 불러오기</b><span>파일로 내려받기 · 다른 기기에서 열기</span></div>
+          </div>
         </div>
-        <div class="flow" style="gap:12px">
-          <div class="sub" style="margin-left:26px"><div class="elbow"></div><div class="node opt"><i class="no">6</i><b>작년 오늘의 바다</b><span>목록 맨 위에</span></div></div>
-          <div class="node opt"><i class="no">5</i><b>백업 · 불러오기</b><span>파일로 내려받기, 다른 기기에서 열기</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 세 번째 겹 -->
-    <svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none" style="background:#A9CFE3"><path d="M0 34V12 C180 28 380 0 600 14 S980 30 1200 10V34Z" fill="#5F94B8"/></svg>
-    <section class="layer l3">
-      <div class="tag">
-        <em>third layer</em>
-        <h2>나의 파랑</h2>
-        <p>사진 색이 모여<br>나만의 바다색이 돼요.</p>
-        <span class="when">서울에 돌아와서</span>
-      </div>
-      <div class="branch">
+      </section>
+      <svg class="wave" viewBox="0 0 1200 30" preserveAspectRatio="none" style="background:#A9CFE3"><path d="M0 30V10 C180 24 380 0 600 12 S980 26 1200 8V30Z" fill="#5F94B8"/></svg>
+      <section class="layer l3">
+        <div class="tag"><em>third layer</em><h3>나의 파랑</h3><p>사진 색이 모여 나만의 바다색이 돼요</p><span class="when">서울에 돌아와서</span></div>
         <div class="flow">
-          <div class="node"><i class="no">4</i><b>나의 파랑</b><span>기록할 때마다 물결이 한 겹씩 쌓임</span></div>
+          <div class="node"><i class="no">4</i><b>나의 파랑</b><span>기록할 때마다 물결이 한 겹씩</span></div>
           <div class="arrow" style="background:#fff"></div>
           <div class="node"><b>가장 많이 남긴 바다</b><span>바다 · 시간대별로 모아 보기</span></div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
+    <div class="why">
+      <b>왜 이렇게?</b> 노트는 처음 한 번만 고르고, 그다음부터는 <b>'남기기'가 바로 열려</b> 1분 안에 끝나요.
+      탭을 <b>3개</b>로 줄여 바다 앞 → 숙소 → 서울로 이어지는 하루가 한 겹씩 깊어지게 했어요.
+      물때와 다음 바다는 따로 탭을 두지 않고 기록에 붙는 정보로 넣었어요.
+    </div>
+  </section>
+
+  <!-- ───────── B안 ───────── -->
+  <section class="plan">
+    <h2><span class="ab">B</span>탭 없는 한 화면 · 잔물결 동심원</h2>
+    <p class="lead">메뉴 탭 없이 <b>한 화면</b>이에요. 가운데 <b>'한 겹 남기기' 버튼</b> 하나로 쓰고, 화면을 열면 나의 파랑과 쌓인 겹이 바로 보여요.</p>
+    <div class="pond">
+      <svg viewBox="0 0 800 820" aria-hidden="true">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#12304A"/></marker>
+        </defs>
+        <circle cx="400" cy="420" r="380" fill="#5F94B8"/>
+        <circle cx="400" cy="420" r="285" fill="#A9CFE3"/>
+        <circle cx="400" cy="420" r="185" fill="#D9ECF5"/>
+        <!-- 잔물결 결 -->
+        <g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="1.2">
+          <circle cx="400" cy="420" r="333"/><circle cx="400" cy="420" r="358"/>
+          <circle cx="400" cy="420" r="237"/><circle cx="400" cy="420" r="262"/>
+          <circle cx="400" cy="420" r="148"/>
+        </g>
+        <!-- 남기기 시트 흐름: 시계 방향 -->
+        <path d="M 305 336 A 126 126 0 0 1 495 336" fill="none" stroke="#12304A" stroke-width="2" marker-end="url(#ah)"/>
+        <path d="M 528 382 A 126 126 0 0 1 528 458" fill="none" stroke="#12304A" stroke-width="2" marker-end="url(#ah)"/>
+        <path d="M 495 504 A 126 126 0 0 1 305 504" fill="none" stroke="#12304A" stroke-width="2" marker-end="url(#ah)"/>
+        <!-- 저장하면 카드가 바깥 겹으로 퍼짐 -->
+        <path d="M 290 528 C 310 590 340 625 352 640" fill="none" stroke="#12304A" stroke-width="2" marker-end="url(#ah)"/>
+        <path d="M 468 640 C 520 620 560 605 590 595" fill="none" stroke="#12304A" stroke-width="2" marker-end="url(#ah)"/>
+        <!-- 책장에서 들어옴 -->
+        <path d="M 120 110 C 170 170 210 230 245 300" fill="none" stroke="#12304A" stroke-width="2" marker-end="url(#ah)"/>
+        <!-- 여러 장: 버튼에서 바로 쌓인 겹으로 (점선) -->
+        <path d="M 362 468 C 320 520 280 560 236 580" fill="none" stroke="#1F6A9A" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ah)"/>
+      </svg>
+
+      <!-- 링 이름 -->
+      <div class="ring light" style="left:50%;top:7.3%"><em>outer ripple</em><b>나의 파랑</b><small>화면을 열면 보이는 배경 물결</small></div>
+      <div class="ring" style="left:50%;top:20%"><em>middle ripple</em><b>쌓인 겹</b><small>아래로 내리면 카드가 이어져요</small></div>
+      <div class="ring" style="left:50%;top:33.2%"><em>inner ripple</em><b>남기기 시트</b></div>
+
+      <!-- 가운데 버튼 -->
+      <div class="btn" style="top:51.2%"><b>＋ 한 겹</b><b>남기기</b><span>떠 있는 버튼</span></div>
+
+      <!-- 안쪽 겹: 남기기 단계 -->
+      <div class="node" style="left:33%;top:40.6%"><b>사진 고르기</b><span>오늘의 한 장</span></div>
+      <div class="node" style="left:67%;top:40.6%"><i class="no">1</i><b>자동 채움</b><span>날짜 · 바다 · 물때</span></div>
+      <div class="node" style="left:75%;top:51.2%"><i class="no">2</i><b>한 줄 쓰기</b><span>40자 안팎</span></div>
+      <div class="node" style="left:67%;top:61.8%"><i class="no">3</i><b>그날 들린 소리</b><span>소리 한 줄</span></div>
+      <div class="node" style="left:33%;top:61.8%"><i class="no">2</i><b>한 겹 카드</b><span>저장하면 자동 정리</span></div>
+
+      <!-- 가운데 겹: 쌓인 겹 -->
+      <div class="node" style="left:50%;top:79%"><i class="no">2</i><b>카드 목록</b><span>최근 한 겹부터 아래로</span></div>
+      <div class="node" style="left:77%;top:70.5%"><b>카드 크게 보기</b><span>사진 · 한 줄 · 소리</span></div>
+      <div class="node opt" style="left:25%;top:72%"><i class="no">7</i><b>사진 여러 장</b><span>버튼에서 한꺼번에</span></div>
+      <div class="node opt" style="left:76%;top:31%"><i class="no">6</i><b>작년 오늘의 바다</b><span>목록 맨 위에 떠오름</span></div>
+      <div class="node opt" style="left:17.5%;top:45%"><i class="no">5</i><b>백업 · 불러오기</b><span>화면 맨 아래 고정</span></div>
+
+      <!-- 바깥 겹: 나의 파랑 -->
+      <div class="node" style="left:10.5%;top:53%"><i class="no">4</i><b>나의 파랑</b><span>배경 물결 색</span></div>
+      <div class="node" style="left:50%;top:92.3%"><b>가장 많이 남긴 바다</b><span>물결을 누르면 펼쳐짐</span></div>
+
+      <!-- 바깥: 책장 -->
+      <div class="node home" style="left:11%;top:8%"><b>책장</b><span>첫 방문만</span></div>
+      <div class="node opt" style="left:86%;top:6.5%"><i class="no">8</i><b>노트 이름 뜻풀이 · 질감</b><span>책장에서</span></div>
+    </div>
+    <div class="why">
+      <b>왜 이렇게?</b> 한지우가 할 일은 <b>버튼 하나</b>예요. 누르면 아래에서 시트가 올라와 사진 → 자동 채움 → 한 줄 → 소리를 한 바퀴 돌고 닫혀요.
+      저장한 한 겹은 <b>물방울이 퍼지듯</b> 바깥 겹(쌓인 겹)에 쌓이고, 화면 배경이 곧 <b>나의 파랑</b>이라 열 때마다 다시 볼 이유가 보여요.
+    </div>
+  </section>
   </div>
 
-  <div class="why">
-    <b>왜 이렇게 구성했나요?</b><br>
-    한지우는 하루 1~3분뿐이라, 노트는 처음 한 번만 고르고 그다음부터는 <b>'남기기'가 바로 열려</b> 사진 → 자동 채움 → 한 줄 → 소리 순서로 1분 안에 끝나게 했어요.<br>
-    메뉴는 아래 탭 <b>3개(남기기 · 쌓인 겹 · 나의 파랑)</b>로 줄였어요. 바다 앞 → 숙소 → 서울로 이어지는 하루가 그대로 한 겹씩 깊어지도록, 그림도 <b>바다의 단면처럼 물결 겹</b>으로 그렸어요.<br>
-    물때와 다음 바다는 따로 탭을 두지 않고, 기록에 자동으로 붙는 정보로 넣었어요.
-  </div>
-  <p class="note">지금 프로토타입은 탭이 4개(기록 · 물때 · 나의 파랑 · 다음 바다)예요. 이 구조로 가면 '물때' 탭은 카드 안 정보로, '다음 바다'는 '나중에' 단계로 옮겨요. · 근거 숫자는 가상 응답 50건 기준이에요.</p>
+  <!-- ───────── 비교 ───────── -->
+  <section class="compare">
+    <h2>두 구성 비교</h2>
+    <table>
+      <thead><tr><th>기준</th><th>A · 아래 탭 3개</th><th>B · 탭 없는 한 화면</th></tr></thead>
+      <tbody>
+        <tr><th>한지우의 1분 기록</th>
+          <td><span class="good">장점</span>'남기기' 탭이 기본으로 열려 바로 쓸 수 있어요.<br><span class="bad">단점</span>쓴 다음 나의 파랑을 보려면 탭을 옮겨야 해요.</td>
+          <td><span class="good">장점</span>버튼 한 번 → 시트 한 바퀴로 끝나요. 다 쓰면 바로 쌓인 겹과 파랑이 보여요.<br><span class="bad">단점</span>시트가 화면을 덮어서, 쓰는 동안은 다른 기록을 볼 수 없어요.</td></tr>
+        <tr><th>다시 열 이유</th>
+          <td><span class="bad">단점</span>나의 파랑이 세 번째 탭 안에 있어서, 일부러 눌러야 보여요.</td>
+          <td><span class="good">장점</span>열자마자 배경이 나의 파랑이에요. '다시 보지 않는다'(다시 보기 2.9점)는 문제를 바로 건드려요.</td></tr>
+        <tr><th>처음 쓰는 사람</th>
+          <td><span class="good">장점</span>흔한 앱 구조라 설명 없이 알아봐요.</td>
+          <td><span class="bad">단점</span>메뉴가 안 보여서 "어디에 뭐가 있지?" 할 수 있어요. 첫 화면에 짧은 안내가 필요해요.</td></tr>
+        <tr><th>기능이 늘어날 때</th>
+          <td><span class="good">장점</span>백업, 다음 바다 같은 기능이 늘어도 탭 안에 자리가 분명해요.</td>
+          <td><span class="bad">단점</span>한 화면이 점점 길어지고, 백업 같은 기능은 자리가 애매해져요.</td></tr>
+        <tr><th>오래된 기록 찾기</th>
+          <td><span class="good">장점</span>'쌓인 겹' 탭이 따로 있어서 목록을 차분히 넘겨 볼 수 있어요.</td>
+          <td><span class="bad">단점</span>기록이 많아지면 스크롤이 길어져요. 날짜로 건너뛰는 장치가 따로 필요해요.</td></tr>
+        <tr><th>브랜드 느낌</th>
+          <td>'겹'이 탭으로 나뉘어 차분하고 정돈된 노트 같아요.</td>
+          <td>물방울이 떨어져 퍼지는 모습 그대로라 '파랑성'다운 인상이 더 강해요.</td></tr>
+        <tr><th>만들 일</th>
+          <td><span class="good">장점</span>지금 프로토타입(탭 4개)에서 탭 하나만 빼면 돼서 바꿀 게 적어요.</td>
+          <td><span class="bad">단점</span>화면 짜임을 새로 만들어야 해요. 쓰기 시트와 배경 물결 작업이 늘어요.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">근거 숫자는 AI를 사용한 가상 응답 50건 기준이에요. 두 안 모두 '꼭 필요' 4개는 같고, 배치와 들어가는 길만 달라요.</p>
+  </section>
 </div>
+<script>
+// 화면이 좁아도 두 안을 나란히 보이게: 1720px 기준으로 전체를 줄여 보여 줘요
+function fit(){const w=innerWidth;document.body.style.zoom=(w>=600&&w<1720)?(w/1720):1}
+addEventListener('resize',fit);fit();
+</script>
 </body>
 </html>
