@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>파랑성 한 겹 — 메뉴 구조도</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#12304A; --blue:#1F6A9A; --ripple:#8CC8E8; --paper:#F4F1EA; --glow:#E8916B; --ink:#1B2B3A;
+  --l0:#F4F1EA; --l1:#D9ECF5; --l2:#A9CFE3; --l3:#5F94B8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Gowun Dodum',sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:36px 28px 48px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
+header small{font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:.28em;color:rgba(18,48,74,.6);font-size:14px}
+h1{font-family:'Gowun Batang',serif;font-size:30px;color:var(--deep);letter-spacing:.06em;margin-top:4px}
+.who{font-size:13.5px;color:rgba(18,48,74,.75);margin-top:6px}
+.who b{color:var(--deep)}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--deep);align-items:center;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{display:inline-block;width:34px;height:18px;border-radius:9px;background:#fff}
+.legend .solid{border:2px solid var(--deep)}
+.legend .dash{border:2px dashed var(--blue);background:rgba(255,255,255,.4)}
+
+/* 바다 단면: 겹 */
+.sea{border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(18,48,74,.14)}
+.layer{position:relative;display:grid;grid-template-columns:190px 1fr;gap:20px;padding:26px 28px 30px}
+.layer .tag{display:flex;flex-direction:column;gap:6px}
+.layer .tag em{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;letter-spacing:.14em;opacity:.75}
+.layer .tag h2{font-family:'Gowun Batang',serif;font-size:21px;letter-spacing:.04em}
+.layer .tag p{font-size:12.5px;line-height:1.6;opacity:.85}
+.layer .tag .when{display:inline-block;margin-top:4px;font-size:12px;padding:3px 9px;border-radius:20px;background:rgba(255,255,255,.55);color:var(--deep);width:max-content}
+.l0{background:var(--l0);color:var(--deep)}
+.l1{background:var(--l1);color:var(--deep)}
+.l2{background:var(--l2);color:var(--deep)}
+.l3{background:var(--l3);color:#fff}
+.l3 .tag .when{background:rgba(255,255,255,.2);color:#fff}
+.wave{display:block;width:100%;height:34px;margin-bottom:-1px}
+
+/* 흐름 */
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:0;row-gap:16px}
+.node{position:relative;background:#fff;border:2px solid var(--deep);border-radius:16px;padding:11px 14px 10px;min-width:128px;max-width:190px;color:var(--ink);box-shadow:0 4px 12px rgba(18,48,74,.08)}
+.node b{display:block;font-family:'Gowun Batang',serif;font-size:15px;color:var(--deep);line-height:1.35}
+.node span{display:block;font-size:11.5px;line-height:1.5;color:rgba(27,43,58,.72);margin-top:3px}
+.node .no{position:absolute;top:-10px;left:12px;font-size:12px;font-style:normal;font-weight:700;background:var(--deep);color:#fff;border-radius:10px;padding:1px 9px;letter-spacing:.04em}
+.node.opt{border:2px dashed var(--blue);background:rgba(255,255,255,.55);box-shadow:none}
+.node.opt .no{background:var(--blue)}
+.node.home{background:var(--deep);border-color:var(--deep)}
+.node.home b,.node.home span{color:#fff}
+.arrow{width:24px;height:2px;background:var(--deep);position:relative;flex:none;margin:0 4px}
+.arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--deep);border-right:0}
+.arrow.dash{background:none;border-top:2px dashed var(--blue);height:0}
+.arrow.dash::after{border-left-color:var(--blue);top:-6px}
+.l1 .flow{flex-wrap:nowrap}.l1 .flow .node{min-width:0;flex:1 1 0}
+.branch{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.sub{display:flex;align-items:center;margin-left:26px}
+.sub .elbow{width:22px;height:26px;border-left:2px dashed var(--blue);border-bottom:2px dashed var(--blue);border-bottom-left-radius:10px;margin-top:-26px;margin-right:4px}
+
+/* 아래 탭 */
+.tabs{display:flex;justify-content:center;gap:0;margin:0;background:var(--deep);padding:14px 20px}
+.tabs div{flex:1;max-width:260px;text-align:center;color:#fff;font-family:'Gowun Batang',serif;font-size:15px;letter-spacing:.06em;padding:6px 0;border-right:1px solid rgba(255,255,255,.2)}
+.tabs div:last-child{border-right:0}
+.tabs div small{display:block;font-family:'Gowun Dodum',sans-serif;font-size:11.5px;opacity:.7;letter-spacing:0;margin-top:2px}
+.tabs .lead{flex:none;max-width:none;padding:6px 18px 6px 0;font-family:'Gowun Dodum',sans-serif;font-size:12.5px;opacity:.8;border-right:1px solid rgba(255,255,255,.2)}
+
+.why{margin-top:26px;padding:20px 24px;border-left:4px solid var(--blue);background:#fff;border-radius:0 14px 14px 0;font-size:14.5px;line-height:1.9;color:var(--ink)}
+.why b{color:var(--deep)}
+.note{margin-top:12px;font-size:12px;color:rgba(18,48,74,.6);line-height:1.7}
+@media (max-width:760px){.layer{grid-template-columns:1fr}.tabs{flex-wrap:wrap}.tabs .lead{width:100%;border:0;text-align:center;padding:0 0 6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <small>PARANGSEONG · MENU MAP</small>
+      <h1>파랑성 한 겹 메뉴 구조도</h1>
+      <p class="who">기준: <b>핵심 페르소나 한지우</b> (32, 직장인 · 하루 1~3분) · docs/기능목록.md의 '꼭 필요' 4개</p>
+    </div>
+    <div class="legend">
+      <span><i class="solid"></i>꼭 필요</span>
+      <span><i class="dash"></i>있으면 좋음</span>
+      <span style="opacity:.7">숫자 = 기능목록 번호</span>
+    </div>
+  </header>
+
+  <div class="sea">
+    <!-- 수면: 들어가기 -->
+    <section class="layer l0">
+      <div class="tag">
+        <em>surface</em>
+        <h2>수면 · 들어가기</h2>
+        <p>처음 한 번만 노트를 골라요.<br>그다음부터는 바로 '남기기'가 열려요.</p>
+      </div>
+      <div class="branch">
+        <div class="flow">
+          <div class="node home"><b>책장</b><span>잔물결 · 너울 · 물때 노트 중 하나 고르기 (첫 방문만)</span></div>
+          <div class="arrow"></div>
+          <div class="node"><b>고른 노트가 열림</b><span>다음 방문부터는 마지막 노트로 바로</span></div>
+        </div>
+        <div class="sub"><div class="elbow"></div><div class="node opt"><i class="no">8</i><b>노트 이름 뜻풀이 · 종이 질감</b><span>너울 = 크고 느린 물결</span></div></div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <div class="lead">아래 탭 3개</div>
+      <div>남기기<small>기본 탭</small></div>
+      <div>쌓인 겹<small>기록 모아 보기</small></div>
+      <div>나의 파랑<small>다시 열 이유</small></div>
+    </div>
+
+    <!-- 첫 번째 겹 -->
+    <svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none" style="background:var(--deep)"><path d="M0 34V14 C150 0 300 28 450 14 S750 0 900 14 S1100 28 1200 12V34Z" fill="#D9ECF5"/></svg>
+    <section class="layer l1">
+      <div class="tag">
+        <em>first layer</em>
+        <h2>남기기</h2>
+        <p>사진 한 장에서 시작해<br>1분 안에 한 겹이 끝나요.</p>
+        <span class="when">바다 앞 카페 · 1~2분</span>
+      </div>
+      <div class="branch">
+        <div class="flow">
+          <div class="node"><b>사진 고르기</b><span>오늘 찍은 한 장</span></div>
+          <div class="arrow"></div>
+          <div class="node"><i class="no">1</i><b>자동 채움</b><span>날짜 · 가까운 바다 · 그날 물때 (고치기만)</span></div>
+          <div class="arrow"></div>
+          <div class="node"><i class="no">2</i><b>한 줄 쓰기</b><span>40자 안팎 잔물결</span></div>
+          <div class="arrow"></div>
+          <div class="node"><i class="no">3</i><b>그날 들린 소리</b><span>소리 한 줄</span></div>
+          <div class="arrow"></div>
+          <div class="node"><i class="no">2</i><b>한 겹 카드</b><span>꾸미지 않아도 자동 정리</span></div>
+        </div>
+        <div class="sub"><div class="elbow"></div><div class="node opt"><i class="no">7</i><b>사진 여러 장 한꺼번에</b><span>여행 뒤 몰아서, 날짜·바다별로 나눠 쌓기</span></div></div>
+      </div>
+    </section>
+
+    <!-- 두 번째 겹 -->
+    <svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none" style="background:#D9ECF5"><path d="M0 34V18 C200 4 350 30 600 16 S1000 2 1200 18V34Z" fill="#A9CFE3"/></svg>
+    <section class="layer l2">
+      <div class="tag">
+        <em>second layer</em>
+        <h2>쌓인 겹</h2>
+        <p>남긴 카드가 날짜순으로<br>한 겹씩 쌓여요.</p>
+        <span class="when">숙소에서 잠들기 전</span>
+      </div>
+      <div class="branch">
+        <div class="flow">
+          <div class="node"><i class="no">2</i><b>카드 목록</b><span>날짜 · 바다 · 물때가 붙은 한 겹들</span></div>
+          <div class="arrow"></div>
+          <div class="node"><b>카드 크게 보기</b><span>사진 · 한 줄 · 소리</span></div>
+        </div>
+        <div class="flow" style="gap:12px">
+          <div class="sub" style="margin-left:26px"><div class="elbow"></div><div class="node opt"><i class="no">6</i><b>작년 오늘의 바다</b><span>목록 맨 위에</span></div></div>
+          <div class="node opt"><i class="no">5</i><b>백업 · 불러오기</b><span>파일로 내려받기, 다른 기기에서 열기</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 세 번째 겹 -->
+    <svg class="wave" viewBox="0 0 1200 34" preserveAspectRatio="none" style="background:#A9CFE3"><path d="M0 34V12 C180 28 380 0 600 14 S980 30 1200 10V34Z" fill="#5F94B8"/></svg>
+    <section class="layer l3">
+      <div class="tag">
+        <em>third layer</em>
+        <h2>나의 파랑</h2>
+        <p>사진 색이 모여<br>나만의 바다색이 돼요.</p>
+        <span class="when">서울에 돌아와서</span>
+      </div>
+      <div class="branch">
+        <div class="flow">
+          <div class="node"><i class="no">4</i><b>나의 파랑</b><span>기록할 때마다 물결이 한 겹씩 쌓임</span></div>
+          <div class="arrow" style="background:#fff"></div>
+          <div class="node"><b>가장 많이 남긴 바다</b><span>바다 · 시간대별로 모아 보기</span></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="why">
+    <b>왜 이렇게 구성했나요?</b><br>
+    한지우는 하루 1~3분뿐이라, 노트는 처음 한 번만 고르고 그다음부터는 <b>'남기기'가 바로 열려</b> 사진 → 자동 채움 → 한 줄 → 소리 순서로 1분 안에 끝나게 했어요.<br>
+    메뉴는 아래 탭 <b>3개(남기기 · 쌓인 겹 · 나의 파랑)</b>로 줄였어요. 바다 앞 → 숙소 → 서울로 이어지는 하루가 그대로 한 겹씩 깊어지도록, 그림도 <b>바다의 단면처럼 물결 겹</b>으로 그렸어요.<br>
+    물때와 다음 바다는 따로 탭을 두지 않고, 기록에 자동으로 붙는 정보로 넣었어요.
+  </div>
+  <p class="note">지금 프로토타입은 탭이 4개(기록 · 물때 · 나의 파랑 · 다음 바다)예요. 이 구조로 가면 '물때' 탭은 카드 안 정보로, '다음 바다'는 '나중에' 단계로 옮겨요. · 근거 숫자는 가상 응답 50건 기준이에요.</p>
+</div>
+</body>
+</html>
