@@ -539,9 +539,9 @@ function pgBlue(){
     const cs=e.colors&&e.colors.length?e.colors:BANDS[bandOf(new Date(e.date))].slice(0,2),main=cs[0];
     const h=parseInt(main.slice(1),16),lum=(.3*(h>>16)+.59*((h>>8)&255)+.11*(h&255));
     const len=[...(e.text||'')].length,th=len>40?40:len>20?32:24,w=[86,80,90,84][(hashN(e.id)>>>4)%4]; /* 긴 글일수록 두꺼운 책, 가로 길이는 책마다 조금씩 */
-    const off=[0,8,-8,16][(hashN(e.id))%4],tilt=[-.6,0,.5,-.3][(hashN(e.id)>>>2)%4];
+    const off=[0,8,-8,16][(hashN(e.id))%4];
     const d=new Date(e.date),dt=`${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}`;
-    return `<div class="bk2" style="width:${w}%;height:${th}px;transform:translateX(${off}px) rotate(${tilt}deg);background:linear-gradient(90deg,${main} 0 calc(100% - 16px),${cs[1]||main} calc(100% - 16px) calc(100% - 8px),${main} calc(100% - 8px));color:${lum>150?'var(--deep)':'rgba(255,255,255,.92)'}" title="${dt} · ${e.sea?seaBy(e.sea).n:'제주 어딘가'}"><span>${e.sea?seaBy(e.sea).n:'제주 어딘가'}</span><span>${dt}</span></div>`}).join('');
+    return `<div class="bk2" style="width:${w}%;height:${th}px;transform:translateX(${off}px);background:${main};color:${lum>150?'var(--deep)':'rgba(255,255,255,.92)'}" title="${dt} · ${e.sea?seaBy(e.sea).n:'제주 어딘가'}"><span>${e.sea?seaBy(e.sea).n:'제주 어딘가'}</span><span>${dt}</span></div>`}).join('');
   const byBand={'새벽':0,'한낮':0,'노을':0,'밤':0},bySea={};
   es.forEach(e=>{byBand[bandOf(new Date(e.date))]++;if(e.sea)bySea[e.sea]=(bySea[e.sea]||0)+1});
   const max=Math.max(1,...Object.values(byBand)),topBand=Object.entries(byBand).sort((a,b)=>b[1]-a[1])[0];
