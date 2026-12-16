@@ -79,6 +79,18 @@ details td:not(:first-child),details th:not(:first-child){text-align:right;font-
 .grp ul{list-style:none;display:flex;flex-wrap:wrap;gap:5px}
 .grp li{font-size:12px;padding:2px 9px;border-radius:99px;background:#F1F3F4;color:var(--ink)}
 .grp li b{font-weight:400;color:var(--ink2);margin-left:4px}
+.ins{margin-top:40px}
+.ins>h2{font-family:var(--serif);font-size:22px;color:var(--deep);margin-bottom:6px;padding-left:12px;border-left:4px solid var(--s2)}
+.ins>p{font-size:13px;color:var(--ink2);margin:0 0 14px 16px}
+.ins ol{list-style:none;display:flex;flex-direction:column;gap:12px;counter-reset:i}
+.ins li{counter-increment:i;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px 16px 64px;position:relative}
+.ins li::before{content:counter(i);position:absolute;left:20px;top:16px;width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;font-family:var(--serif);font-size:15px;display:grid;place-items:center}
+.ins h3{font-family:var(--serif);font-size:17px;color:var(--deep);margin-bottom:8px;line-height:1.45}
+.ins .ev,.ins .ap{display:flex;gap:10px;font-size:13.5px;line-height:1.7;margin-top:4px}
+.ins .ev b,.ins .ap b{flex:none;font-size:11px;font-weight:400;padding:1px 9px;border-radius:99px;height:fit-content;margin-top:3px}
+.ins .ev b{background:#E7F0F6;color:var(--s1)}
+.ins .ap b{background:#FBE9DE;color:#9A4A1E}
+.ins .ev a{color:var(--s1);text-decoration:none;border-bottom:1px dotted}
 #tip{position:fixed;z-index:10;pointer-events:none;background:var(--deep);color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;max-width:260px;line-height:1.45}
 footer{margin-top:56px;font-size:12px;color:var(--ink2);border-top:1px solid var(--line);padding-top:16px;line-height:1.8}
 .grid{grid-auto-flow:row dense}
@@ -97,6 +109,7 @@ footer{margin-top:56px;font-size:12px;color:var(--ink2);border-top:1px solid var
 <nav id="nav"></nav>
 <div class="stats" id="stats"></div>
 <div class="keys" id="keys"></div>
+<section class="ins" id="insight"><h2>인사이트 5가지</h2><p>문항 결과를 겹쳐 읽고 앱에 옮길 방향을 정리했어요. 가상 응답에서 나온 숫자라, 실제 설문 뒤에 다시 확인해야 해요.</p><ol id="ins"></ol></section>
 <div id="body"></div>
 <footer>
   자료: docs/설문결과_가상_발표사용금지.xlsx · 대상 연령(20~39세) 밖 응답은 분석에서 뺐어요 · 비율은 그 문항에 답한 사람 수 기준이에요.<br>
@@ -235,8 +248,26 @@ function card(no){
 document.getElementById('meta').innerHTML=`응답 ${DATA.total}건 · 분석 ${DATA.analyzed}명<br>대상 연령 밖 ${DATA.excl}건 제외`;
 document.getElementById('stats').innerHTML=[[DATA.analyzed+'명','분석한 응답'],[Qd[25].mean.toFixed(1),'서비스 사용 의향 (5점)'],[Qd[24].mean.toFixed(1),'노트 구매 의향 (5점)'],[Qd[38].nps,'추천 지수 NPS']].map(([v,l])=>`<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
 document.getElementById('keys').innerHTML=KEY.map(([t,p])=>`<div class="key"><b>${t}</b><p>${p}</p></div>`).join('');
-document.getElementById('nav').innerHTML=SECTIONS.map(([t],i)=>`<a href="#s${i}">${t}</a>`).join('');
+document.getElementById('nav').innerHTML='<a href="#insight" style="border-color:var(--s2)">인사이트 5가지</a>'+SECTIONS.map(([t],i)=>`<a href="#s${i}">${t}</a>`).join('');
 document.getElementById('body').innerHTML=SECTIONS.map(([t,ns],i)=>`<section id="s${i}"><h2>${t}</h2><div class="grid">${ns.map(card).join('')}</div></section>`).join('');
+const INS=[
+ ['소리는 금방 흐려지는 기억이라, 남겨 둘 이유가 있어요',
+  '바다 소리를 "또렷이 기억한다"(5점)는 0명(평균 3.1점)이고, 바다를 떠올리면 소리보다 장면이 먼저예요(장면 71% · 소리 23%). 그런데 그리울 때 파도 소리를 찾아 듣는 사람은 30%예요.',[7,8,6],
+  '사진을 먼저 고르게 하고, 그 아래에 "그날 들린 소리"를 한 줄로 적는 칸을 두어 장면과 소리를 함께 남기게 해요.'],
+ ['기록은 3분 안에, 꾸미지 않아도 보기 좋게 끝나야 해요',
+  '하루 기록 시간은 3분 이내가 52%이고, 기록을 멈추는 이유는 시간(54%)과 예쁘게 정리하는 부담(38%)이에요. 가장 관심 가는 노트도 짧게 쓰는 잔물결(36%)이에요.',[18,11,23],
+  '기본 입력을 40자 안팎의 "잔물결" 한 줄로 두고, 쓰기만 하면 날짜·바다·물때가 붙은 카드로 자동 정리되게 해요.'],
+ ['입력은 줄이고 여행 정보는 자동으로 붙여야 해요',
+  '지금 쓰는 도구의 불만 1·2위가 "입력이 번거롭다"(30%)와 "여행 정보와 연결되지 않는다"(28%)예요. 쓰고 싶은 기능에서도 사진 위치로 바다 자동 선택이 16%로 3위예요.',[15,26],
+  '사진 한 장을 고르면 촬영 날짜, 가까운 바다, 그날의 물때를 자동으로 채우고, 사람은 고치기만 하게 해요.'],
+ ['기록은 쌓아 두기만 하고 다시 보지 않아요',
+  '여행 기록을 다시 꺼내 보는 정도는 평균 2.9점이고 40%가 1~2점이에요. 부족한 것으로 "정리와 보관"(36%)을 꼽았고, 가장 먼저 쓰고 싶은 기능은 "작년 오늘의 기록"과 "백업"(각 18%)이 공동 1위예요.',[12,13,26],
+  '기록 탭 맨 위에 "작년 오늘의 바다"를 띄우고, 백업 파일 내려받기를 숨기지 말고 잘 보이는 곳에 둬요.'],
+ ['웹에서 먼저 써 보게 하고, 노트의 이야기와 질감으로 이어 줘야 해요',
+  '서비스 사용 의향(3.5점)이 노트 구매 의향(3.2점)보다 높고, 웹 체험 뒤 구매 의향이 높아진다는 답이 46%예요. 구매 이유 1위는 브랜드 이야기(52%)인데, "너울" 뜻을 몰랐다는 답이 11건, 종이 질감을 보고 싶다는 답이 12건이에요.',[25,24,29,32,22,39],
+  '노트를 고르는 책장 화면에서 이름 옆에 짧은 뜻풀이(너울 = 크고 느린 물결)와 실제 종이 질감 사진을 함께 보여 줘요.']
+];
+document.getElementById('ins').innerHTML=INS.map(([t,ev,qs,ap])=>`<li><h3>${t}</h3><div class="ev"><b>근거</b><span>${ev} <small>(${qs.map(n=>`<a href="#q${n}">${n}번</a>`).join(' · ')})</small></span></div><div class="ap"><b>앱 반영</b><span>${ap}</span></div></li>`).join('');
 /* 툴팁: 막대·조각·묶음에 마우스를 올리면 값이 보여요 */
 const tip=document.getElementById('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}
