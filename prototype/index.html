@@ -129,6 +129,7 @@ body.night .hero small,body.night .hero p,body.night .topbar .note,body.night .h
 .book.paper .page>*{position:relative;z-index:2}
 .book.paper .page + .page{border-left:0}
 .book.nb-a6{max-width:1000px;margin:0 auto}
+.shell.sh-a6{max-width:1000px}.shell.sh-slim{max-width:860px} /* 탭이 노트 폭에 맞춰 붙도록 */
 .book.nb-slim{max-width:860px;margin:0 auto}
 /* 쪽마다 실제 판형 비율(A6 105:148 · A5 148:210 · A5 슬림 105:210)을 기본 높이로 둬요 */
 .book.paper{container-type:inline-size}
@@ -444,7 +445,7 @@ function viewDiary(){
   return `
   <div class="topbar"><div class="brand" style="cursor:pointer" data-back><img src="assets/logo-web.svg" alt="파랑성 한 겹 · 처음으로"></div>
     <div class="row"><button class="pill" data-back>← 다른 노트 고르기</button><button class="pill" data-seed>샘플 기록 넣기</button><button class="pill" data-clear>기록 비우기</button></div></div>
-  <div class="shell">
+  <div class="shell sh-${nb.cls.replace('f-','')}">
     <div class="tabs">${tabs.map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
     <div class="book paper nb-${nb.cls.replace('f-','')}" style="--tint:${nb.tint}">${S.tab==='layers'?pgLayers(nb):S.tab==='blue'?pgBlue():pgWrite(nb)}</div>
   </div>
