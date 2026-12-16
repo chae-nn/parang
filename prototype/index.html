@@ -178,6 +178,8 @@ body.night .hero small,body.night .hero p,body.night .topbar .note,body.night .h
 .detail .meta{font-size:12px;color:rgba(18,48,74,.7);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .detail .txt{font-family:var(--hand);font-size:24px;line-height:1.5;margin:10px 0 6px}
 .detail .say{font-family:var(--serif);font-size:13px;color:var(--blue);line-height:1.8}
+.foot{text-align:center;font-family:var(--small);font-size:12px;letter-spacing:.04em;color:rgba(18,48,74,.6);padding:36px 16px 28px}
+body.night .foot{color:rgba(255,255,255,.6)}
 .del{position:absolute;top:8px;right:10px;font-size:12px;color:rgba(18,48,74,.4)}
 .del:hover{color:#b34}
 .empty{font-family:var(--serif);color:rgba(18,48,74,.6);line-height:2;padding:40px 10px;text-align:center}
@@ -407,13 +409,13 @@ function render(){
   const sc=document.getElementById('scene');
   document.body.classList.toggle('night',band==='밤');
   sc.style.background=band==='밤'?`linear-gradient(180deg,${p[0]},${p[1]} 60%,${p[2]})`:`linear-gradient(180deg,#e4e7e3 0%,${p[0]} 30%,#b9ccd3 56%,${p[1]} 100%)`;
-  $app.innerHTML=S.screen==='pick'?viewPick():viewDiary();
+  $app.innerHTML=(S.screen==='pick'?viewPick():viewDiary())+`<footer class="foot">기록은 이 브라우저에만 저장돼요</footer>`;
   bindDiary();
 }
 function viewPick(){
   const cnt=id=>DB.entries.filter(e=>e.nb===id).length;
   return `
-  <div class="topbar"><div class="brand"><img src="assets/logo-web.svg" alt="파랑성 한 겹"></div><span class="note">prototype v0.3 · 기록은 이 브라우저에만 저장돼요</span></div>
+  <div class="topbar"><div class="brand"><img src="assets/logo-web.svg" alt="파랑성 한 겹"></div><span class="note">prototype v0.3</span></div>
   <div class="hero">
     <small>PARANGSEONG · 波浪聲</small>
     <div class="logo"><h1><span class="sr">파랑성 한 겹</span><img src="assets/logo-web.svg" alt=""></h1></div>
