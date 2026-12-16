@@ -210,7 +210,7 @@ body.night .tabs .savenote{color:rgba(255,255,255,.6)}
 /* 나의 파랑 */
 .stackbox{max-height:360px;overflow-y:auto;scrollbar-width:thin;padding:8px 8px 0}
 .stack{display:flex;flex-direction:column;justify-content:flex-end;min-height:200px}
-.bk2{flex:none;align-self:center;height:28px;border-radius:2px 4px 4px 2px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-family:var(--small);font-size:11px;letter-spacing:.06em;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.3),0 1px 2px rgba(18,48,74,.18);transform-origin:left center;animation:bkIn .5s ease both}
+.bk2{flex:none;align-self:center;border-radius:2px 4px 4px 2px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-family:var(--small);font-size:11px;letter-spacing:.06em;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.3),0 1px 2px rgba(18,48,74,.18);transform-origin:left center;animation:bkIn .5s ease both}
 .bk2+.bk2{margin-top:0}
 @keyframes bkIn{from{opacity:0;translate:0 -8px}}
 .plank.small{height:8px;box-shadow:0 8px 16px rgba(18,48,74,.2)}
@@ -538,10 +538,10 @@ function pgBlue(){
   const books=[...es].sort((a,b)=>new Date(b.date)-new Date(a.date)).map((e,i)=>{
     const cs=e.colors&&e.colors.length?e.colors:BANDS[bandOf(new Date(e.date))].slice(0,2),main=cs[0];
     const h=parseInt(main.slice(1),16),lum=(.3*(h>>16)+.59*((h>>8)&255)+.11*(h&255));
-    const len=[...(e.text||'')].length,w=len>40?100:len>20?88:76; /* 긴 글일수록 긴 책 */
-    const off=[0,8,-8,16][(hashN(e.id))%4],tilt=[-.6,0,.5,-.3][(hashN(e.id)>>2)%4];
+    const len=[...(e.text||'')].length,th=len>40?40:len>20?32:24,w=[86,80,90,84][(hashN(e.id)>>>4)%4]; /* 긴 글일수록 두꺼운 책, 가로 길이는 책마다 조금씩 */
+    const off=[0,8,-8,16][(hashN(e.id))%4],tilt=[-.6,0,.5,-.3][(hashN(e.id)>>>2)%4];
     const d=new Date(e.date),dt=`${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}`;
-    return `<div class="bk2" style="width:${w*.86}%;transform:translateX(${off}px) rotate(${tilt}deg);background:linear-gradient(90deg,${main} 0 calc(100% - 16px),${cs[1]||main} calc(100% - 16px) calc(100% - 8px),${main} calc(100% - 8px));color:${lum>150?'var(--deep)':'rgba(255,255,255,.92)'}" title="${dt} · ${e.sea?seaBy(e.sea).n:'제주 어딘가'}"><span>${e.sea?seaBy(e.sea).n:'제주 어딘가'}</span><span>${dt}</span></div>`}).join('');
+    return `<div class="bk2" style="width:${w}%;height:${th}px;transform:translateX(${off}px) rotate(${tilt}deg);background:linear-gradient(90deg,${main} 0 calc(100% - 16px),${cs[1]||main} calc(100% - 16px) calc(100% - 8px),${main} calc(100% - 8px));color:${lum>150?'var(--deep)':'rgba(255,255,255,.92)'}" title="${dt} · ${e.sea?seaBy(e.sea).n:'제주 어딘가'}"><span>${e.sea?seaBy(e.sea).n:'제주 어딘가'}</span><span>${dt}</span></div>`}).join('');
   const byBand={'새벽':0,'한낮':0,'노을':0,'밤':0},bySea={};
   es.forEach(e=>{byBand[bandOf(new Date(e.date))]++;if(e.sea)bySea[e.sea]=(bySea[e.sea]||0)+1});
   const max=Math.max(1,...Object.values(byBand)),topBand=Object.entries(byBand).sort((a,b)=>b[1]-a[1])[0];
@@ -549,7 +549,7 @@ function pgBlue(){
   return `
   <div class="page"><h2>나의 파랑</h2><div class="sub">my blue · ${es.length} layers</div>
     ${es.length?`<div class="stackbox"><div class="stack">${books}</div></div><div class="plank small"></div>
-    <p class="caveat">한 겹을 남길 때마다 그날 사진의 색으로 된 책 한 권이 쌓여요. 사진이 없는 날은 그 시간대의 바다색이에요. 글이 길수록 책이 길어요.</p>
+    <p class="caveat">한 겹을 남길 때마다 그날 사진의 색으로 된 책 한 권이 쌓여요. 사진이 없는 날은 그 시간대의 바다색이에요. 글이 길수록 책이 두꺼워요.</p>
     <div class="bigname">${topBand[1]?`${topBand[0]}의 사람`:''}</div>
     <p style="font-family:var(--serif);line-height:1.9;font-size:14px">${topSea?`가장 많이 남긴 바다는 <b>${seaBy(topSea[0]).n}</b>(${topSea[1]}겹)이에요.<br>`:''}${topBand[1]?`기록의 ${Math.round(topBand[1]/es.length*100)}%가 ${topBand[0]}에 쌓였어요.`:''}</p>`:`<div class="empty">기록이 쌓이면 이곳에<br>나만의 파랑이 한 권씩 쌓여요.</div>`}
   </div>
