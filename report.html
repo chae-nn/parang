@@ -91,6 +91,30 @@ details td:not(:first-child),details th:not(:first-child){text-align:right;font-
 .ins .ev b{background:#E7F0F6;color:var(--s1)}
 .ins .ap b{background:#FBE9DE;color:#9A4A1E}
 .ins .ev a{color:var(--s1);text-decoration:none;border-bottom:1px dotted}
+.seg{margin-top:40px}
+.seg>h2{font-family:var(--serif);font-size:22px;color:var(--deep);margin-bottom:6px;padding-left:12px;border-left:4px solid var(--s3)}
+.seg>p{font-size:13px;color:var(--ink2);margin:0 0 14px 16px;line-height:1.7}
+.segbar{display:flex;height:34px;border-radius:8px;overflow:hidden;gap:2px;background:var(--surface);margin-bottom:6px}
+.segbar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:12.5px;white-space:nowrap;overflow:hidden}
+.seglegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--ink);margin-bottom:14px}
+.seglegend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.segs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;border-top:5px solid var(--c)}
+.sg .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sg h3{font-family:var(--serif);font-size:18px;color:var(--deep)}
+.sg .pc{font-family:var(--serif);font-size:24px;color:var(--deep);white-space:nowrap}
+.sg .pc small{font-family:var(--ui);font-size:12px;color:var(--ink2);margin-left:4px}
+.sg .one{font-size:13px;color:var(--ink2);margin:4px 0 12px}
+.sg dl{display:grid;grid-template-columns:88px 1fr;gap:7px 10px;font-size:13px;line-height:1.6}
+.sg dt{color:var(--ink2)}
+.sg dd .na{color:var(--ink2);font-style:italic}
+.sg .hl{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sg .hl div{border-radius:8px;padding:9px 11px;font-size:13px;line-height:1.55}
+.sg .hl b{display:block;font-size:11px;font-weight:400;margin-bottom:2px}
+.sg .pain{background:#FBEDE6}.sg .pain b{color:#9A4A1E}
+.sg .want{background:#E7F0F6}.sg .want b{color:var(--s1)}
+.segnote{margin-top:12px;padding:12px 16px;border-radius:10px;background:#F3F2EE;font-size:13px;line-height:1.7;color:var(--ink)}
+@media(max-width:760px){.segs{grid-template-columns:1fr}.sg .hl{grid-template-columns:1fr}}
 #tip{position:fixed;z-index:10;pointer-events:none;background:var(--deep);color:#fff;font-size:12px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;max-width:260px;line-height:1.45}
 footer{margin-top:56px;font-size:12px;color:var(--ink2);border-top:1px solid var(--line);padding-top:16px;line-height:1.8}
 .grid{grid-auto-flow:row dense}
@@ -110,6 +134,8 @@ footer{margin-top:56px;font-size:12px;color:var(--ink2);border-top:1px solid var
 <div class="stats" id="stats"></div>
 <div class="keys" id="keys"></div>
 <section class="ins" id="insight"><h2>인사이트 5가지</h2><p>문항 결과를 겹쳐 읽고 앱에 옮길 방향을 정리했어요. 가상 응답에서 나온 숫자라, 실제 설문 뒤에 다시 확인해야 해요.</p><ol id="ins"></ol></section>
+<section class="seg" id="groups"><h2>응답자 그룹 4가지</h2><p>기록 습관, 쓰는 도구, 불편, 관심도, 원하는 기능 등 22개 문항의 답이 비슷한 사람끼리 컴퓨터로 묶었어요(군집 분석). 괄호 안 숫자는 그룹 안 비율이고, 화살표 옆은 전체 비율이에요.</p><div id="segbar" class="segbar" role="img" aria-label="그룹별 비율"></div><div class="seglegend" id="seglegend"></div><div class="segs" id="segs"></div>
+<div class="segnote"><b>동행과 이동 수단은 설문에 없는 항목이에요.</b> 지금 설문은 누구와 여행했는지, 제주에서 무엇으로 이동했는지 묻지 않아서 그룹마다 "설문에 없음"으로 두었어요. 그룹을 더 또렷하게 나누려면 실제 설문에 "주로 누구와 제주를 여행하나요?(혼자·연인·친구·가족)"와 "제주에서 주로 어떻게 이동하나요?(렌터카·버스·택시·자전거·도보)" 두 문항을 더하는 것을 추천해요.</div></section>
 <div id="body"></div>
 <footer>
   자료: docs/설문결과_가상_발표사용금지.xlsx · 대상 연령(20~39세) 밖 응답은 분석에서 뺐어요 · 비율은 그 문항에 답한 사람 수 기준이에요.<br>
@@ -248,7 +274,7 @@ function card(no){
 document.getElementById('meta').innerHTML=`응답 ${DATA.total}건 · 분석 ${DATA.analyzed}명<br>대상 연령 밖 ${DATA.excl}건 제외`;
 document.getElementById('stats').innerHTML=[[DATA.analyzed+'명','분석한 응답'],[Qd[25].mean.toFixed(1),'서비스 사용 의향 (5점)'],[Qd[24].mean.toFixed(1),'노트 구매 의향 (5점)'],[Qd[38].nps,'추천 지수 NPS']].map(([v,l])=>`<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
 document.getElementById('keys').innerHTML=KEY.map(([t,p])=>`<div class="key"><b>${t}</b><p>${p}</p></div>`).join('');
-document.getElementById('nav').innerHTML='<a href="#insight" style="border-color:var(--s2)">인사이트 5가지</a>'+SECTIONS.map(([t],i)=>`<a href="#s${i}">${t}</a>`).join('');
+document.getElementById('nav').innerHTML='<a href="#insight" style="border-color:var(--s2)">인사이트 5가지</a><a href="#groups" style="border-color:var(--s3)">응답자 그룹</a>'+SECTIONS.map(([t],i)=>`<a href="#s${i}">${t}</a>`).join('');
 document.getElementById('body').innerHTML=SECTIONS.map(([t,ns],i)=>`<section id="s${i}"><h2>${t}</h2><div class="grid">${ns.map(card).join('')}</div></section>`).join('');
 const INS=[
  ['소리는 금방 흐려지는 기억이라, 남겨 둘 이유가 있어요',
@@ -268,6 +294,26 @@ const INS=[
   '노트를 고르는 책장 화면에서 이름 옆에 짧은 뜻풀이(너울 = 크고 느린 물결)와 실제 종이 질감 사진을 함께 보여 줘요.']
 ];
 document.getElementById('ins').innerHTML=INS.map(([t,ev,qs,ap])=>`<li><h3>${t}</h3><div class="ev"><b>근거</b><span>${ev} <small>(${qs.map(n=>`<a href="#q${n}">${n}번</a>`).join(' · ')})</small></span></div><div class="ap"><b>앱 반영</b><span>${ap}</span></div></li>`).join('');
+const SEG=[
+ {name:'짬 내서 기록하는 직장인',n:15,c:'var(--s1)',one:'기록할 마음은 있지만 시간이 없어 한 달에 몇 번 몰아서 써요.',
+  age:'30~34세가 가장 많아요(40%). 직장인 73%',etc:'한 달에 몇 번 기록(47% ← 전체 16%), 하루 1~3분(73%)',
+  pain:'입력이 번거롭다 60% (← 전체 30%)',want:'사진 색으로 만드는 나만의 파랑 33% (← 전체 12%)'},
+ {name:'꾸준히 쓰는 20대 디지털 기록러',n:16,c:'var(--s2)',one:'노션 같은 앱으로 자주 기록하지만, 예쁘게 정리하는 데 지쳐요.',
+  age:'20~24세가 가장 많아요(44%). 제주에 가 본 적 없는 사람도 25%',etc:'주 1~3회 기록(56%), 노션 사용(56% ← 전체 30%), 잔물결 노트 선호(63%)',
+  pain:'예쁘게 정리하기 부담 56% (← 전체 38%)',want:'기록 파일로 내려받아 보관(백업) 31% (← 전체 18%)'},
+ {name:'여행 때만 꺼내 쓰는 실속파',n:10,c:'var(--s3)',one:'평소엔 기록을 쉬고, 여행 직후에 사진과 메모로 정리해요.',
+  age:'25~29세가 가장 많아요(40%). 학생 40%',etc:'예전에 종이 노트 사용(50%), 여행 직후에 쓸 것 같다(50%), 적정 가격 5천~9천 원(60%)',
+  pain:'시간이 없어서 80% · 꾸미기 어렵다 40%',want:'사진 위치로 가까운 바다 자동 선택 50% (← 전체 16%)'},
+ {name:'SNS와 종이를 함께 쓰는 열성 기록파',n:9,c:'var(--s4)',one:'SNS에 올리고 종이 다이어리에도 써요. 브랜드를 가장 좋게 봐요.',
+  age:'30~34세가 가장 많아요(44%). 남성 56%, 직장인 89%',etc:'SNS 게시(67%), 종이 다이어리 사용 경험(67%), 하루 3~10분(89%), 추천 의향 평균 8.3점',
+  pain:'정리와 보관이 부족 56% (← 전체 36%)',want:'작년 오늘의 기록 다시 보기 33% (← 전체 18%)'}
+];
+const segTotal=SEG.reduce((s,g)=>s+g.n,0);
+document.getElementById('segbar').innerHTML=SEG.map(g=>`<div style="flex:${g.n};background:${g.c}" data-tip="${g.name} · ${g.n}명 (${pct(g.n,segTotal)}%)">${pct(g.n,segTotal)}%</div>`).join('');
+document.getElementById('seglegend').innerHTML=SEG.map(g=>`<span><i style="background:${g.c}"></i>${g.name} ${g.n}명</span>`).join('');
+document.getElementById('segs').innerHTML=SEG.map(g=>`<article class="sg" style="--c:${g.c}"><div class="hd"><h3>${g.name}</h3><div class="pc">${pct(g.n,segTotal)}%<small>${g.n}명</small></div></div><p class="one">${g.one}</p>
+ <dl><dt>동행</dt><dd><span class="na">설문에 없음</span></dd><dt>연령</dt><dd>${g.age}</dd><dt>이동 수단</dt><dd><span class="na">설문에 없음</span></dd><dt>기록 모습</dt><dd>${g.etc}</dd></dl>
+ <div class="hl"><div class="pain"><b>가장 큰 불편</b>${g.pain}</div><div class="want"><b>가장 원하는 기능</b>${g.want}</div></div></article>`).join('');
 /* 툴팁: 막대·조각·묶음에 마우스를 올리면 값이 보여요 */
 const tip=document.getElementById('tip');
 document.addEventListener('mousemove',e=>{const t=e.target.closest('[data-tip]');if(!t){tip.style.opacity=0;return}
