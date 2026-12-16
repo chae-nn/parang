@@ -128,18 +128,19 @@ body{word-break:keep-all;overflow-wrap:break-word} /* 글이 넘칠 때 단어 �
 /* 속지: 다이어리_내지_1차 SVG를 펼친 두 쪽에 한 장씩 깔아요 */
 .book.paper{background:#fbfbf9;padding:0}
 .book.paper::before{background:linear-gradient(90deg,transparent 49.6%,rgba(18,48,74,.12) 50%,transparent 50.4%);z-index:1}
-.book.paper .page{background-image:var(--pg);background-repeat:no-repeat;background-size:100% 100%;padding:24px 24px 24px}
+.book.paper .page{padding:24px 24px 24px} /* 기록 화면 속지: 다이어리_내지_2차 (책 펼치는 애니메이션은 1차 그대로) */
 .book.paper .page>*{position:relative;z-index:2}
-.book.paper .page{position:relative}.book.paper .page::before{content:"";position:absolute;inset:0;background:rgba(251,251,249,.45);pointer-events:none;z-index:1} /* 속지 별 장식을 한 톤 낮춰 글자가 먼저 읽히게 */
+.book.paper .page{position:relative}.book.paper .page::before{content:"";position:absolute;inset:0;background:var(--pg) no-repeat;background-size:100% 100%;pointer-events:none;z-index:1}
+.book.paper .page + .page::before,.book.paper .page + .page::after{transform:scaleX(-1)} /* 속지는 왼쪽 쪽 기준, 오른쪽 쪽은 가로로 뒤집어요 */
 .book.paper .page + .page{border-left:0}
 .book.nb-a6{max-width:1000px;margin:0 auto}
 .shell.sh-a6{max-width:1000px}.shell.sh-slim{max-width:860px} /* 탭이 노트 폭에 맞춰 붙도록 */
 .book.nb-slim{max-width:860px;margin:0 auto}
 /* 쪽마다 실제 판형 비율(A6 105:148 · A5 148:210 · A5 슬림 105:210)을 기본 높이로 둬요 */
 .book.paper{container-type:inline-size}
-.book.nb-a6 .page{--pg:url(assets/page-ripple.svg);--ratio:1.41}
-.book.nb-a5 .page{--pg:url(assets/page-swell.svg);--ratio:1.42}
-.book.nb-slim .page{--pg:url(assets/page-tide.svg);--ratio:2}
+.book.nb-a6 .page{--pg:url(assets/paper2-ripple.svg);--ratio:1.41}
+.book.nb-a5 .page{--pg:url(assets/paper2-swell.svg);--ratio:1.42}
+.book.nb-slim .page{--pg:url(assets/paper2-tide.svg);--ratio:2}
 .book.paper .page{height:calc(50cqw * var(--ratio));min-height:0;min-width:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(18,48,74,.25) transparent} /* 쪽은 판형 비율 그대로, 넘치는 글은 쪽 안에서 스크롤 */
 .book.paper .page::-webkit-scrollbar{width:6px}.book.paper .page::-webkit-scrollbar-thumb{background:rgba(18,48,74,.25);border-radius:3px}
 .book.paper .entries{max-height:none;overflow:visible}
@@ -265,7 +266,7 @@ body.night .tabs .savenote{color:rgba(255,255,255,.6)}
   .book{grid-template-columns:1fr;padding:16px}.page + .page{border-left:0;border-top:1px dashed rgba(18,48,74,.15);margin-top:16px;padding-top:24px}
   .book.paper{padding:0;gap:8px;background:transparent;box-shadow:none}.book.paper::before{display:none}
   .book.paper .page{margin:0;padding:24px 24px;border:0;border-radius:4px;background-color:#fbfbf9;box-shadow:0 14px 30px rgba(18,48,74,.2);height:auto;min-height:calc(100cqw * var(--ratio));overflow:visible;background-image:none} /* 좁은 화면: 속지 그림은 아래 위·아래 두 조각으로 */
-  .book.paper .page::before,.book.paper .page::after{content:"";position:absolute;left:0;right:0;inset:auto 0;height:50%;background:var(--pg) no-repeat;background-size:100% auto;opacity:.55;pointer-events:none;z-index:1} /* 쪽이 길어져도 그림이 끊기지 않게: 윗부분은 위에, 아랫부분은 아래에 붙여요 */
+  .book.paper .page::before,.book.paper .page::after{content:"";position:absolute;left:0;right:0;inset:auto 0;height:50%;background:var(--pg) no-repeat;background-size:100% auto;pointer-events:none;z-index:1} /* 쪽이 길어져도 그림이 끊기지 않게: 윗부분은 위에, 아랫부분은 아래에 붙여요 */
   .book.paper .page::before{top:0;background-position:top}
   .book.paper .page::after{bottom:0;background-position:bottom} /* 안쪽 스크롤 없이 쪽이 내용만큼 늘어나요 */
   .page{min-height:0;padding:8px 8px}
