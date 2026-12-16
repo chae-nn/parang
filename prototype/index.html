@@ -511,7 +511,7 @@ function pgWrite(nb){
     <div class="field"><label>③ 한 줄 (40자 이하는 잔물결, 넘으면 너울)</label><textarea id="text" placeholder="오늘 바다에서 남기고 싶은 한 줄"></textarea><div class="err" id="texterr" role="alert" hidden>한 줄을 적어야 남길 수 있어요.</div></div>
     <div class="field"><label>④ 그날 들린 소리 (선택)</label><input type="text" id="sound" maxlength="30" placeholder="예) 자갈 위로 파도가 구르는 소리" value="${esc(d.sound||'')}"></div>
     <div class="row"><button class="btn" data-save>한 겹 남기기</button><span class="exif" id="wc"></span></div>
-    <p class="caveat" style="margin-top:16px">남긴 한 겹은 '쌓인 겹'에 카드로 정리되고, 사진 색은 '나의 파랑'에 더해져요.<br>물때는 달의 나이로 어림한 값이고, 카드에 자동으로 붙어요.</p>
+    <p class="caveat" style="margin-top:16px">남긴 한 겹은 '쌓인 겹'에 카드로 정리돼요.<br>사진 색은 '나의 파랑'에 더해져요.<br>물때는 달의 나이로 어림해 카드에 붙어요.</p>
   </div>`;
 }
 /* 쌓인 겹: 왼쪽 = 카드 목록(작년 오늘이 맨 위), 오른쪽 = 고른 카드 크게 보기 */
