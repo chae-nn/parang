@@ -16,7 +16,7 @@
   --serif:'Gowun Batang',serif;--sans:'Gowun Dodum',sans-serif;--small:'Paperozi','Gowun Dodum',sans-serif;--hand:'OngleipRyuryu','Gowun Dodum',cursive;
 }
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#0c2236;overflow:hidden}
+html,body{margin:0;height:100%;background:#0c2236;overflow:hidden;word-break:keep-all;overflow-wrap:break-word}
 em,i{font-style:normal}
 #stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0}
 .slide{position:absolute;inset:0;padding:84px 110px 80px;background:var(--sand);color:var(--deep);font-family:var(--sans);font-size:24px;line-height:1.65;
@@ -223,7 +223,7 @@ ul.clean li::before{content:"";position:absolute;left:4px;top:.62em;width:9px;he
         <div class="chip"><span class="sw" style="background:#12304A;width:64px;height:40px"></span><b style="color:var(--deep)">깊은 바다 #12304A</b>&nbsp;메인·로고</div>
         <div class="chip"><span class="sw" style="background:#1F6A9A;width:64px;height:40px"></span><b>물빛 파랑 #1F6A9A</b>&nbsp;버튼·강조</div>
         <div class="chip"><span class="sw" style="background:#8CC8E8;width:64px;height:40px"></span><b style="color:var(--deep)">잔물결 #8CC8E8</b>&nbsp;그래픽</div>
-        <div class="chip"><span class="sw" style="background:#F4F1EA;width:64px;height:40px"></span><b style="color:var(--deep)">모래 종이 #F4F1EA</b>&nbsp;배경·속지</div>
+        <div class="chip"><span class="sw" style="background:#F4F1EA;width:64px;height:40px;border:1.5px solid rgba(18,48,74,.45)"></span><b style="color:var(--deep)">모래 종이 #F4F1EA</b>&nbsp;배경·속지</div>
         <div class="chip"><span class="sw" style="background:#E8916B;width:64px;height:40px"></span><b style="color:#c46f4b">노을 포인트 #E8916B</b>&nbsp;5% 이하</div>
       </div>
       <p class="small muted" style="margin-top:22px">+ 시간대 팔레트 4종: 새벽 · 한낮 · 노을 · 밤. 웹 화면은 지금 시각에 맞춰 바다색이 바뀌어요.</p>
