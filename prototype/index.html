@@ -181,6 +181,10 @@ body.night .hero small,body.night .hero p,body.night .topbar .note,body.night .h
 .detail .say{font-family:var(--serif);font-size:13px;color:var(--blue);line-height:1.8}
 .foot{text-align:center;font-family:var(--serif);font-size:13px;letter-spacing:.04em;color:rgba(18,48,74,.6);padding:36px 16px 28px}
 body.night .foot{color:rgba(255,255,255,.6)}
+.tabs .savenote{margin-left:auto;margin-right:26px;align-self:flex-end;padding-bottom:8px;font-family:var(--serif);font-size:13px;letter-spacing:.04em;color:rgba(18,48,74,.6);white-space:nowrap}
+body.night .tabs .savenote{color:rgba(255,255,255,.6)}
+.foot.narrow-only{display:none}
+@media(max-width:560px){.tabs .savenote{display:none}.foot.narrow-only{display:block}} /* 좁은 화면에선 탭 옆 자리가 없어 맨 아래로 */
 .del{position:absolute;top:8px;right:10px;font-size:12px;color:rgba(18,48,74,.4)}
 .del:hover{color:#b34}
 .empty{font-family:var(--serif);color:rgba(18,48,74,.6);line-height:2;padding:40px 10px;text-align:center}
@@ -410,7 +414,7 @@ function render(){
   const sc=document.getElementById('scene');
   document.body.classList.toggle('night',band==='밤');
   sc.style.background=band==='밤'?`linear-gradient(180deg,${p[0]},${p[1]} 60%,${p[2]})`:`linear-gradient(180deg,#e4e7e3 0%,${p[0]} 30%,#b9ccd3 56%,${p[1]} 100%)`;
-  $app.innerHTML=(S.screen==='pick'?viewPick():viewDiary())+`<footer class="foot">기록은 이 브라우저에만 저장돼요</footer>`;
+  $app.innerHTML=S.screen==='pick'?viewPick()+`<footer class="foot">기록은 이 브라우저에만 저장돼요</footer>`:viewDiary()+`<footer class="foot narrow-only">기록은 이 브라우저에만 저장돼요</footer>`;
   bindDiary();
 }
 function viewPick(){
@@ -446,7 +450,7 @@ function viewDiary(){
   <div class="topbar"><div class="brand" style="cursor:pointer" data-back><img src="assets/logo-web.svg" alt="파랑성 한 겹 · 처음으로"></div>
     <div class="row"><button class="pill" data-back>← 다른 노트 고르기</button><button class="pill" data-seed>샘플 기록 넣기</button><button class="pill" data-clear>기록 비우기</button></div></div>
   <div class="shell sh-${nb.cls.replace('f-','')}">
-    <div class="tabs">${tabs.map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
+    <div class="tabs">${tabs.map(([k,l])=>`<button class="${S.tab===k?'on':''}" data-tab="${k}">${l}</button>`).join('')}<span class="savenote">기록은 이 브라우저에만 저장돼요</span></div>
     <div class="book paper nb-${nb.cls.replace('f-','')}" style="--tint:${nb.tint}">${S.tab==='layers'?pgLayers(nb):S.tab==='blue'?pgBlue():pgWrite(nb)}</div>
   </div>
   ${S.modal?viewCard(S.modal):''}`;
