@@ -14,7 +14,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'Gowun Dodum',sans-serif;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
-.wrap{max-width:1180px;margin:0 auto;padding:36px 28px 48px}
+.wrap{max-width:1320px;margin:0 auto;padding:36px 28px 48px}
 header{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:22px}
 header small{font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:.28em;color:rgba(18,48,74,.6);font-size:14px}
 h1{font-family:'Gowun Batang',serif;font-size:30px;color:var(--deep);letter-spacing:.06em;margin-top:4px}
@@ -28,7 +28,7 @@ h1{font-family:'Gowun Batang',serif;font-size:30px;color:var(--deep);letter-spac
 
 /* 바다 단면: 겹 */
 .sea{border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(18,48,74,.14)}
-.layer{position:relative;display:grid;grid-template-columns:190px 1fr;gap:20px;padding:26px 28px 30px}
+.layer{position:relative;display:grid;grid-template-columns:170px 1fr;gap:20px;padding:26px 28px 30px}
 .layer .tag{display:flex;flex-direction:column;gap:6px}
 .layer .tag em{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;letter-spacing:.14em;opacity:.75}
 .layer .tag h2{font-family:'Gowun Batang',serif;font-size:21px;letter-spacing:.04em}
@@ -43,9 +43,9 @@ h1{font-family:'Gowun Batang',serif;font-size:30px;color:var(--deep);letter-spac
 
 /* 흐름 */
 .flow{display:flex;align-items:center;flex-wrap:wrap;gap:0;row-gap:16px}
-.node{position:relative;background:#fff;border:2px solid var(--deep);border-radius:16px;padding:11px 14px 10px;min-width:128px;max-width:190px;color:var(--ink);box-shadow:0 4px 12px rgba(18,48,74,.08)}
+.node{position:relative;background:#fff;border:2px solid var(--deep);border-radius:16px;padding:11px 14px 10px;min-width:118px;white-space:nowrap;flex:none;color:var(--ink);box-shadow:0 4px 12px rgba(18,48,74,.08)}
 .node b{display:block;font-family:'Gowun Batang',serif;font-size:15px;color:var(--deep);line-height:1.35}
-.node span{display:block;font-size:11.5px;line-height:1.5;color:rgba(27,43,58,.72);margin-top:3px}
+.node span{display:block;font-size:11px;line-height:1.5;color:rgba(27,43,58,.72);margin-top:3px}
 .node .no{position:absolute;top:-10px;left:12px;font-size:12px;font-style:normal;font-weight:700;background:var(--deep);color:#fff;border-radius:10px;padding:1px 9px;letter-spacing:.04em}
 .node.opt{border:2px dashed var(--blue);background:rgba(255,255,255,.55);box-shadow:none}
 .node.opt .no{background:var(--blue)}
@@ -55,7 +55,6 @@ h1{font-family:'Gowun Batang',serif;font-size:30px;color:var(--deep);letter-spac
 .arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:7px solid var(--deep);border-right:0}
 .arrow.dash{background:none;border-top:2px dashed var(--blue);height:0}
 .arrow.dash::after{border-left-color:var(--blue);top:-6px}
-.l1 .flow{flex-wrap:nowrap}.l1 .flow .node{min-width:0;flex:1 1 0}
 .branch{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
 .sub{display:flex;align-items:center;margin-left:26px}
 .sub .elbow{width:22px;height:26px;border-left:2px dashed var(--blue);border-bottom:2px dashed var(--blue);border-bottom-left-radius:10px;margin-top:-26px;margin-right:4px}
