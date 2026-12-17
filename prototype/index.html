@@ -281,7 +281,7 @@ body.night .tabs .savenote{color:rgba(255,255,255,.6)}
 .pkhead{display:flex;align-items:center;gap:8px}.pkhead i{width:16px;height:8px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(18,48,74,.12)}
 .pkhead h3{font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:.14em;margin:0}.pkhead .wsz{margin-left:auto}
 .pkmean{font-size:14px;line-height:1.6;margin:0;color:rgba(18,48,74,.85)}.pkmean span{color:rgba(18,48,74,.7)}
-.pkstory{font-family:var(--serif);font-size:15px;line-height:1.8;margin:0}
+.pkprompt{font-family:var(--serif);font-size:15px;margin:24px 0 0}
 .pk>small{font-family:var(--small);font-size:12px;letter-spacing:.2em;color:rgba(18,48,74,.65)}
 .pk>p{font-family:var(--serif);font-size:15px;line-height:2;margin:0}
 .peek .phint{font-family:var(--ui);font-size:13px;color:rgba(18,48,74,.7);margin:0}
@@ -557,16 +557,14 @@ function viewIntroA(){
 }
 /* 시안 B: 설명판은 책장 위. 책을 누르면 살짝 올라오고, 설명판에 뜻풀이와 '펼치기' 버튼. 고르기 전엔 브랜드 이야기 */
 function viewPeek(){
-  /* 소개글과 세 노트 설명을 같은 칸에 겹쳐 두고 하나만 보이게 → 카드 높이가 늘 같아서 책장이 밀리지 않아요 */
+  /* 세 노트 설명을 같은 칸에 겹쳐 두고 하나만 보이게 → 어느 책을 눌러도 카드 높이가 같아요 */
   const note=n=>{const w=WORD[n.id],on=S.peek===n.id,ti=on?'':'tabindex="-1"';return `<div class="pk${on?' on':''}" ${on?'':'aria-hidden="true"'}><div class="pkinfo">
     <div class="pkhead"><i style="background:${w.color}"></i><h3>${w.hanja}</h3><span class="wsz">${n.size.split(' · ')[0]}</span></div>
     <p class="pkmean">${w.mean}<span> · ${w.short}</span></p></div>
     <div class="row"><button class="btn" data-openfrom="${n.id}" aria-label="${n.name} 펼치기" ${ti}>이 노트 펼치기</button><button class="btn ghost" data-unpeek ${ti}>다시 고르기</button></div></div>`};
-  return `<div class="peek" aria-live="polite">
-    <div class="pk${S.peek?'':' on'}" ${S.peek?'aria-hidden="true"':''}><div class="pkinfo">
-    <p class="pkstory">책장에서 노트를 골라 보세요.</p></div></div>
-    ${Object.values(NB).map(note).join('')}
-  </div>`;
+  /* 고르기 전엔 카드 없이 문구만, 고르면 그 자리에 설명 카드 */
+  if(!S.peek)return `<p class="hint pkprompt" aria-live="polite">책장에서 노트를 골라 보세요.</p>`;
+  return `<div class="peek" aria-live="polite">${Object.values(NB).map(note).join('')}</div>`;
 }
 function viewDiary(){
   const nb=NB[S.nb];
