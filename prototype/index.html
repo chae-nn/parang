@@ -564,8 +564,7 @@ function viewPeek(){
     <div class="row"><button class="btn" data-openfrom="${n.id}" aria-label="${n.name} 펼치기" ${ti}>이 노트 펼치기</button><button class="btn ghost" data-unpeek ${ti}>다시 고르기</button></div></div>`};
   return `<div class="peek" aria-live="polite">
     <div class="pk${S.peek?'':' on'}" ${S.peek?'aria-hidden="true"':''}><div class="pkinfo">
-    <p class="pkstory">파랑성(波浪聲)은 '파도 소리'라는 뜻이에요.<br>제주 바다의 소리를 종이에 담아요.</p>
-    <p class="phint">아래 책장에서 노트를 하나 눌러 보세요.</p></div></div>
+    <p class="pkstory">책장에서 노트를 골라 보세요.</p></div></div>
     ${Object.values(NB).map(note).join('')}
   </div>`;
 }
