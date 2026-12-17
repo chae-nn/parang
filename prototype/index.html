@@ -56,6 +56,8 @@ input,select,textarea{font:inherit;color:inherit}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 .stars{position:fixed;inset:0;z-index:1;pointer-events:none}
 .stars span{position:absolute;font-family:var(--en);color:rgba(27,43,58,.55)}
+.stars .s-top{transform:translateX(-50%)} /* 맨 위 반짝이: 가로 가운데 */
+@media(max-width:820px){.stars .s-top{top:24px!important}} /* 휴대폰: 로고 위 영문·한자와 겹치지 않게 살짝 위로 */
 
 /* ───── 공통 ───── */
 #app{position:relative;z-index:2;min-height:100vh;padding:24px 24px 24px}
@@ -845,7 +847,7 @@ function sampleEntries(nb){
   [[12,18,120,'#F6DCC8'],[78,12,160,'#E1F2F7'],[64,40,90,'#E8B49A'],[28,52,140,'#fff'],[90,62,110,'#F6DCC8'],[8,72,100,'#E1F2F7']].forEach(([x,y,s,c],i)=>{
     const b=document.createElement('div');b.className='bokeh';b.style.cssText=`left:${x}%;top:${y}%;width:${s}px;height:${s}px;background:radial-gradient(circle,${c},transparent 70%);animation-delay:${-i*2.3}s;animation-duration:${12+i*2}s`;sc.appendChild(b)});
   [[22,70],[68,78],[48,64]].forEach(([x,y],i)=>{const r=document.createElement('div');r.className='ring';r.style.cssText=`left:${x}%;top:${y}%;animation-delay:${-i*2.4}s`;sc.appendChild(r)});
-  [[5,22,'✦',22],[94,30,'✧',18],[17,86,'✦',16],[88,84,'✦',26],[50,5,'✧',14],[72,92,'✧',18],[35,34,'·',30],[60,58,'·',26]].forEach(([x,y,c,s])=>{const e=document.createElement('span');e.textContent=c;e.style.cssText=`left:${x}%;top:${y}%;font-size:${s}px`;st.appendChild(e)});
+  [[5,22,'✦',22],[94,30,'✧',18],[17,86,'✦',16],[88,84,'✦',26],[50,5,'✧',14],[72,92,'✧',18],[35,34,'·',30],[60,58,'·',26]].forEach(([x,y,c,s])=>{const e=document.createElement('span');e.textContent=c;e.style.cssText=`left:${x}%;top:${y}%;font-size:${s}px`;if(x===50&&y===5)e.className='s-top';st.appendChild(e)});
 })();
 
 /* 화면별 주소 (피그마 가져오기용) — 예: ?nb=swell&tab=blue&sample=1&band=night
