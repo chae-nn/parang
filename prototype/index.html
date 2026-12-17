@@ -262,20 +262,9 @@ body.night .tabs .savenote{color:rgba(255,255,255,.6)}
 .mbtn:hover{background:rgba(255,255,255,.18)}.mbtn.on:hover{background:#fff}
 
 /* ── 첫 화면 소개 시안 (intro-layout) ── */
-.ihead{font-family:var(--small);font-size:12px;letter-spacing:.3em;font-weight:400;color:rgba(18,48,74,.7);margin:0 0 24px;padding:0 24px} /* 제목 묶음과 본문 사이 24, 카드 글자와 같은 시작선 */
-.intro-a{max-width:760px;margin:24px auto 0;padding:0 24px}
-.wcards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px} /* 카드끼리는 다른 묶음 → 24 */
-.wcard,.peek{background:rgba(251,251,249,.78);backdrop-filter:blur(6px);border:1px solid rgba(18,48,74,.1);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:24px;color:var(--deep)}
-.wtop{display:flex;align-items:center;gap:8px}
-.wtop i{width:24px;height:8px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(18,48,74,.12)}
+.peek{background:rgba(251,251,249,.78);backdrop-filter:blur(6px);border:1px solid rgba(18,48,74,.1);border-radius:8px;padding:24px;display:flex;flex-direction:column;gap:24px;color:var(--deep)}
 .wsz{font-family:var(--small);font-size:12px;letter-spacing:.06em;color:rgba(18,48,74,.75)}
 .pkinfo{display:flex;flex-direction:column;gap:8px} /* 한 묶음은 8, 묶음과 버튼 사이는 카드 gap 24 */
-.wcard h3{font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:.14em;margin:0}
-.wmean{font-family:var(--ui);font-size:15px;margin:0;color:rgba(18,48,74,.85)}
-.wuse{font-size:14px;line-height:1.8;margin:0;color:rgba(18,48,74,.75)}
-.wcard .btn{margin-top:auto;min-height:48px;font-size:15px}
-.story{margin-top:24px;padding:24px;background:rgba(251,251,249,.78);backdrop-filter:blur(6px);border:1px solid rgba(18,48,74,.1);border-radius:8px}
-.story .ihead{padding:0}.story p{font-family:var(--serif);font-size:15px;line-height:2;color:rgba(18,48,74,.85);margin:0}
 .peek{max-width:440px;margin:24px auto 0;text-align:left;padding:24px}
 .peek{display:grid}
 /* 떠오르는 카드: 좁은 화면은 아래에서 올라오는 상자, 넓은 화면은 책장 오른쪽 */
@@ -295,17 +284,6 @@ body.night .tabs .savenote{color:rgba(255,255,255,.6)}
 .peek .phint{font-family:var(--ui);font-size:13px;color:rgba(18,48,74,.7);margin:0}
 .peek .row{display:flex;gap:8px;flex-wrap:nowrap}.peek .row .btn{min-height:48px;flex:1;padding:0 16px;font-size:15px;white-space:nowrap}
 .bk.up{transform:translateY(-22px) rotate(-.8deg);box-shadow:8px 14px 18px rgba(18,48,74,.28)}
-body.night .ihead{color:rgba(244,241,234,.85)}
- /* 아래 시안 스위치에 꼬리말이 가리지 않게 */
-.vswitch{position:sticky;bottom:16px;width:max-content;max-width:100%;margin:24px auto 0;z-index:60;display:flex;align-items:center;gap:8px;padding:8px;border-radius:99px;background:rgba(18,48,74,.88);color:var(--paper);font-size:13px;box-shadow:0 8px 20px rgba(18,48,74,.25)}
-.vswitch span{padding:0 8px;font-family:var(--small);letter-spacing:.1em;opacity:.8}
-.vswitch button{min-height:48px;padding:0 16px;border-radius:99px;color:var(--paper);font-size:13px}
-.vswitch button.on{background:var(--paper);color:var(--deep)}
-@media(max-width:820px){
-  .wcards{grid-template-columns:1fr}
-  .intro-a{padding:0}
-  .vswitch span{display:none}
-}
 @media(max-width:820px){
   .topbar{flex-wrap:wrap;gap:8px}.topbar .row{max-width:100%;flex-wrap:nowrap;overflow-x:auto}.topbar .pill{white-space:nowrap;flex:none} /* 좁은 화면: 위 버튼은 한 줄로 */
   .book{grid-template-columns:1fr;padding:16px}.page + .page{border-left:0;border-top:1px dashed rgba(18,48,74,.15);margin-top:16px;padding-top:24px}
@@ -361,7 +339,6 @@ const WORD={
  swell:{hanja:'너울',mean:'크고 길게 밀려오는 물결',use:'할 말이 많은 날,<br>긴 글과 사진 한 장을 남겨요.',short:'할 말이 많은 날, 긴 글과 사진 한 장',color:'#ccd7bd'},
  tide:{hanja:'물때',mean:'밀물과 썰물이 드나드는 때',use:'물이 들고 나듯,<br>하루에 여러 번 남겨요.',short:'물이 들고 나듯, 하루에 여러 번',color:'#ece2cc'}
 };
-const BRAND_STORY='파랑성(波浪聲)은 \'파도 소리\'라는 뜻이에요.<br>제주 바다의 소리를 종이에 담는 문구 브랜드예요.<br>노트 세 권은 물결의 크기를 따라 이름을 지었어요.';
 /* 파랑성의 한 마디 — 해요체 / 느낌표·이모지·칭찬·조언 없음 (시안용 샘플 문장) */
 const SAY={
  band:{'새벽':['{바다}의 새벽은 소리가 먼저 도착해요.','아직 푸른 빛 속에서 {바다}가 숨을 쉬어요.'],
@@ -380,7 +357,7 @@ try{DB=JSON.parse(localStorage.getItem(KEY)||'{"entries":[]}')}catch(e){DB={entr
 window.DEV=new URLSearchParams(location.search).get('dev')==='1'; /* 샘플·비우기 버튼과 버전 표시는 ?dev=1 에서만 */
 const save=()=>{if(window.SCREEN_MODE)return true;try{localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){toast('기록을 저장하지 못했어요.\n브라우저 저장 공간이 꽉 찼거나 개인정보 보호 모드일 수 있어요.');return false}};
 function toast(msg){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','alert');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),5000)}
-let S={introV:'a',peek:null,screen:'pick',nb:null,tab:'write',draft:{photo:null,colors:[],exif:null,sea:null,when:null},sel:null,modal:null};
+let S={peek:null,screen:'pick',nb:null,tab:'write',draft:{photo:null,colors:[],exif:null,sea:null,when:null},sel:null,modal:null};
 /* 메뉴 A안: 책장은 첫 방문만. 마지막으로 연 노트를 기억해 다음부터는 '남기기'가 바로 열려요 */
 const LAST=KEY+'-last-nb';
 try{const ln=localStorage.getItem(LAST);if(ln&&NB[ln]){S.screen='diary';S.nb=ln}}catch(e){}
@@ -511,7 +488,7 @@ function render(){
   bindDiary();
 }
 function viewPick(){
-  const B=S.introV==='b';
+  const B=true; /* 소개 레이아웃은 B안(떠오르는 상자)으로 확정 */
   return `
   <div class="topbar pick-top"><div class="brand"><img src="assets/logo-web.svg" alt="파랑성 한 겹"></div>${window.DEV?'<span class="note">prototype v0.3</span>':''}</div>
   <div class="hero">
@@ -535,36 +512,9 @@ function viewPick(){
     <div class="plank"></div>
     ${B?viewPeek():''}
   </div>
-  ${B?'':viewIntroA()}
-  <div class="vswitch" role="group" aria-label="소개 레이아웃 시안"><span>시안</span>
-    <button class="${B?'':'on'}" data-introv="a">A 책장 아래 카드</button>
-    <button class="${B?'on':''}" data-introv="b">B 고르고 펼치기</button>
-  </div>`;
+`;
 }
-/* 시안 A: 책장은 그대로, 아래로 내리면 노트 뜻풀이 카드 세 장과 브랜드 이야기 */
-function viewIntroA(){
-  return `<p class="hint">책장에서 노트를 하나 꺼내 보세요.<br>책의 높이와 두께는 실제 판형을 따라가요.</p>
-  <section class="intro-a">
-    <h2 class="ihead">노트 이름에 담긴 바다</h2>
-    <div class="wcards">
-      ${Object.values(NB).map(n=>{const w=WORD[n.id];return `
-      <article class="wcard">
-        <div class="pkinfo">
-        <div class="wtop"><i style="background:${w.color}"></i><span class="wsz">${n.size.split(' · ')[0]}</span></div>
-        <h3>${w.hanja}</h3>
-        <p class="wmean">${w.mean}</p>
-        <p class="wuse">${w.use}</p>
-        </div>
-        <button class="btn ghost" data-openfrom="${n.id}" aria-label="${n.name} 펼치기">이 노트 펼치기</button>
-      </article>`}).join('')}
-    </div>
-    <div class="story">
-      <h2 class="ihead">파랑성 波浪聲</h2>
-      <p>${BRAND_STORY}</p>
-    </div>
-  </section>`;
-}
-/* 시안 B: 설명판은 책장 위. 책을 누르면 살짝 올라오고, 설명판에 뜻풀이와 '펼치기' 버튼. 고르기 전엔 브랜드 이야기 */
+/* 첫 화면 소개: 책을 누르면 살짝 올라오고, 떠오르는 상자에 뜻풀이와 '펼치기' 버튼. 고르기 전엔 브랜드 이야기 */
 function viewPeek(){
   /* 세 노트 설명을 같은 칸에 겹쳐 두고 하나만 보이게 → 어느 책을 눌러도 카드 높이가 같아요 */
   const note=n=>{const w=WORD[n.id],on=S.peek===n.id,ti=on?'':'tabindex="-1"';return `<div class="pk${on?' on':''}" ${on?'':'aria-hidden="true"'}><div class="pkinfo">
@@ -777,10 +727,9 @@ async function saveCardImage(e,btn){
 function bindDiary(){
   const q=s=>$app.querySelectorAll(s);
   q('[data-open]').forEach(el=>el.onclick=()=>openBook(el));
-  q('[data-openfrom]').forEach(el=>el.onclick=()=>openBook($app.querySelector('.bk.b-'+el.dataset.openfrom)));
+  q('[data-openfrom]').forEach(el=>el.onclick=()=>openBook($app.querySelector(`.bk[data-peek="${el.dataset.openfrom}"],.bk[data-open="${el.dataset.openfrom}"]`)) /* 장식 책(.dummy.b-ripple)을 잡지 않게 */);
   q('[data-peek]').forEach(el=>el.onclick=()=>{S.peek=S.peek===el.dataset.peek?null:el.dataset.peek;render()});
   q('[data-unpeek]').forEach(el=>el.onclick=()=>{S.peek=null;render()});
-  q('[data-introv]').forEach(el=>el.onclick=()=>{S.introV=el.dataset.introv;S.peek=null;render()});
   q('[data-back]').forEach(el=>el.onclick=()=>{S.screen='pick';render()});
   q('[data-sel]').forEach(el=>el.onclick=ev=>{if(ev.target.closest('[data-del]'))return;S.sel=el.dataset.sel;render()});
   q('[data-card]').forEach(el=>el.onclick=()=>{S.modal=DB.entries.find(e=>e.id===el.dataset.card)||null;render()});
