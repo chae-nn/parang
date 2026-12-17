@@ -368,7 +368,7 @@ function toast(msg){document.querySelector('.toast')?.remove();const t=document.
 let S={queue:[],qTotal:0,peek:null,screen:'pick',nb:null,tab:'write',draft:{photo:null,colors:[],exif:null,sea:null,when:null},sel:null,modal:null};
 /* 메뉴 A안: 책장은 첫 방문만. 마지막으로 연 노트를 기억해 다음부터는 '남기기'가 바로 열려요 */
 const LAST=KEY+'-last-nb';
-try{const ln=localStorage.getItem(LAST);if(ln&&NB[ln]){S.screen='diary';S.nb=ln}}catch(e){}
+/* 링크를 열면 늘 책장 첫 화면부터 보여요 (마지막 노트로 바로 들어가지 않음) */
 const rememberNb=id=>{if(window.SCREEN_MODE)return;try{localStorage.setItem(LAST,id)}catch(e){}};
 
 /* ════════════════ 규칙 로직 ════════════════ */
