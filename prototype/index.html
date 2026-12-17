@@ -72,6 +72,7 @@ input,select,textarea{font:inherit;color:inherit}
 .logo{position:relative;display:inline-block;margin:8px 0 8px}
 .logo h1{margin:0}
 .logo img{width:clamp(260px,46vw,460px);height:auto;display:block;margin:0 auto}
+@media(min-width:700px) and (max-height:860px){.logo img{width:clamp(260px,30vw,340px)}} /* 13인치처럼 낮은 화면: 로고를 줄여 책장 밑판까지 한 화면에 */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* 밤 시간대: 배경이 어두워지면 로고와 글자를 밝게 */
 body.night .topbar .brand img,body.night .logo img{filter:brightness(0) invert(.95)}
@@ -229,6 +230,8 @@ body.night .tabs .savenote{color:rgba(255,255,255,.6)}
 .plank.small{height:8px;box-shadow:0 8px 16px rgba(18,48,74,.2)}
 .bars{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .bar{display:grid;grid-template-columns:64px 1fr 30px;gap:8px;align-items:center;font-size:12.5px}
+.kbdhint{display:none}@media(hover:hover) and (pointer:fine){.kbdhint{display:inline}}
+.queue{display:grid;gap:8px;margin:0 0 24px;padding:16px;border-radius:8px;background:rgba(255,255,255,.55);border:1px solid rgba(18,48,74,.14)}.queue p{margin:0;font-size:13px;line-height:1.7;color:var(--deep)}
 .others{display:grid;gap:8px;margin:0 0 24px}.others p{margin:0;font-size:13px;line-height:1.7;color:rgba(18,48,74,.75)}
 .bar span{height:10px;border-radius:5px;background:var(--blue);opacity:.8}
 .bigname{font-family:var(--serif);font-size:30px;color:var(--deep);letter-spacing:.06em;margin:8px 0 8px}
@@ -358,7 +361,7 @@ try{DB=JSON.parse(localStorage.getItem(KEY)||'{"entries":[]}')}catch(e){DB={entr
 window.DEV=new URLSearchParams(location.search).get('dev')==='1'; /* 샘플·비우기 버튼과 버전 표시는 ?dev=1 에서만 */
 const save=()=>{if(window.SCREEN_MODE)return true;try{localStorage.setItem(KEY,JSON.stringify(DB));return true}catch(e){toast('기록을 저장하지 못했어요.\n브라우저 저장 공간이 꽉 찼거나 개인정보 보호 모드일 수 있어요.');return false}};
 function toast(msg){document.querySelector('.toast')?.remove();const t=document.createElement('div');t.className='toast';t.setAttribute('role','alert');t.textContent=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),5000)}
-let S={peek:null,screen:'pick',nb:null,tab:'write',draft:{photo:null,colors:[],exif:null,sea:null,when:null},sel:null,modal:null};
+let S={queue:[],qTotal:0,peek:null,screen:'pick',nb:null,tab:'write',draft:{photo:null,colors:[],exif:null,sea:null,when:null},sel:null,modal:null};
 /* 메뉴 A안: 책장은 첫 방문만. 마지막으로 연 노트를 기억해 다음부터는 '남기기'가 바로 열려요 */
 const LAST=KEY+'-last-nb';
 try{const ln=localStorage.getItem(LAST);if(ln&&NB[ln]){S.screen='diary';S.nb=ln}}catch(e){}
@@ -462,6 +465,18 @@ function extractColors(img){
   return out.map(c=>'#'+c.map(v=>pad(Math.round(v).toString(16))).join(''));
 }
 function thumb(img,max=360){const r=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.72)}
+/* 사진을 여러 장 고르면 찍은 날짜 순서로 줄 세워 한 장씩 남겨요 */
+async function pickPhotos(files){
+  if(!files.length)return;
+  if(files.length===1){S.queue=[];S.qTotal=0;return onPhoto(files[0])}
+  const dated=await Promise.all(files.map(async f=>{let ex={};try{ex=parseExif(await f.arrayBuffer())||{}}catch(_){}return {f,t:ex.date?ex.date.getTime():f.lastModified||0}}));
+  dated.sort((a,b)=>a.t-b.t);
+  S.queue=dated.slice(1).map(x=>x.f);S.qTotal=files.length;onPhoto(dated[0].f);
+}
+function nextQueued(){
+  S.draft={photo:null,colors:[],exif:null,sea:null,when:null};
+  if(S.queue&&S.queue.length){onPhoto(S.queue.shift());render()}else{S.queue=[];S.qTotal=0;render()}
+}
 async function onPhoto(file){
   const fail=()=>{S.draft.err='이 사진은 열 수 없어요.<br>아이폰 사진(HEIC)이라면 JPG로 저장하거나 스크린샷으로 다시 골라 주세요.<br>사진 없이도 남길 수 있어요.';render()};
   S.draft.err=null;let buf,ex={};
@@ -481,6 +496,8 @@ async function onPhoto(file){
 
 /* ════════════════ 화면 렌더 ════════════════ */
 const $app=document.getElementById('app');
+/* Esc: 열린 창부터 하나씩 닫아요 (카드 → 내려받기 → 노트 소개) */
+document.addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;if(S.modal){S.modal=null;render()}else if(S.exportAsk){S.exportAsk=false;render()}else if(S.peek){S.peek=null;render()}});
 function render(){
   const sig=S.screen+'|'+S.tab;if(window.__sig!==undefined&&window.__sig!==sig)scrollTo(0,0);window.__sig=sig; /* 탭·화면이 바뀌면 맨 위에서 시작 */
   const band=window.BAND_FIX||bandOf(new Date()),p=BANDS[band];
@@ -548,9 +565,10 @@ function pgWrite(nb){
   return `
   <div class="page">
     <h2>오늘의 한 겹</h2><div class="sub">${nb.name} · ${nb.size}</div>
+    ${S.qTotal>1?`<div class="queue" role="status"><p>사진 <b>${S.qTotal-S.queue.length}/${S.qTotal}</b> · 찍은 날짜 순서로 한 장씩 남겨요.</p><div class="row"><button class="btn ghost" data-qskip style="min-height:48px">이 사진 건너뛰기</button></div></div>`:''}
     <div class="field"><label>① 사진 고르기 (날짜·위치는 이 기기 안에서만 읽어요)</label>
       <div class="drop">${d.photo?`<img src="${d.photo}">`:`<img alt="" style="opacity:.25">`}
-        <div><label class="btn ghost" style="cursor:pointer;margin:0">사진 고르기<input type="file" accept="image/*" hidden data-photo></label>
+        <div><label class="btn ghost" style="cursor:pointer;margin:0">사진 고르기<input type="file" accept="image/*" multiple hidden data-photo></label>
         <div class="chips">${d.colors.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div></div></div>
       ${ex?`<div class="exif-list">
         <div><b>촬영</b><span>${ex.date?`<em>${fmtDate(ex.date)} ${fmtTime(ex.date)}</em>${ex.fromFile?'<br>사진 정보에 날짜가 없어 파일 날짜를 썼어요.':''}`:'날짜 정보가 없어요.'}</span></div>
@@ -567,7 +585,7 @@ function pgWrite(nb){
     <div class="field"><label>③ 한 줄 (40자를 넘으면 이 노트 안에 너울 페이지로 남아요)</label><textarea id="text" placeholder="오늘 바다에서 남기고 싶은 한 줄"></textarea><div class="err" id="texterr" role="alert" hidden>한 줄을 적어야 남길 수 있어요.</div></div>
     <div class="field"><label>④ 그날 들린 소리 (선택)</label><input type="text" id="sound" maxlength="30" placeholder="예) 자갈 위로 파도가 구르는 소리" value="${esc(d.sound||'')}"></div>
     <div class="row"><button class="btn" data-save>한 겹 남기기</button><span class="exif" id="wc"></span></div>
-    <p class="caveat" style="margin-top:16px">남긴 한 겹은 '쌓인 겹'에 카드로 정리돼요.<br>사진 색은 '나의 파랑'에 더해져요.</p>
+    <p class="caveat" style="margin-top:16px">남긴 한 겹은 '쌓인 겹'에 카드로 정리돼요.<br>사진 색은 '나의 파랑'에 더해져요.<span class="kbdhint"><br>키보드: ⌘(Ctrl) + Enter로 남기기 · Esc로 창 닫기</span></p>
   </div>`;
 }
 /* 쌓인 겹: 왼쪽 = 카드 목록(작년 오늘이 맨 위), 오른쪽 = 고른 카드 크게 보기 */
@@ -702,6 +720,7 @@ function viewCard(e){
       <div><div class="m">${esc(e.text)}</div>${e.sound?`<div class="s" style="margin-bottom:8px">♪ ${esc(e.sound)}</div>`:''}<div class="s">${sayFor(e,idx)}</div>
       <div class="f"><span>#오늘의한겹</span><img src="assets/logo-web.svg" alt="파랑성 한 겹"></div></div></div>
     <div class="mrow"><button class="mbtn on" data-savecard>이미지로 저장</button><button class="mbtn" data-closemodal>닫기</button></div>
+    <div class="mrow" style="margin-top:8px"><button class="mbtn" data-nextentry>다음 한 겹 남기기</button></div>
     <p class="note" style="text-align:center;color:#fff;margin-top:8px;font-size:13px">SNS 공유용 4:5 카드 · PNG 1080 × 1350</p></div></div>`;
 }
 
@@ -750,12 +769,14 @@ function bindDiary(){
   q('[data-clear]').forEach(el=>el.onclick=()=>{if(confirm('이 브라우저에 저장된 모든 기록을 지울까요? 되돌릴 수 없어요.')){DB={entries:[]};save();render()}});
   q('[data-del]').forEach(el=>el.onclick=()=>{DB.entries=DB.entries.filter(e=>e.id!==el.dataset.del);save();render()});
   q('[data-closemodal]').forEach(el=>el.onclick=()=>{S.modal=null;render()});
+  q('[data-nextentry]').forEach(el=>el.onclick=ev=>{ev.stopPropagation();S.modal=null;S.tab='write';render()});
   q('[data-exportask]').forEach(el=>el.onclick=()=>{S.exportAsk=true;render()});
   q('[data-closeexport]').forEach(el=>el.onclick=()=>{S.exportAsk=false;render()});
   q('[data-export]').forEach(el=>el.onclick=ev=>{ev.stopPropagation();const sc=el.dataset.export;S.exportAsk=false;render();exportCSV(sc)});
   q('[data-gonb]').forEach(el=>el.onclick=()=>{S.nb=el.dataset.gonb;S.sel=null;rememberNb(S.nb);render()});
   q('[data-savecard]').forEach(el=>el.onclick=ev=>{ev.stopPropagation();saveCardImage(S.modal,el)});
-  const ph=$app.querySelector('[data-photo]');if(ph)ph.onchange=()=>ph.files[0]&&onPhoto(ph.files[0]);
+  const ph=$app.querySelector('[data-photo]');if(ph)ph.onchange=()=>pickPhotos([...ph.files]);
+  q('[data-qskip]').forEach(el=>el.onclick=nextQueued);
   const when=$app.querySelector('#when'),sea=$app.querySelector('#sea'),text=$app.querySelector('#text'),sound=$app.querySelector('#sound');
   if(when){
     const upd=()=>{const d=new Date(when.value||Date.now());S.draft.when=d.getTime();document.getElementById('live').innerHTML=liveHTML(d,tideAt(d),bandOf(d))};
@@ -764,10 +785,13 @@ function bindDiary(){
     sound.oninput=()=>{S.draft.sound=sound.value};
     text.oninput=()=>{$app.querySelector('#texterr').hidden=true;const n=text.value.length;document.getElementById('wc').textContent=`${n}자 · ${n>40?'너울':'잔물결'} 페이지`;S.draft.text=text.value};
     if(S.draft.text){text.value=S.draft.text;text.oninput()}
+    [text,sound].forEach(el=>el.onkeydown=ev=>{if(ev.key==='Enter'&&(ev.metaKey||ev.ctrlKey)){ev.preventDefault();$app.querySelector('[data-save]').click()}}); /* 키보드: ⌘/Ctrl+Enter로 남기기 */
     $app.querySelector('[data-save]').onclick=()=>{
       const t=text.value.trim();if(!t){$app.querySelector('#texterr').hidden=false;text.focus();return}
       const e={id:'e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),nb:S.nb,date:new Date(when.value||Date.now()).toISOString(),text:t,sound:sound.value.trim()||null,sea:sea.value||null,photo:S.draft.photo,colors:S.draft.colors};
-      DB.entries.push(e);if(!save()){DB.entries.pop();return}S.draft={photo:null,colors:[],exif:null,sea:null,when:null};S.sel=e.id;S.tab='layers';S.modal=e;render();
+      DB.entries.push(e);if(!save()){DB.entries.pop();return}
+      if(S.queue.length){toast(`한 겹 남겼어요. 다음 사진이에요. (${S.qTotal-S.queue.length+1}/${S.qTotal})`);nextQueued();scrollTo(0,0);return}
+      S.qTotal=0;S.draft={photo:null,colors:[],exif:null,sea:null,when:null};S.sel=e.id;S.tab='layers';S.modal=e;render();
     };
   }
 }
