@@ -113,7 +113,7 @@ body.night .hero small,body.night .hero p,body.night .topbar .note,body.night .h
 .opener.out{transform:scale(1.5);opacity:0}
 #app.enter{animation:appin .9s ease both}
 @keyframes appin{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-@media(max-width:560px){.books{transform:scale(.8);transform-origin:bottom center;gap:0}}
+@media(max-width:560px){.books{transform:scale(.8);transform-origin:bottom center;gap:0;margin-top:-80px}} /* 줄인 만큼(400의 20%) 위 빈자리를 당겨요 */
 @media(prefers-reduced-motion:reduce){.opener,.opener .cover{transition:none}}
 .hint{text-align:center;margin-top:24px;font-size:13px;line-height:1.8;color:rgba(18,48,74,.7)}
 
@@ -276,12 +276,16 @@ body.night .tabs .savenote{color:rgba(255,255,255,.6)}
 .wcard .btn{margin-top:auto;min-height:48px;font-size:15px}
 .story{margin-top:24px;padding:24px;text-align:center;background:rgba(251,251,249,.78);backdrop-filter:blur(6px);border:1px solid rgba(18,48,74,.1);border-radius:8px}
 .story p{font-family:var(--serif);font-size:15px;line-height:2;color:rgba(18,48,74,.85);margin:0}
-.peek{max-width:480px;margin:24px auto 0;text-align:left;min-height:200px;justify-content:center}
+.peek{max-width:440px;margin:16px auto 0;text-align:left;padding:16px}
 .peek{display:grid}.pk{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:8px;visibility:hidden}.pk.on{visibility:visible}
+.pkhead{display:flex;align-items:center;gap:8px}.pkhead i{width:16px;height:8px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(18,48,74,.12)}
+.pkhead h3{font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:.14em;margin:0}.pkhead .wsz{margin-left:auto}
+.pkmean{font-size:14px;line-height:1.6;margin:0;color:rgba(18,48,74,.85)}.pkmean span{color:rgba(18,48,74,.7)}
+.pkstory{font-family:var(--serif);font-size:15px;line-height:1.8;margin:0;text-align:center}
 .pk>small{font-family:var(--small);font-size:12px;letter-spacing:.2em;color:rgba(18,48,74,.65)}
 .pk>p{font-family:var(--serif);font-size:15px;line-height:2;margin:0}
-.peek .phint{font-family:var(--ui);font-size:13px;color:rgba(18,48,74,.7);margin-top:8px}
-.peek .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.peek .row .btn{min-height:48px}
+.peek .phint{font-family:var(--ui);font-size:13px;color:rgba(18,48,74,.7);margin:0;text-align:center}
+.peek .row{display:flex;gap:8px;flex-wrap:nowrap}.peek .row .btn{min-height:48px;flex:1;padding:0 16px;font-size:15px;white-space:nowrap}
 .bk.up{transform:translateY(-22px) rotate(-.8deg);box-shadow:8px 14px 18px rgba(18,48,74,.28)}
 body.night .ihead{color:rgba(244,241,234,.85)}
 #app:has(.vswitch){padding-bottom:72px} /* 아래 시안 스위치에 꼬리말이 가리지 않게 */
@@ -292,7 +296,7 @@ body.night .ihead{color:rgba(244,241,234,.85)}
 @media(max-width:820px){
   .wcards{grid-template-columns:1fr;gap:8px}
   .intro-a{padding:0}
-  .peek{margin-top:24px;min-height:0}
+  .peek{margin-top:16px}
   .vswitch{left:8px;right:8px;bottom:8px;justify-content:center}
   .vswitch span{display:none}
 }
@@ -347,9 +351,9 @@ const NB={
 };
 /* 첫 화면 소개 (브랜치 intro-layout 시안) — 이름 뜻풀이는 기획서 '노트 이름 뜻풀이' 항목 */
 const WORD={
- ripple:{hanja:'잔물결',mean:'자잘하게 이는 물결',use:'짧은 글 한두 줄을 가볍게 남겨요.',color:'#c3d4e1'},
- swell:{hanja:'너울',mean:'바다에서 크고 길게 밀려오는 물결',use:'할 말이 많은 날,<br>긴 글과 사진 한 장을 남겨요.',color:'#ccd7bd'},
- tide:{hanja:'물때',mean:'밀물과 썰물이 드나드는 때',use:'물이 들고 나듯,<br>하루에 여러 번 남겨요.',color:'#ece2cc'}
+ ripple:{hanja:'잔물결',mean:'자잘하게 이는 물결',use:'짧은 글 한두 줄을 가볍게 남겨요.',short:'짧은 글 한두 줄을 가볍게',color:'#c3d4e1'},
+ swell:{hanja:'너울',mean:'바다에서 크고 길게 밀려오는 물결',use:'할 말이 많은 날,<br>긴 글과 사진 한 장을 남겨요.',short:'할 말이 많은 날, 긴 글과 사진 한 장',color:'#ccd7bd'},
+ tide:{hanja:'물때',mean:'밀물과 썰물이 드나드는 때',use:'물이 들고 나듯,<br>하루에 여러 번 남겨요.',short:'물이 들고 나듯, 하루에 여러 번',color:'#ece2cc'}
 };
 const BRAND_STORY='파랑성(波浪聲)은 \'파도 소리\'라는 뜻이에요.<br>제주 바다의 소리를 종이에 담는 문구 브랜드예요.<br>노트 세 권은 물결의 크기를 따라 이름을 지었어요.';
 /* 파랑성의 한 마디 — 해요체 / 느낌표·이모지·칭찬·조언 없음 (시안용 샘플 문장) */
@@ -554,14 +558,13 @@ function viewIntroA(){
 /* 시안 B: 설명판은 책장 위. 책을 누르면 살짝 올라오고, 설명판에 뜻풀이와 '펼치기' 버튼. 고르기 전엔 브랜드 이야기 */
 function viewPeek(){
   /* 소개글과 세 노트 설명을 같은 칸에 겹쳐 두고 하나만 보이게 → 카드 높이가 늘 같아서 책장이 밀리지 않아요 */
-  const note=n=>{const w=WORD[n.id];return `<div class="pk${S.peek===n.id?' on':''}" ${S.peek===n.id?'':'aria-hidden="true"'}>
-    <div class="wtop"><i style="background:${w.color}"></i><span class="wsz">${n.size}</span></div>
-    <h3>${w.hanja} <span>${w.mean}</span></h3>
-    <p class="wuse">${w.use}</p>
-    <div class="row"><button class="btn" data-openfrom="${n.id}" ${S.peek===n.id?'':'tabindex="-1"'}>${n.name} 펼치기</button><button class="btn ghost" data-unpeek ${S.peek===n.id?'':'tabindex="-1"'}>다른 노트 보기</button></div></div>`};
+  const note=n=>{const w=WORD[n.id],on=S.peek===n.id,ti=on?'':'tabindex="-1"';return `<div class="pk${on?' on':''}" ${on?'':'aria-hidden="true"'}>
+    <div class="pkhead"><i style="background:${w.color}"></i><h3>${w.hanja}</h3><span class="wsz">${n.size.split(' · ')[0]}</span></div>
+    <p class="pkmean">${w.mean}<span> · ${w.short}</span></p>
+    <div class="row"><button class="btn" data-openfrom="${n.id}" aria-label="${n.name} 펼치기" ${ti}>이 노트 펼치기</button><button class="btn ghost" data-unpeek ${ti}>다시 고르기</button></div></div>`};
   return `<div class="peek" aria-live="polite">
-    <div class="pk${S.peek?'':' on'}" ${S.peek?'aria-hidden="true"':''}><small>波浪聲 · 파도 소리</small>
-    <p>${BRAND_STORY}</p>
+    <div class="pk${S.peek?'':' on'}" ${S.peek?'aria-hidden="true"':''}>
+    <p class="pkstory">파랑성(波浪聲)은 '파도 소리'라는 뜻이에요.<br>제주 바다의 소리를 종이에 담아요.</p>
     <p class="phint">아래 책장에서 노트를 하나 눌러 보세요.</p></div>
     ${Object.values(NB).map(note).join('')}
   </div>`;
