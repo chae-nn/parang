@@ -277,8 +277,9 @@ body.night .tabs .savenote{color:rgba(255,255,255,.6)}
 .story{margin-top:24px;padding:24px;text-align:center;background:rgba(251,251,249,.78);backdrop-filter:blur(6px);border:1px solid rgba(18,48,74,.1);border-radius:8px}
 .story p{font-family:var(--serif);font-size:15px;line-height:2;color:rgba(18,48,74,.85);margin:0}
 .peek{max-width:480px;margin:24px auto 0;text-align:left;min-height:200px;justify-content:center}
-.peek>small{font-family:var(--small);font-size:12px;letter-spacing:.2em;color:rgba(18,48,74,.65)}
-.peek>p{font-family:var(--serif);font-size:15px;line-height:2;margin:0}
+.peek{display:grid}.pk{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:8px;visibility:hidden}.pk.on{visibility:visible}
+.pk>small{font-family:var(--small);font-size:12px;letter-spacing:.2em;color:rgba(18,48,74,.65)}
+.pk>p{font-family:var(--serif);font-size:15px;line-height:2;margin:0}
 .peek .phint{font-family:var(--ui);font-size:13px;color:rgba(18,48,74,.7);margin-top:8px}
 .peek .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.peek .row .btn{min-height:48px}
 .bk.up{transform:translateY(-22px) rotate(-.8deg);box-shadow:8px 14px 18px rgba(18,48,74,.28)}
@@ -508,6 +509,7 @@ function viewPick(){
     <div class="logo"><h1><span class="sr">파랑성 한 겹</span><img src="assets/logo-web.svg" alt=""></h1></div>
     <p>파도 소리가 귓가에 쌓이듯,<br>하루를 한 겹씩 남깁니다.</p>
   </div>
+  ${B?viewPeek():''}
   <div class="case">
     <div class="books">
       <div class="bk dummy b-ripple" style="height:300px;width:44px;background:#d9cfc0"></div>
@@ -522,7 +524,7 @@ function viewPick(){
     </div>
     <div class="plank"></div>
   </div>
-  ${B?viewPeek():viewIntroA()}
+  ${B?'':viewIntroA()}
   <div class="vswitch" role="group" aria-label="소개 레이아웃 시안"><span>시안</span>
     <button class="${B?'':'on'}" data-introv="a">A 책장 아래 카드</button>
     <button class="${B?'on':''}" data-introv="b">B 고르고 펼치기</button>
@@ -549,17 +551,19 @@ function viewIntroA(){
     </div>
   </section>`;
 }
-/* 시안 B: 책을 누르면 살짝 올라오고, 옆 설명판에 뜻풀이와 '펼치기' 버튼. 고르기 전엔 브랜드 이야기 */
+/* 시안 B: 설명판은 책장 위. 책을 누르면 살짝 올라오고, 설명판에 뜻풀이와 '펼치기' 버튼. 고르기 전엔 브랜드 이야기 */
 function viewPeek(){
-  const n=NB[S.peek],w=n&&WORD[n.id];
-  return `<div class="peek" aria-live="polite">${n?`
+  /* 소개글과 세 노트 설명을 같은 칸에 겹쳐 두고 하나만 보이게 → 카드 높이가 늘 같아서 책장이 밀리지 않아요 */
+  const note=n=>{const w=WORD[n.id];return `<div class="pk${S.peek===n.id?' on':''}" ${S.peek===n.id?'':'aria-hidden="true"'}>
     <div class="wtop"><i style="background:${w.color}"></i><span class="wsz">${n.size}</span></div>
     <h3>${w.hanja} <span>${w.mean}</span></h3>
     <p class="wuse">${w.use}</p>
-    <div class="row"><button class="btn" data-openfrom="${n.id}">${n.name} 펼치기</button><button class="btn ghost" data-unpeek>다른 노트 보기</button></div>`
-  :`<small>波浪聲 · 파도 소리</small>
+    <div class="row"><button class="btn" data-openfrom="${n.id}" ${S.peek===n.id?'':'tabindex="-1"'}>${n.name} 펼치기</button><button class="btn ghost" data-unpeek ${S.peek===n.id?'':'tabindex="-1"'}>다른 노트 보기</button></div></div>`};
+  return `<div class="peek" aria-live="polite">
+    <div class="pk${S.peek?'':' on'}" ${S.peek?'aria-hidden="true"':''}><small>波浪聲 · 파도 소리</small>
     <p>${BRAND_STORY}</p>
-    <p class="phint">책장에서 노트를 하나 눌러 보세요.</p>`}
+    <p class="phint">아래 책장에서 노트를 하나 눌러 보세요.</p></div>
+    ${Object.values(NB).map(note).join('')}
   </div>`;
 }
 function viewDiary(){
