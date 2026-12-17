@@ -89,7 +89,7 @@ body.night .hero small,body.night .hero p,body.night .topbar .note,body.night .h
 .bk .mk{width:28px;height:28px;display:grid;place-items:center;position:relative;opacity:.85}
 .bk .mk img{width:100%;height:auto;display:block}
 .bk .sz{margin-top:auto;font-size:12px;letter-spacing:.06em;color:rgba(18,48,74,.8);writing-mode:vertical-rl;position:relative}
-.bk.dummy{cursor:default;opacity:.5;filter:blur(1.2px)}.bk.dummy:hover{transform:none;box-shadow:inherit}
+.bk.dummy{cursor:default;filter:blur(1.2px)} /* 반투명이면 뒤 물결이 비쳐서, 배경과 섞인 색을 불투명하게 칠해요 */.bk.dummy:hover{transform:none;box-shadow:inherit}
 .b-ripple{width:62px;height:262px;background:#c3d4e1}
 .b-swell{width:80px;height:372px;background:#ccd7bd}
 .b-tide{width:56px;height:372px;background:#ece2cc}
@@ -499,7 +499,7 @@ function viewPick(){
   ${B?`<p class="hint pkprompt">책장에서 노트를 골라 보세요.</p>`:''}
   <div class="case">
     <div class="books">
-      <div class="bk dummy b-ripple" style="height:300px;width:44px;background:#d9cfc0"></div>
+      <div class="bk dummy b-ripple" style="height:300px;width:44px;background:linear-gradient(180deg,#d3d3cc,#c0c6c2)"></div>
       ${Object.values(NB).map(n=>`
       <div class="bk b-${n.id}${B&&S.peek===n.id?' up':''}" ${B?`data-peek="${n.id}" role="button" aria-pressed="${S.peek===n.id}"`:`data-open="${n.id}"`} title="${n.name} · ${n.size}">
         <!-- 띠지·영문 이름은 일단 뺌 (되살릴 때: .band 두 개, .e 영문) -->
@@ -507,7 +507,7 @@ function viewPick(){
         <div class="t">${n.name}</div>
         <div class="sz">${n.size.split(' · ')[0]}</div>
       </div>`).join('')}
-      <div class="bk dummy" style="height:330px;width:50px;background:#aebfa4"></div>
+      <div class="bk dummy" style="height:330px;width:50px;background:linear-gradient(180deg,#bfcbbd,#a9bab0)"></div>
     </div>
     <div class="plank"></div>
     ${B?viewPeek():''}
