@@ -69,6 +69,8 @@ input,select,textarea{font:inherit;color:inherit}
 /* ───── 화면 1: 다이어리 고르기 ───── */
 .hero{max-width:1180px;margin:24px auto 0;text-align:center}
 .hero small{display:block;font-family:var(--small);letter-spacing:.3em;font-size:12px;color:rgba(18,48,74,.65)}
+.eng-top{font-family:var(--small);letter-spacing:.3em;font-size:12px;color:rgba(18,48,74,.65)}
+@media(min-width:821px){.hero small{display:none}} /* 넓은 화면: 영문·한자는 왼쪽 로고와 같은 줄 오른쪽 위로 */
 .logo{position:relative;display:inline-block;margin:8px 0 8px}
 .logo h1{margin:0}
 .logo img{width:clamp(260px,46vw,460px);height:auto;display:block;margin:0 auto}
@@ -76,7 +78,7 @@ input,select,textarea{font:inherit;color:inherit}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 /* 밤 시간대: 배경이 어두워지면 로고와 글자를 밝게 */
 body.night .topbar .brand img,body.night .logo img{filter:brightness(0) invert(.95)}
-body.night .hero small,body.night .hero p,body.night .topbar .note,body.night .hint,body.night .cnt-tag{color:rgba(244,241,234,.85)}
+body.night .hero small,body.night .eng-top,body.night .hero p,body.night .topbar .note,body.night .hint,body.night .cnt-tag{color:rgba(244,241,234,.85)}
 .hero p{font-family:var(--serif);font-size:15px;line-height:1.9;color:rgba(18,48,74,.82)}
 /* 책장 */
 .case{position:relative;max-width:760px;margin:24px auto 0;padding:0 24px}
@@ -510,7 +512,7 @@ function render(){
 function viewPick(){
   const B=true; /* 소개 레이아웃은 B안(떠오르는 상자)으로 확정 */
   return `
-  <div class="topbar pick-top"><div class="brand"><img src="assets/logo-web.svg" alt="파랑성 한 겹"></div>${window.DEV?'<span class="note">prototype v0.3</span>':''}</div>
+  <div class="topbar pick-top"><div class="brand"><img src="assets/logo-web.svg" alt="파랑성 한 겹"></div><span class="eng-top">PARANGSEONG · 波浪聲${window.DEV?' · prototype v0.3':''}</span></div>
   <div class="hero">
     <small>PARANGSEONG · 波浪聲</small>
     <div class="logo"><h1><span class="sr">파랑성 한 겹</span><img src="assets/logo-web.svg" alt=""></h1></div>
