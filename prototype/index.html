@@ -229,6 +229,7 @@ body.night .tabs .savenote{color:rgba(255,255,255,.6)}
 .plank.small{height:8px;box-shadow:0 8px 16px rgba(18,48,74,.2)}
 .bars{display:flex;flex-direction:column;gap:8px;margin-top:8px}
 .bar{display:grid;grid-template-columns:64px 1fr 30px;gap:8px;align-items:center;font-size:12.5px}
+.others{display:grid;gap:8px;margin:0 0 24px}.others p{margin:0;font-size:13px;line-height:1.7;color:rgba(18,48,74,.75)}
 .bar span{height:10px;border-radius:5px;background:var(--blue);opacity:.8}
 .bigname{font-family:var(--serif);font-size:30px;color:var(--deep);letter-spacing:.06em;margin:8px 0 8px}
 
@@ -473,6 +474,8 @@ async function onPhoto(file){
     if(ex.date){S.draft.when=ex.date.getTime()}else if(file.lastModified){S.draft.when=file.lastModified;info.date=new Date(file.lastModified)}
     if(ex.lat!=null){const n=nearestSea(ex.lat,ex.lng);info.near=n;if(n.km<40)S.draft.sea=n.s.id}
     S.draft.exif=info;URL.revokeObjectURL(url);render();
+    /* 날짜·바다는 채워졌으니, 사용자가 할 일인 '한 줄' 칸으로 내려가요 (채운 바다도 함께 보이게 가운데로) */
+    const tx=document.getElementById('text');if(tx)tx.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
   };img.src=url;
 }
 
@@ -561,13 +564,20 @@ function pgWrite(nb){
   </div>
   <div class="page">
     <h2>한 줄과 소리</h2><div class="sub">one line · one sound</div>
-    <div class="field"><label>③ 한 줄 (40자 이하는 잔물결, 넘으면 너울)</label><textarea id="text" placeholder="오늘 바다에서 남기고 싶은 한 줄"></textarea><div class="err" id="texterr" role="alert" hidden>한 줄을 적어야 남길 수 있어요.</div></div>
+    <div class="field"><label>③ 한 줄 (40자를 넘으면 이 노트 안에 너울 페이지로 남아요)</label><textarea id="text" placeholder="오늘 바다에서 남기고 싶은 한 줄"></textarea><div class="err" id="texterr" role="alert" hidden>한 줄을 적어야 남길 수 있어요.</div></div>
     <div class="field"><label>④ 그날 들린 소리 (선택)</label><input type="text" id="sound" maxlength="30" placeholder="예) 자갈 위로 파도가 구르는 소리" value="${esc(d.sound||'')}"></div>
     <div class="row"><button class="btn" data-save>한 겹 남기기</button><span class="exif" id="wc"></span></div>
     <p class="caveat" style="margin-top:16px">남긴 한 겹은 '쌓인 겹'에 카드로 정리돼요.<br>사진 색은 '나의 파랑'에 더해져요.</p>
   </div>`;
 }
 /* 쌓인 겹: 왼쪽 = 카드 목록(작년 오늘이 맨 위), 오른쪽 = 고른 카드 크게 보기 */
+/* 쌓인 겹은 노트별로 보여서, 다른 노트에 남긴 기록이 사라진 것처럼 보이지 않게 알려 줘요 */
+function otherNotesHTML(id,mine){
+  const others=Object.values(NB).filter(n=>n.id!==id).map(n=>[n,entriesOf(n.id).length]).filter(([,c])=>c>0);
+  if(!others.length)return '';
+  return `<div class="others"><p>${mine?'다른 노트에도 기록이 있어요.':'남긴 기록은 다른 노트에 있어요.'}</p>
+    <div class="row">${others.map(([n,c])=>`<button class="btn ghost" data-gonb="${n.id}" style="min-height:48px">${n.name} ${c}겹 보기</button>`).join('')}</div></div>`;
+}
 function pgLayers(nb){
   const es=entriesOf(nb.id),today=new Date();
   const ago=es.filter(e=>{const x=new Date(e.date);return x.getMonth()===today.getMonth()&&x.getDate()===today.getDate()&&x.getFullYear()<today.getFullYear()})[0];
@@ -575,9 +585,10 @@ function pgLayers(nb){
   return `
   <div class="page">
     <h2>쌓인 겹</h2><div class="sub">${es.length} layers</div>
+    ${otherNotesHTML(nb.id,es.length)}
     ${DB.entries.length?`<div class="row" style="margin:0 0 24px"><button class="btn ghost" data-exportask>기록 내려받기 (CSV)</button></div>`:''}
     ${ago?`<div class="yearago" data-sel="${ago.id}" style="cursor:pointer"><b>작년 오늘의 바다</b><br>${fmtDate(new Date(ago.date))} · ${seaBy(ago.sea)?seaBy(ago.sea).n:'제주'}<br>“${esc(ago.text)}”</div>`:''}
-    <div class="entries">${es.length?es.map((e,i)=>entryHTML(e,es.length-i-1,sel&&sel.id===e.id)).join(''):`<div class="empty">아직 한 겹도 없어요.<br>'남기기'에서 한 줄을 적으면<br>이곳에 한 겹씩 쌓여요.${window.DEV?'<br><br><small>“샘플 기록 넣기”를 누르면 화면을 미리 볼 수 있어요.</small>':''}</div>`}</div>
+    <div class="entries">${es.length?es.map((e,i)=>entryHTML(e,es.length-i-1,sel&&sel.id===e.id)).join(''):`<div class="empty">${DB.entries.length?'이 노트에는 ':''}아직 한 겹도 없어요.<br>'남기기'에서 한 줄을 적으면<br>이곳에 한 겹씩 쌓여요.${window.DEV?'<br><br><small>“샘플 기록 넣기”를 누르면 화면을 미리 볼 수 있어요.</small>':''}</div>`}</div>
   </div>
   <div class="page">${sel?detailHTML(sel,es.length-1-es.indexOf(sel)):`<h2>한 겹 크게 보기</h2><div class="sub">detail</div><div class="empty">${es.length?'목록에서 한 겹을 고르면<br>이곳에 크게 펼쳐져요.':'첫 한 겹을 남기면<br>이곳에 크게 펼쳐져요.'}</div>`}</div>`;
 }
@@ -602,7 +613,7 @@ function entryHTML(e,idx,on){
   const ti=tideAt(d);
   return `<div class="entry${on?' on':''}" data-sel="${e.id}" style="--r:${r}deg;--c1:${cols[0]};--c2:${cols[cols.length-1]}">
     ${e.photo?`<img class="thumb" src="${e.photo}">`:`<div class="thumb"></div>`}
-    <div style="flex:1;min-width:0"><div class="meta"><span class="badge ${bc}">${w}${w==='물때'?` · 하루 ${same}겹`:''}</span><span>${fmtDate(d)} ${fmtTime(d)}</span><span>${sea?sea.n:'제주'}</span><span class="tidechip">${ti.n}물 · ${ti.state}</span></div>
+    <div style="flex:1;min-width:0"><div class="meta"><span class="badge ${bc}">${w} 페이지${w==='물때'?` · 하루 ${same}겹`:''}</span><span>${fmtDate(d)} ${fmtTime(d)}</span><span>${sea?sea.n:'제주'}</span><span class="tidechip">${ti.n}물 · ${ti.state}</span></div>
     <div class="txt">${esc(e.text)}</div>${e.sound?`<div class="snd">♪ ${esc(e.sound)}</div>`:''}<div class="say">${sayFor(e,idx)}</div></div>
     <button class="del" data-del="${e.id}">지우기</button></div>`;
 }
@@ -742,6 +753,7 @@ function bindDiary(){
   q('[data-exportask]').forEach(el=>el.onclick=()=>{S.exportAsk=true;render()});
   q('[data-closeexport]').forEach(el=>el.onclick=()=>{S.exportAsk=false;render()});
   q('[data-export]').forEach(el=>el.onclick=ev=>{ev.stopPropagation();const sc=el.dataset.export;S.exportAsk=false;render();exportCSV(sc)});
+  q('[data-gonb]').forEach(el=>el.onclick=()=>{S.nb=el.dataset.gonb;S.sel=null;rememberNb(S.nb);render()});
   q('[data-savecard]').forEach(el=>el.onclick=ev=>{ev.stopPropagation();saveCardImage(S.modal,el)});
   const ph=$app.querySelector('[data-photo]');if(ph)ph.onchange=()=>ph.files[0]&&onPhoto(ph.files[0]);
   const when=$app.querySelector('#when'),sea=$app.querySelector('#sea'),text=$app.querySelector('#text'),sound=$app.querySelector('#sound');
@@ -750,7 +762,7 @@ function bindDiary(){
     when.onchange=upd;
     sea.onchange=()=>{S.draft.sea=sea.value||null};
     sound.oninput=()=>{S.draft.sound=sound.value};
-    text.oninput=()=>{$app.querySelector('#texterr').hidden=true;const n=text.value.length;document.getElementById('wc').textContent=`${n}자 · ${n>40?'너울':'잔물결'}`;S.draft.text=text.value};
+    text.oninput=()=>{$app.querySelector('#texterr').hidden=true;const n=text.value.length;document.getElementById('wc').textContent=`${n}자 · ${n>40?'너울':'잔물결'} 페이지`;S.draft.text=text.value};
     if(S.draft.text){text.value=S.draft.text;text.oninput()}
     $app.querySelector('[data-save]').onclick=()=>{
       const t=text.value.trim();if(!t){$app.querySelector('#texterr').hidden=false;text.focus();return}
