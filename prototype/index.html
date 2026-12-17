@@ -271,7 +271,7 @@ body.night .tabs .savenote{color:rgba(255,255,255,.6)}
 .peek.pop{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;z-index:70;background:rgba(251,251,249,.94);box-shadow:0 18px 40px rgba(18,48,74,.28);animation:popin .35s cubic-bezier(.2,.8,.2,1) both} /* 시안 스위치(60)보다 위에 떠요 */
 @keyframes popin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media(min-width:1140px){
-  .peek.pop{position:absolute;left:calc(50% + 186px);right:auto;bottom:auto;top:96px;width:360px;animation-name:popside} /* 책 묶음 오른쪽 끝(162) + 24 · 높이는 책장(400) 가운데쯤 */
+  .peek.pop{position:absolute;left:calc(50% + 186px);right:auto;bottom:auto;top:70px;width:360px;animation-name:popside} /* 책 묶음 오른쪽 끝(162) + 24 · 위 끝은 오른쪽 장식 책(높이 330) 꼭대기에 맞춤: 400-330 */
   @keyframes popside{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
 }
 @media(prefers-reduced-motion:reduce){.peek.pop{animation:none}}.pk{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:24px;visibility:hidden}.pk.on{visibility:visible}
