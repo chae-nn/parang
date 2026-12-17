@@ -277,7 +277,15 @@ body.night .tabs .savenote{color:rgba(255,255,255,.6)}
 .story{margin-top:24px;padding:24px;background:rgba(251,251,249,.78);backdrop-filter:blur(6px);border:1px solid rgba(18,48,74,.1);border-radius:8px}
 .story .ihead{padding:0}.story p{font-family:var(--serif);font-size:15px;line-height:2;color:rgba(18,48,74,.85);margin:0}
 .peek{max-width:440px;margin:24px auto 0;text-align:left;padding:24px}
-.peek{display:grid}.pk{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:24px;visibility:hidden}.pk.on{visibility:visible}
+.peek{display:grid}
+/* 떠오르는 카드: 좁은 화면은 아래에서 올라오는 상자, 넓은 화면은 책장 오른쪽 */
+.peek.pop{position:fixed;left:16px;right:16px;bottom:16px;margin:0 auto;z-index:70;background:rgba(251,251,249,.94);box-shadow:0 18px 40px rgba(18,48,74,.28);animation:popin .35s cubic-bezier(.2,.8,.2,1) both} /* 시안 스위치(60)보다 위에 떠요 */
+@keyframes popin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(min-width:1140px){
+  .peek.pop{position:absolute;left:calc(50% + 186px);right:auto;bottom:auto;top:24px;width:360px;animation-name:popside} /* 책 묶음 오른쪽 끝(162) + 24 */
+  @keyframes popside{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+}
+@media(prefers-reduced-motion:reduce){.peek.pop{animation:none}}.pk{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;gap:24px;visibility:hidden}.pk.on{visibility:visible}
 .pkhead{display:flex;align-items:center;gap:8px}.pkhead i{width:16px;height:8px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(18,48,74,.12)}
 .pkhead h3{font-family:var(--serif);font-size:20px;font-weight:400;letter-spacing:.14em;margin:0}.pkhead .wsz{margin-left:auto}
 .pkmean{font-size:14px;line-height:1.6;margin:0;color:rgba(18,48,74,.85)}.pkmean span{color:rgba(18,48,74,.7)}
@@ -511,7 +519,7 @@ function viewPick(){
     <div class="logo"><h1><span class="sr">파랑성 한 겹</span><img src="assets/logo-web.svg" alt=""></h1></div>
     <p>파도 소리가 귓가에 쌓이듯,<br>하루를 한 겹씩 남깁니다.</p>
   </div>
-  ${B?viewPeek():''}
+  ${B?`<p class="hint pkprompt">책장에서 노트를 골라 보세요.</p>`:''}
   <div class="case">
     <div class="books">
       <div class="bk dummy b-ripple" style="height:300px;width:44px;background:#d9cfc0"></div>
@@ -525,6 +533,7 @@ function viewPick(){
       <div class="bk dummy" style="height:330px;width:50px;background:#aebfa4"></div>
     </div>
     <div class="plank"></div>
+    ${B?viewPeek():''}
   </div>
   ${B?'':viewIntroA()}
   <div class="vswitch" role="group" aria-label="소개 레이아웃 시안"><span>시안</span>
@@ -562,9 +571,9 @@ function viewPeek(){
     <div class="pkhead"><i style="background:${w.color}"></i><h3>${w.hanja}</h3><span class="wsz">${n.size.split(' · ')[0]}</span></div>
     <p class="pkmean">${w.mean}<span> · ${w.short}</span></p></div>
     <div class="row"><button class="btn" data-openfrom="${n.id}" aria-label="${n.name} 펼치기" ${ti}>이 노트 펼치기</button><button class="btn ghost" data-unpeek ${ti}>다시 고르기</button></div></div>`};
-  /* 고르기 전엔 카드 없이 문구만, 고르면 그 자리에 설명 카드 */
-  if(!S.peek)return `<p class="hint pkprompt" aria-live="polite">책장에서 노트를 골라 보세요.</p>`;
-  return `<div class="peek" aria-live="polite">${Object.values(NB).map(note).join('')}</div>`;
+  /* 고르면 설명 카드가 책장 위에 떠올라요 — 자리를 차지하지 않아서 책장은 움직이지 않아요 */
+  if(!S.peek)return '';
+  return `<div class="peek pop" role="dialog" aria-label="${NB[S.peek].name} 소개">${Object.values(NB).map(note).join('')}</div>`;
 }
 function viewDiary(){
   const nb=NB[S.nb];
