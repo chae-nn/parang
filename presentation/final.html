@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>파랑성 한 겹</title>
+<link rel="icon" href="../prototype/assets/symbol.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Pretendard';src:url('fonts/Pretendard-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+/* ---------------------------------------------------------------
+   캔버스 1920×1080 · 바깥 여백 120 · 12컬럼(110.67) · 거터 32
+   시작선은 왼쪽 120 하나. 묶음 안 8·16·24, 묶음 사이 48·96(24의 배수)
+   색: 파랑성 컬러 시스템 그대로 (종이 #F4F1EA · 잉크 #12304A · 강조 #1F6A9A)
+   --------------------------------------------------------------- */
+:root{
+  --paper:#F4F1EA;--ink:#12304A;--ink2:rgba(18,48,74,.78);--ink3:rgba(18,48,74,.56);--line:rgba(18,48,74,.16);
+  --accent:#1F6A9A;--ripple:#8CC8E8;--coral:#E8916B;--tint:#EAE5D9;
+  --serif:'Gowun Batang','AppleMyungjo','Nanum Myeongjo',serif;
+  --sans:'Pretendard','Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#15191e;overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;font-synthesis:none}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.slide{position:absolute;inset:0;background:var(--paper);overflow:hidden;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.slide.on{opacity:1;visibility:visible}
+.slide.inv{background:var(--ink);color:var(--paper)}
+.a{position:absolute}
+img{display:block}
+svg.logo{display:block;fill:currentColor}
+svg.logo *{fill:currentColor !important}
+
+/* 타이포 (1920 기준) */
+.lbl{font-size:22px;font-weight:600;color:var(--ink3);white-space:nowrap}
+.lbl b{font-weight:700;color:var(--accent);margin-right:16px}
+.inv .lbl{color:rgba(244,241,234,.62)}.inv .lbl b{color:var(--ripple)}
+.serif{font-family:var(--serif);font-weight:700}
+.h2{font-family:var(--serif);font-size:72px;font-weight:700;line-height:1.18;letter-spacing:-.02em}
+.h3{font-family:var(--serif);font-size:52px;font-weight:700;line-height:1.26;letter-spacing:-.02em}
+.h4{font-size:34px;font-weight:700;line-height:1.3;letter-spacing:-.025em}
+.h5{font-size:28px;font-weight:700;line-height:1.35;letter-spacing:-.02em}
+.lead{font-size:28px;font-weight:400;line-height:1.55;color:var(--ink2);letter-spacing:-.012em}
+.body{font-size:24px;line-height:1.62;color:var(--ink2);letter-spacing:-.01em}
+.sm{font-size:21px;font-weight:400;line-height:1.5;color:var(--ink2)}
+.cap{font-size:20px;line-height:1.45;color:var(--ink3)}
+.mk{font-size:19px;font-weight:600;color:var(--ink3);margin-bottom:8px}
+.mv{font-size:23px;font-weight:600;line-height:1.4}
+.inv .mk{color:rgba(244,241,234,.56)}
+.num{font-family:var(--serif);font-weight:400;color:var(--accent);line-height:1;letter-spacing:-.02em}
+.n{font-weight:700;color:var(--accent);margin-right:8px;font-variant-numeric:tabular-nums}
+.hl{color:var(--accent)}.inv .hl{color:var(--ripple)}
+.rule{border-top:2px solid var(--ink)}
+.hair{border-top:2px solid var(--line)}
+.inv .rule{border-color:rgba(244,241,234,.5)}
+.panel{position:absolute;background:var(--tint)}
+.foot{position:absolute;left:120px;bottom:42px;display:flex;gap:16px;align-items:baseline;font-size:19px;font-weight:600;color:var(--ink3);white-space:nowrap}
+.foot .pg{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.inv .foot{color:rgba(244,241,234,.6)}.inv .foot .pg{color:var(--ripple)}
+.rows>div{padding:16px 0 24px;border-top:2px solid var(--line)}
+.rows>div:first-child{border-top-color:var(--ink)}
+.swatch{height:176px}
+.page-w{background:#FDFCF8;box-shadow:inset 0 0 0 2px rgba(18,48,74,.08)}
+.shot{border-radius:24px;overflow:hidden;background:#dfe6ea}
+.shot img{width:100%;height:100%;object-fit:cover}
+.chip{display:inline-block;width:24px;height:24px;border-radius:4px;margin-right:16px;vertical-align:-3px;box-shadow:inset 0 0 0 2px rgba(18,48,74,.1)}
+
+/* 시연 */
+.phone{position:absolute;border:14px solid var(--ink);border-radius:60px;background:var(--ink);overflow:hidden}
+.phone .scaler{width:390px;height:844px;transform-origin:0 0;border-radius:46px;overflow:hidden;background:#cfdde6}
+.phone iframe,.phone video{border:0;width:390px;height:844px;display:block;background:#cfdde6}
+.phone video{object-fit:cover}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:64px;padding:0 32px;border-radius:32px;font:600 22px var(--sans);
+  border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.btn.fill{background:var(--ink);color:var(--paper)}
+.btn[hidden]{display:none}
+.btns{display:flex;gap:8px}
+.btn:disabled{opacity:.55;cursor:default}
+.phone .tap{position:absolute;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(31,106,154,.22);border:3px solid rgba(31,106,154,.85);pointer-events:none;opacity:0;transform:scale(.6);z-index:5}
+.phone .tap.on{animation:tap .7s ease-out}
+@keyframes tap{0%{opacity:0;transform:scale(.6)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.25)}}
+.steps>div{display:flex;gap:16px;align-items:baseline;padding:16px 0;border-top:2px solid var(--line)}
+.steps>div:first-child{border-top-color:var(--ink)}
+.steps .n{font-size:24px;min-width:32px}
+
+/* 발표 도구 (청중 화면에는 기본으로 숨김) */
+#hud{position:fixed;right:16px;top:16px;display:none;gap:16px;align-items:center;padding:8px 16px;border-radius:8px;
+  background:rgba(18,48,74,.92);color:#fff;font:600 16px var(--sans);font-variant-numeric:tabular-nums;z-index:9}
+#hud.on{display:flex}
+#hud .over{color:#F7B08F}
+#notes{position:fixed;left:0;right:0;bottom:0;display:none;padding:16px 24px 24px;background:rgba(10,20,30,.94);color:#fff;font:400 20px/1.6 var(--sans);z-index:8}
+#notes.on{display:block}
+#notes b{color:var(--ripple);font-weight:600}
+#bar{position:fixed;left:0;bottom:0;height:4px;background:var(--accent);z-index:7;transition:width .3s}
+#help{position:fixed;right:16px;bottom:16px;color:rgba(255,255,255,.5);font:500 13px var(--sans);z-index:6;opacity:0;transition:opacity 1s}
+#help.on{opacity:1}
+
+/* 발표자 화면 (?presenter=1) */
+body.presenter{overflow:auto;background:#0f1a24;color:#fff}
+body.presenter #stage,body.presenter #bar,body.presenter #help{display:none}
+#pv{display:none;padding:24px;font-family:var(--sans)}
+body.presenter #pv{display:grid;grid-template-columns:1fr 360px;gap:24px;min-height:100vh}
+#pv .now{font:700 28px var(--sans);color:var(--ripple);margin-bottom:8px}
+#pv .script{font:400 30px/1.7 var(--sans);max-width:900px}
+#pv .side{display:flex;flex-direction:column;gap:24px}
+#pv .clock{font:700 64px var(--sans);font-variant-numeric:tabular-nums}
+#pv .clock small{display:block;font:500 18px var(--sans);color:rgba(255,255,255,.6)}
+#pv .clock.over{color:#F7B08F}
+#pv .next{font:500 20px/1.5 var(--sans);color:rgba(255,255,255,.7)}
+#pv button{height:64px;border-radius:32px;border:2px solid #fff;background:transparent;color:#fff;font:600 20px var(--sans);cursor:pointer}
+#pv .row{display:flex;gap:8px}#pv .row button{flex:1}
+#pv .plan{font:500 16px/1.9 var(--sans);color:rgba(255,255,255,.6)}
+#pv .plan .cur{color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 · 표지 -->
+<section class="slide inv" data-t="6" data-title="표지"
+ data-note="안녕하세요, 이채원입니다. 제주 바다에서 시작한 문구 브랜드, 파랑성을 소개할게요.">
+  <div class="a" style="left:120px;top:92px"><div class="mk">과정</div><div class="mv">2026 제주대학교 콘텐츠AI 부트캠프 3기</div></div>
+  <div class="a" style="left:690px;top:92px"><div class="mk">과제</div><div class="mv">DDA 기업 과제 · 브랜드</div></div>
+  <div class="a" style="left:1118px;top:92px"><div class="mk">작업</div><div class="mv">로고 · 노트 · 패키지 · 웹 서비스</div></div>
+  <div class="a" style="left:1546px;top:92px"><div class="mk">발표</div><div class="mv">이채원 · 2026.12.23</div></div>
+  <div class="a" style="left:120px;top:312px;width:1000px;color:#F4F1EA"><svg class="logo" width="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="10 14 140 44"> <g> <path class="cls-1" d="M109.31,16.76l-.05.72,1.29.1v.86s-3.57-.18-3.57-.18l.06-.87,1.22.1.07-.88.98.15ZM109.61,18.89c.3.29.41.71.33,1.12-.15.61-.52,1.2-1.21,1.23-.38.01-.81-.1-1.11-.31-.18-.12-.34-.3-.43-.49-.08-.23-.09-.49-.05-.74.06-.3.18-.59.38-.81.27-.29.69-.46,1.08-.4.37.05.72.15,1,.42h0ZM108.71,20.3c.19-.08.3-.29.28-.49-.03-.23-.21-.4-.44-.4h0c-.25-.02-.39.17-.44.34-.05.16,0,.36.13.47.13.11.33.14.5.09h-.01ZM108.02,23.94l.06-1.95,1.09.08.03,1.14,2.89.33-.07.99-3.99-.58ZM112.75,21.32l-1.07-.21.35-3.77,1.13.08-.08,1.77,1.3.24-.07.96-1.35-.05-.2.98Z"/> <path class="cls-1" d="M119.31,19.23l-2.26-.49.21-.86,3.29.49-.71,3.07-.92-.24.39-1.98ZM121.82,22.75l.96.13-.28,2.72-4.41-.18-.03-2.89.99-.04.15.8,2.42.12.19-.66ZM121.57,24.23l-2.44-.18-.04.53,2.44.18.04-.53ZM122.84,20.21l.04-.5-1.36-.31.06-.85,1.38.1v-.96s1.14.17,1.14.17l-.31,4.19-1-.07-.03-.7-1.37-.26.16-1.01,1.28.21Z"/> </g> <g> <path class="cls-1" d="M43.55,52.74c0,1.28-.72,2.13-1.75,2.13h-3.45c-1.03,0-1.75-.85-1.75-2.13v-22.72c0-1.28.72-2.13,1.75-2.13h3.45c1.03,0,1.75.85,1.75,2.13v6.11c0,1.28,1.73,1.22,1.73,2.49v4.62c0,1.28-1.73,1.22-1.73,2.49v7.02Z"/> <path class="cls-1" d="M34.6,35.6c0,1.56-.73,2.59-1.84,2.59H14.59c-1.11,0-1.84-1.04-1.84-2.59v-4.52c0-1.56.73-2.59,1.84-2.59h18.17c1.11,0,1.84,1.04,1.84,2.59v4.52ZM34.6,52.28c0,1.56-.73,2.59-1.84,2.59H14.59c-1.11,0-1.84-1.04-1.84-2.59v-4.52c0-1.56,1.31-2.85,1.31-4.41v-1.3c0-1.56.73-2.59,1.84-2.59h5.2c1.11,0,1.84,1.04,1.84,2.59v3.11h1.46v-3.11c0-1.56.73-2.59,1.84-2.59h5.2c1.11,0,1.84,1.04,1.84,2.59v1.3c0,1.56,1.31,2.85,1.31,4.41v4.52Z"/> <g> <path class="cls-1" d="M116.74,53.73h0c0,.42.38.77.86.77l27.97.36c.58,0,1.15-.17,1.6-.49,1.33-.96,1.43-2.05,1.43-2.05,1.28-8.51-10.79-6.46-15.47-5.36-1.25.3-2.6.1-3.64-.58-5.94-3.89-4.15-8.41-1.91-11.29,1.66-2.15,4.63-3.2,7.47-2.61,5.18,1.08,4.77,4.43,3.92,6.56-.56,1.38-2.15,2.3-3.75,1.97-2.51-.51-2.01-3.22-1.35-5.06.3-.83-.63-1.61-1.55-1.3-4.03,1.35-3.68,5.19-3.54,6.06.02.11.04.21.08.31,1.98,5.45,8.79,4.28,9.37,4.12.04-.01.08,0,.12,0,4.2-1.16,6.1-3.22,6.94-4.58.43-.7.63-1.5.64-2.3.11-14.14-16.11-9.71-16.11-9.71-9.45,1.75-12.24,7.95-12.75,13.48"/> <path class="cls-1" d="M76.27,46.16c0,.94-.72,1.56-1.75,1.56h-3.45c-1.03,0-1.75-.63-1.75-1.56v-16.7c0-.94.72-1.56,1.75-1.56h3.45c1.03,0,1.75.63,1.75,1.56v4.49c0,.94,1.73.89,1.73,1.83v3.39c0,.94-1.73.89-1.73,1.83v5.16Z"/> <path class="cls-1" d="M68.09,45.72c0,1.17-.7,1.95-1.75,1.95h-17.31c-1.06,0-1.75-.78-1.75-1.95v-8.65c0-1.17.7-2.06,1.73-2.14,3.59-.36,6.85-.28,10.55.19v-1.31c-3.7-.47-6.96-.56-10.55-.19-1.06.11-1.73-.58-1.73-1.75v-2.06c0-1.17.7-1.95,1.75-1.95h17.31c1.06,0,1.75.78,1.75,1.95v8.57c0,1.17-.7,2.06-1.72,2.14-3.59.36-6.85.28-10.55-.2v1.39c3.7.47,6.96.56,10.55.19,1.06-.11,1.72.58,1.72,1.75v2.06Z"/> <path class="cls-1" d="M75.38,49.27h-26.48c-.9,0-1.62,1.35-1.62,3.02s.73,3.02,1.62,3.02h26.48c.9,0,1.62-1.35,1.62-3.02s-.73-3.02-1.62-3.02ZM72.6,53.03h-20.93c-.23,0-.42-.49-.42-.75s.19-.75.42-.75h20.93c.23,0,.42.49.42.75s-.19.75-.42.75Z"/> <path class="cls-1" d="M110.97,49.27h-29.91c-1.01,0-1.83,1.35-1.83,3.02s.82,3.02,1.83,3.02h29.91c1.01,0,1.83-1.35,1.83-3.02s-.82-3.02-1.83-3.02ZM107.84,53.03h-23.64c-.26,0-.47-.49-.47-.75s.21-.75.47-.75h23.64c.26,0,.47.49.47.75s-.21.75-.47.75Z"/> <path class="cls-1" d="M112.81,46.16c0,.94-.7,1.56-1.75,1.56h-3.81c-1.03,0-1.75-.63-1.75-1.56v-5.65h-1.28c-1.06,0-1.75-.63-1.75-1.56v-3.39c0-.94.7-1.56,1.75-1.56h1.28v-4.53c0-.94.72-1.56,1.75-1.56h3.81c1.06,0,1.75.63,1.75,1.56v16.7Z"/> <path class="cls-1" d="M81.62,47.64c-1.06.06-1.75-.7-1.75-1.89v-4.09c0-1.09.64-1.89,1.72-2.11,3.42-.75,4.4-3.81,4.4-7.54v-2.17c0-1.17.7-1.95,1.75-1.95h6.07c1.06,0,1.75.78,1.75,1.95v2.17c0,3.73.97,6.79,4.4,7.54,1.09.22,1.73,1.03,1.73,2.11v4.09c0,1.2-.7,1.95-1.75,1.89"/> </g> </g> </svg></div>
+  <div class="a serif" style="left:120px;top:696px;font-size:52px;line-height:1.36;letter-spacing:-.02em">오늘을 한 줄 남기면,<br>제주 바다의 <span class="hl">물결 한 겹</span>이 됩니다.</div>
+</section>
+
+<!-- 2 · 주제 선정 -->
+<section class="slide" data-t="18" data-title="주제 선정"
+ data-note="DDA 기업 과제는 사람들이 제주를 더 기억하고 다시 찾게 만드는 브랜드 디자인이에요. 제주 여행은 사진으로 남지만, 바다 소리와 그날의 마음은 금방 흐려지고 기념품은 사는 순간 끝나요. 그래서 여행이 끝난 뒤에도 제주 바다를 곁에 둘 수 없을까, 이 질문에서 시작했어요.">
+  <div class="a lbl" style="left:120px;top:92px"><b>01</b>주제 선정</div>
+  <div class="a" style="left:120px;top:168px;width:967px"><div class="mk">DDA 기업 과제</div><div class="h5">사람들이 제주를 더 기억하고 찾게 만드는<br>브랜드·공간·홍보 디자인</div></div>
+  <div class="a" style="left:1261px;top:168px;width:539px"><div class="mk">이 과제에서 정한 방향</div><div class="mv">브랜드(로고·노트·패키지)가 중심,<br>웹은 브랜드를 직접 겪어 보는 자리</div></div>
+  <div class="a hair" style="left:120px;top:296px;width:1680px"></div>
+  <div class="a h2" style="left:120px;top:336px;width:967px">제주 여행은 사진으로 남지만,<br>바다 소리와 그날의 마음은<br>금방 흐려져요.</div>
+  <div class="a rows" style="left:1261px;top:352px;width:539px">
+    <div><div class="h5"><span class="n">1</span>기억이 사진첩에 묻혀요</div><div class="sm" style="margin-top:8px">바다 사진은 수백 장, 그날의 마음은 남지 않아요.</div></div>
+    <div><div class="h5"><span class="n">2</span>익숙한 제주, 다시 갈 이유가 흐려져요</div><div class="sm" style="margin-top:8px">2026년 제주 내국인 관광객 감소 보도</div></div>
+    <div><div class="h5"><span class="n">3</span>기념품은 사는 순간 끝나요</div><div class="sm" style="margin-top:8px">제주와의 관계가 이어지지 않아요.</div></div>
+  </div>
+  <div class="a rule" style="left:120px;top:752px;width:1680px"></div>
+  <div class="a mk" style="left:120px;top:784px">그래서 던진 질문</div>
+  <div class="a serif" style="left:120px;top:824px;font-size:60px;line-height:1.25;letter-spacing:-.02em;color:var(--accent)">여행이 끝난 뒤에도, 제주 바다를 곁에 둘 수 없을까?</div>
+</section>
+
+<!-- 4 · 브랜드 -->
+<section class="slide" data-t="15" data-title="브랜드 소개"
+ data-note="파랑성은 물결 파, 물결 랑, 소리 성. 귓가에 남는 바다 소리라는 뜻이에요. 파도 소리가 쌓이듯 하루를 한 겹씩 남기는 문구 브랜드이고, 색은 제주 바다에서 다섯 가지를 뽑았어요.">
+  <div class="a lbl" style="left:120px;top:92px"><b>02</b>브랜드 소개</div>
+  <div class="a serif" style="left:112px;top:176px;font-size:220px;line-height:1;letter-spacing:-.02em">파랑성</div>
+  <div class="a" style="left:1118px;top:184px;width:682px">
+    <div class="h3">귓가에 남는 바다 소리</div>
+    <div class="lead" style="margin-top:16px">물결 파 · 물결 랑 · 소리 성.<br>제주 바다에서 시작한<br>로컬 문구 브랜드예요.</div>
+  </div>
+  <div class="a h3" style="left:120px;top:504px;width:1680px">파도 소리가 귓가에 쌓이듯, 하루를 <span class="hl">한 겹씩</span> 남깁니다.</div>
+  <div class="a body" style="left:120px;top:584px">실물 노트 잔물결·너울 2종 · 웹 전용 물때 노트 · 기록 이벤트 &lsquo;한 겹&rsquo;</div>
+  <div class="a" style="left:120px;top:704px;width:1680px;display:grid;grid-template-columns:repeat(5,1fr);gap:16px">
+    <div><div class="swatch" style="background:#12304A"></div><div class="h5" style="font-size:24px;margin-top:16px">깊은 바다</div><div class="cap">#12304A · 메인·로고</div></div>
+    <div><div class="swatch" style="background:#1F6A9A"></div><div class="h5" style="font-size:24px;margin-top:16px">물빛 파랑</div><div class="cap">#1F6A9A · 버튼·강조</div></div>
+    <div><div class="swatch" style="background:#8CC8E8"></div><div class="h5" style="font-size:24px;margin-top:16px">잔물결</div><div class="cap">#8CC8E8 · 그래픽</div></div>
+    <div><div class="swatch" style="background:#F4F1EA;box-shadow:inset 0 0 0 2px rgba(18,48,74,.16)"></div><div class="h5" style="font-size:24px;margin-top:16px">모래 종이</div><div class="cap">#F4F1EA · 배경·속지</div></div>
+    <div><div class="swatch" style="background:#E8916B"></div><div class="h5" style="font-size:24px;margin-top:16px">노을</div><div class="cap">#E8916B · 포인트 5% 이하</div></div>
+  </div>
+</section>
+
+<!-- 5 · 로고 -->
+<section class="slide" data-t="10" data-title="브랜드 디자인 · 로고"
+ data-note="로고는 &lsquo;성&rsquo;의 시옷을 스피커 모양으로 바꿔 소리를 담았고, 소용돌이 심볼은 파도이자 소리를 듣는 귓바퀴예요.">
+  <div class="panel" style="left:833px;top:0;width:1087px;height:1080px"></div>
+  <div class="a lbl" style="left:120px;top:92px"><b>03</b>브랜드 디자인 · 로고</div>
+  <div class="a h3" style="left:120px;top:176px;width:640px">바다 소리를<br>글자에 담았어요</div>
+  <div class="a rows" style="left:120px;top:400px;width:600px">
+    <div><div class="h5"><span class="n">1</span>한글 로고타입</div><div class="sm" style="margin-top:8px">ㅅ을 스피커 모양으로 바꿔 소리를 담았어요.</div></div>
+    <div><div class="h5"><span class="n">2</span>소용돌이 심볼</div><div class="sm" style="margin-top:8px">파도이자, 소리를 듣는 귓바퀴예요.</div></div>
+    <div><div class="h5"><span class="n">3</span>웹 잠금형</div><div class="sm" style="margin-top:8px">파랑성 + 한 겹. 웹 서비스에서 써요.</div></div>
+  </div>
+  <div class="a" style="left:928px;top:208px;width:880px;color:#12304A"><svg class="logo" width="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="10 24 140 32"> <path class="cls-1" d="M42.83,51.17c0,1.28-.72,2.13-1.75,2.13h-3.45c-1.03,0-1.75-.85-1.75-2.13v-22.72c0-1.28.72-2.13,1.75-2.13h3.45c1.03,0,1.75.85,1.75,2.13v6.11c0,1.28,1.73,1.22,1.73,2.49v4.62c0,1.28-1.73,1.22-1.73,2.49v7.02Z"/> <path class="cls-1" d="M33.88,34.02c0,1.56-.73,2.59-1.84,2.59H13.87c-1.11,0-1.84-1.04-1.84-2.59v-4.52c0-1.56.73-2.59,1.84-2.59h18.17c1.11,0,1.84,1.04,1.84,2.59v4.52ZM33.88,50.7c0,1.56-.73,2.59-1.84,2.59H13.87c-1.11,0-1.84-1.04-1.84-2.59v-4.52c0-1.56,1.31-2.85,1.31-4.41v-1.3c0-1.56.73-2.59,1.84-2.59h5.2c1.11,0,1.84,1.04,1.84,2.59v3.11h1.46v-3.11c0-1.56.73-2.59,1.84-2.59h5.2c1.11,0,1.84,1.04,1.84,2.59v1.3c0,1.56,1.31,2.85,1.31,4.41v4.52Z"/> <g> <path class="cls-1" d="M116.02,52.16h0c0,.42.38.77.86.77l27.97.36c.58,0,1.15-.17,1.6-.49,1.33-.96,1.43-2.05,1.43-2.05,1.28-8.51-10.79-6.46-15.47-5.36-1.25.3-2.6.1-3.64-.58-5.94-3.89-4.15-8.41-1.91-11.29,1.66-2.15,4.63-3.2,7.47-2.61,5.18,1.08,4.77,4.43,3.92,6.56-.56,1.38-2.15,2.3-3.75,1.97-2.51-.51-2.01-3.22-1.35-5.06.3-.83-.63-1.61-1.55-1.3-4.03,1.35-3.68,5.19-3.54,6.06.02.11.04.21.08.31,1.98,5.45,8.79,4.28,9.37,4.12.04-.01.08,0,.12,0,4.2-1.16,6.1-3.22,6.94-4.58.43-.7.63-1.5.64-2.3.11-14.14-16.11-9.71-16.11-9.71-9.45,1.75-12.24,7.95-12.75,13.48"/> <path class="cls-1" d="M75.55,44.58c0,.94-.72,1.56-1.75,1.56h-3.45c-1.03,0-1.75-.63-1.75-1.56v-16.7c0-.94.72-1.56,1.75-1.56h3.45c1.03,0,1.75.63,1.75,1.56v4.49c0,.94,1.73.89,1.73,1.83v3.39c0,.94-1.73.89-1.73,1.83v5.16Z"/> <path class="cls-1" d="M67.36,44.14c0,1.17-.7,1.95-1.75,1.95h-17.31c-1.06,0-1.75-.78-1.75-1.95v-8.65c0-1.17.7-2.06,1.73-2.14,3.59-.36,6.85-.28,10.55.19v-1.31c-3.7-.47-6.96-.56-10.55-.19-1.06.11-1.73-.58-1.73-1.75v-2.06c0-1.17.7-1.95,1.75-1.95h17.31c1.06,0,1.75.78,1.75,1.95v8.57c0,1.17-.7,2.06-1.72,2.14-3.59.36-6.85.28-10.55-.2v1.39c3.7.47,6.96.56,10.55.19,1.06-.11,1.72.58,1.72,1.75v2.06Z"/> <path class="cls-1" d="M74.65,47.69h-26.48c-.9,0-1.62,1.35-1.62,3.02s.73,3.02,1.62,3.02h26.48c.9,0,1.62-1.35,1.62-3.02s-.73-3.02-1.62-3.02ZM71.88,51.45h-20.93c-.23,0-.42-.49-.42-.75s.19-.75.42-.75h20.93c.23,0,.42.49.42.75s-.19.75-.42.75Z"/> <path class="cls-1" d="M110.25,47.69h-29.91c-1.01,0-1.83,1.35-1.83,3.02s.82,3.02,1.83,3.02h29.91c1.01,0,1.83-1.35,1.83-3.02s-.82-3.02-1.83-3.02ZM107.12,51.45h-23.64c-.26,0-.47-.49-.47-.75s.21-.75.47-.75h23.64c.26,0,.47.49.47.75s-.21.75-.47.75Z"/> <path class="cls-1" d="M112.08,44.58c0,.94-.7,1.56-1.75,1.56h-3.81c-1.03,0-1.75-.63-1.75-1.56v-5.65h-1.28c-1.06,0-1.75-.63-1.75-1.56v-3.39c0-.94.7-1.56,1.75-1.56h1.28v-4.53c0-.94.72-1.56,1.75-1.56h3.81c1.06,0,1.75.63,1.75,1.56v16.7Z"/> <path class="cls-1" d="M80.9,46.06c-1.06.06-1.75-.7-1.75-1.89v-4.09c0-1.09.64-1.89,1.72-2.11,3.42-.75,4.4-3.81,4.4-7.54v-2.17c0-1.17.7-1.95,1.75-1.95h6.07c1.06,0,1.75.78,1.75,1.95v2.17c0,3.73.97,6.79,4.4,7.54,1.09.22,1.73,1.03,1.73,2.11v4.09c0,1.2-.7,1.95-1.75,1.89"/> </g> </svg></div>
+  <div class="a cap" style="left:928px;top:448px"><span class="n">1 · 2</span>메인 로고</div>
+  <div class="a hair" style="left:928px;top:528px;width:880px"></div>
+  <div class="a" style="left:928px;top:608px;height:192px;width:218px;color:#12304A"><svg class="logo" width="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="6 10 68 60"> <path class="cls-1" d="M8.89,64.05h0c-.01.82.73,1.49,1.67,1.5l54.47.71c1.13.01,2.23-.33,3.11-.96,2.6-1.87,2.78-3.99,2.78-3.99,2.48-16.58-21.01-12.58-30.13-10.43-2.44.57-5.06.2-7.09-1.13-11.57-7.58-8.08-16.37-3.73-21.99,3.24-4.18,9.01-6.23,14.54-5.08,10.09,2.1,9.3,8.63,7.63,12.77-1.09,2.7-4.18,4.47-7.3,3.84-4.89-.99-3.92-6.28-2.63-9.86.58-1.63-1.23-3.13-3.02-2.53-7.85,2.62-7.16,10.11-6.9,11.79.03.21.08.41.16.61,3.85,10.61,17.12,8.34,18.24,8.02.08-.02.16,0,.24-.02,8.18-2.25,11.88-6.27,13.51-8.92.84-1.37,1.23-2.91,1.24-4.47.21-27.53-31.37-18.9-31.37-18.9-18.41,3.4-23.83,15.48-24.82,26.24"/> </svg></div>
+  <div class="a cap" style="left:928px;top:832px"><span class="n">2</span>심볼</div>
+  <div class="a" style="left:1202px;top:640px;width:390px;color:#12304A"><svg class="logo" width="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="10 14 140 44"> <g> <path class="cls-1" d="M109.31,16.76l-.05.72,1.29.1v.86s-3.57-.18-3.57-.18l.06-.87,1.22.1.07-.88.98.15ZM109.61,18.89c.3.29.41.71.33,1.12-.15.61-.52,1.2-1.21,1.23-.38.01-.81-.1-1.11-.31-.18-.12-.34-.3-.43-.49-.08-.23-.09-.49-.05-.74.06-.3.18-.59.38-.81.27-.29.69-.46,1.08-.4.37.05.72.15,1,.42h0ZM108.71,20.3c.19-.08.3-.29.28-.49-.03-.23-.21-.4-.44-.4h0c-.25-.02-.39.17-.44.34-.05.16,0,.36.13.47.13.11.33.14.5.09h-.01ZM108.02,23.94l.06-1.95,1.09.08.03,1.14,2.89.33-.07.99-3.99-.58ZM112.75,21.32l-1.07-.21.35-3.77,1.13.08-.08,1.77,1.3.24-.07.96-1.35-.05-.2.98Z"/> <path class="cls-1" d="M119.31,19.23l-2.26-.49.21-.86,3.29.49-.71,3.07-.92-.24.39-1.98ZM121.82,22.75l.96.13-.28,2.72-4.41-.18-.03-2.89.99-.04.15.8,2.42.12.19-.66ZM121.57,24.23l-2.44-.18-.04.53,2.44.18.04-.53ZM122.84,20.21l.04-.5-1.36-.31.06-.85,1.38.1v-.96s1.14.17,1.14.17l-.31,4.19-1-.07-.03-.7-1.37-.26.16-1.01,1.28.21Z"/> </g> <g> <path class="cls-1" d="M43.55,52.74c0,1.28-.72,2.13-1.75,2.13h-3.45c-1.03,0-1.75-.85-1.75-2.13v-22.72c0-1.28.72-2.13,1.75-2.13h3.45c1.03,0,1.75.85,1.75,2.13v6.11c0,1.28,1.73,1.22,1.73,2.49v4.62c0,1.28-1.73,1.22-1.73,2.49v7.02Z"/> <path class="cls-1" d="M34.6,35.6c0,1.56-.73,2.59-1.84,2.59H14.59c-1.11,0-1.84-1.04-1.84-2.59v-4.52c0-1.56.73-2.59,1.84-2.59h18.17c1.11,0,1.84,1.04,1.84,2.59v4.52ZM34.6,52.28c0,1.56-.73,2.59-1.84,2.59H14.59c-1.11,0-1.84-1.04-1.84-2.59v-4.52c0-1.56,1.31-2.85,1.31-4.41v-1.3c0-1.56.73-2.59,1.84-2.59h5.2c1.11,0,1.84,1.04,1.84,2.59v3.11h1.46v-3.11c0-1.56.73-2.59,1.84-2.59h5.2c1.11,0,1.84,1.04,1.84,2.59v1.3c0,1.56,1.31,2.85,1.31,4.41v4.52Z"/> <g> <path class="cls-1" d="M116.74,53.73h0c0,.42.38.77.86.77l27.97.36c.58,0,1.15-.17,1.6-.49,1.33-.96,1.43-2.05,1.43-2.05,1.28-8.51-10.79-6.46-15.47-5.36-1.25.3-2.6.1-3.64-.58-5.94-3.89-4.15-8.41-1.91-11.29,1.66-2.15,4.63-3.2,7.47-2.61,5.18,1.08,4.77,4.43,3.92,6.56-.56,1.38-2.15,2.3-3.75,1.97-2.51-.51-2.01-3.22-1.35-5.06.3-.83-.63-1.61-1.55-1.3-4.03,1.35-3.68,5.19-3.54,6.06.02.11.04.21.08.31,1.98,5.45,8.79,4.28,9.37,4.12.04-.01.08,0,.12,0,4.2-1.16,6.1-3.22,6.94-4.58.43-.7.63-1.5.64-2.3.11-14.14-16.11-9.71-16.11-9.71-9.45,1.75-12.24,7.95-12.75,13.48"/> <path class="cls-1" d="M76.27,46.16c0,.94-.72,1.56-1.75,1.56h-3.45c-1.03,0-1.75-.63-1.75-1.56v-16.7c0-.94.72-1.56,1.75-1.56h3.45c1.03,0,1.75.63,1.75,1.56v4.49c0,.94,1.73.89,1.73,1.83v3.39c0,.94-1.73.89-1.73,1.83v5.16Z"/> <path class="cls-1" d="M68.09,45.72c0,1.17-.7,1.95-1.75,1.95h-17.31c-1.06,0-1.75-.78-1.75-1.95v-8.65c0-1.17.7-2.06,1.73-2.14,3.59-.36,6.85-.28,10.55.19v-1.31c-3.7-.47-6.96-.56-10.55-.19-1.06.11-1.73-.58-1.73-1.75v-2.06c0-1.17.7-1.95,1.75-1.95h17.31c1.06,0,1.75.78,1.75,1.95v8.57c0,1.17-.7,2.06-1.72,2.14-3.59.36-6.85.28-10.55-.2v1.39c3.7.47,6.96.56,10.55.19,1.06-.11,1.72.58,1.72,1.75v2.06Z"/> <path class="cls-1" d="M75.38,49.27h-26.48c-.9,0-1.62,1.35-1.62,3.02s.73,3.02,1.62,3.02h26.48c.9,0,1.62-1.35,1.62-3.02s-.73-3.02-1.62-3.02ZM72.6,53.03h-20.93c-.23,0-.42-.49-.42-.75s.19-.75.42-.75h20.93c.23,0,.42.49.42.75s-.19.75-.42.75Z"/> <path class="cls-1" d="M110.97,49.27h-29.91c-1.01,0-1.83,1.35-1.83,3.02s.82,3.02,1.83,3.02h29.91c1.01,0,1.83-1.35,1.83-3.02s-.82-3.02-1.83-3.02ZM107.84,53.03h-23.64c-.26,0-.47-.49-.47-.75s.21-.75.47-.75h23.64c.26,0,.47.49.47.75s-.21.75-.47.75Z"/> <path class="cls-1" d="M112.81,46.16c0,.94-.7,1.56-1.75,1.56h-3.81c-1.03,0-1.75-.63-1.75-1.56v-5.65h-1.28c-1.06,0-1.75-.63-1.75-1.56v-3.39c0-.94.7-1.56,1.75-1.56h1.28v-4.53c0-.94.72-1.56,1.75-1.56h3.81c1.06,0,1.75.63,1.75,1.56v16.7Z"/> <path class="cls-1" d="M81.62,47.64c-1.06.06-1.75-.7-1.75-1.89v-4.09c0-1.09.64-1.89,1.72-2.11,3.42-.75,4.4-3.81,4.4-7.54v-2.17c0-1.17.7-1.95,1.75-1.95h6.07c1.06,0,1.75.78,1.75,1.95v2.17c0,3.73.97,6.79,4.4,7.54,1.09.22,1.73,1.03,1.73,2.11v4.09c0,1.2-.7,1.95-1.75,1.89"/> </g> </g> </svg></div>
+  <div class="a cap" style="left:1202px;top:832px"><span class="n">3</span>웹 잠금형</div>
+</section>
+
+<!-- 6 · 노트 -->
+<section class="slide" data-t="15" data-title="브랜드 디자인 · 노트"
+ data-note="노트는 물결의 세기로 쓰임을 나눴어요. 잔물결은 짧은 한 줄을 위한 A6, 너울은 긴 글을 위한 A5예요. 앞에는 노트를 소개하는 펼침면을, 뒤에는 기록하는 내지를 넣었어요.">
+  <div class="a lbl" style="left:120px;top:92px"><b>03</b>브랜드 디자인 · 노트</div>
+  <div class="a h3" style="left:120px;top:160px;width:967px">물결의 세기로 쓰임을 나눈 두 권</div>
+  <div class="a" style="left:120px;top:256px;width:824px">
+    <div class="h4"><span class="chip" style="background:#8AC1DF"></span>잔물결 노트</div>
+    <div class="sm" style="margin-top:8px">자잘하게 이는 물결 · A6 105×148 mm · 짧은 글 한두 줄</div>
+  </div>
+  <img class="a" src="assets/mockup/inner-ripple-top.webp" alt="잔물결 노트 소개 펼침면 목업" style="left:120px;top:352px;width:566px;height:327px">
+  <div class="a" style="left:710px;top:352px;width:234px"><div class="mk">소개 펼침면</div><div class="cap" style="margin-top:8px">가리비 껍데기 사진과<br>노트를 소개하는 글</div></div>
+  <img class="a" src="assets/mockup/page-ripple.jpg" alt="잔물결 노트 기록 내지 한 쪽" style="left:120px;top:703px;width:179px;height:252px;outline:1px solid rgba(18,48,74,.14);outline-offset:-1px">
+  <img class="a" src="assets/mockup/inner-ripple-bottom.webp" alt="잔물결 노트 기록 내지 목업" style="left:322px;top:703px;width:364px;height:252px">
+  <div class="a" style="left:710px;top:703px;width:234px"><div class="mk">기록 내지</div><div class="cap" style="margin-top:8px">점 격자 위에<br>하프톤 점과 반짝임</div></div>
+  <div class="a" style="left:976px;top:256px;width:824px">
+    <div class="h4"><span class="chip" style="background:#F4DAC7"></span>너울 노트</div>
+    <div class="sm" style="margin-top:8px">크고 느린 물결 · A5 148×210 mm · 긴 글과 사진 한 장</div>
+  </div>
+  <img class="a" src="assets/mockup/inner-swell-top.webp" alt="너울 노트 소개 펼침면 목업" style="left:976px;top:352px;width:566px;height:327px">
+  <div class="a" style="left:1566px;top:352px;width:234px"><div class="mk">소개 펼침면</div><div class="cap" style="margin-top:8px">순비기나무 사진과<br>노트를 소개하는 글</div></div>
+  <img class="a" src="assets/mockup/page-swell.jpg" alt="너울 노트 기록 내지 한 쪽" style="left:976px;top:703px;width:178px;height:252px;outline:1px solid rgba(18,48,74,.14);outline-offset:-1px">
+  <img class="a" src="assets/mockup/inner-swell-bottom.webp" alt="너울 노트 기록 내지 목업" style="left:1178px;top:703px;width:364px;height:252px">
+  <div class="a" style="left:1566px;top:703px;width:234px"><div class="mk">기록 내지</div><div class="cap" style="margin-top:8px">줄 내지 위에<br>길게 흐르는 물결 하프톤</div></div>
+</section>
+
+<!-- 7 · 패키지 -->
+<section class="slide" data-t="10" data-title="브랜드 디자인 · 패키지"
+ data-note="패키지는 같은 크림 종이와 반짝임에 물결의 크기만 달리해서, 두 박스가 한 쌍으로 보이게 했어요.">
+  <div class="a lbl" style="left:120px;top:92px"><b>03</b>브랜드 디자인 · 패키지</div>
+  <div class="a h3" style="left:120px;top:176px;width:539px">노트마다 다른 박스,<br>같은 바다</div>
+  <div class="a body" style="left:120px;top:360px;width:500px">크림 종이 위에 내지와 같은 점과 반짝임을 썼어요. 두 박스는 같은 규칙으로 한 쌍이 되고, <span class="hl">물결의 크기</span>만 달라요.</div>
+  <div class="a rows" style="left:120px;top:600px;width:500px">
+    <div><div class="mk">잔물결 박스</div><div class="mv">작은 동그라미 물결 · 하늘색</div></div>
+    <div><div class="mk">너울 박스</div><div class="mv">길고 느린 물결 띠 · 살구색</div></div>
+  </div>
+  <img class="a" src="assets/mockup/package.jpg" alt="잔물결 A6 박스와 너울 A5 박스 목업" style="left:763px;top:88px;width:1037px;height:856px">
+  <div class="a cap" style="left:763px;top:960px">왼쪽 잔물결 · A6 박스 &nbsp;·&nbsp; 오른쪽 너울 · A5 박스</div>
+</section>
+
+<!-- 웹 서비스 기획 -->
+<section class="slide" data-t="20" data-title="웹 서비스 기획"
+ data-note="이 브랜드를 직접 겪어 보는 자리로 웹 서비스 &lsquo;한 겹&rsquo;을 만들었어요. 대상은 제주를 다녀와 그리워하는 2030이고, 하루 1~3분밖에 없는 직장인 한지우를 핵심 페르소나로 정했어요. 사진 한 장과 한 줄이면 날짜와 바다, 물때가 채워져 노트 한 쪽이 되고, 쌓인 기록은 다음에 갈 제주 바다로 이어져요.">
+  <div class="a lbl" style="left:120px;top:92px"><b>04</b>웹 서비스 · 기획</div>
+  <div class="a h2" style="left:120px;top:176px;width:1680px">한 줄을 쓰면 다이어리 한 쪽이 되고,<br>그 쪽이 매일 <span class="hl">제주 바다</span>와 이어져요.</div>
+  <div class="a" style="left:120px;top:416px;width:396px"><div class="mk">대상</div><div class="mv">제주를 다녀와<br>그리워하는 2030</div></div>
+  <div class="a" style="left:548px;top:416px;width:396px"><div class="mk">핵심 페르소나</div><div class="mv">한지우 (32, 마케터)<br>하루에 쓸 시간 1~3분</div></div>
+  <div class="a" style="left:976px;top:416px;width:396px"><div class="mk">리서치</div><div class="mv">설문 43문항 설계<br>페르소나 4명</div></div>
+  <div class="a" style="left:1404px;top:416px;width:396px"><div class="mk">운영</div><div class="mv">로그인 없음 · 브라우저 저장<br>운영비 0원</div></div>
+  <div class="a rule" style="left:120px;top:560px;width:1680px"></div>
+  <div class="a" style="left:120px;top:600px;width:396px"><div class="num" style="font-size:88px">01</div><div class="h4" style="margin-top:24px">기록</div><div class="sm" style="margin-top:8px">사진 한 장과 한 줄. 날짜·바다·물때는 사진에서 자동으로 채워요.</div></div>
+  <div class="a" style="left:548px;top:600px;width:396px"><div class="num" style="font-size:88px">02</div><div class="h4" style="margin-top:24px">페이지</div><div class="sm" style="margin-top:8px">글 길이로 잔물결·너울을 고르고, 사진 색으로 바다색을 입혀요.</div></div>
+  <div class="a" style="left:976px;top:600px;width:396px"><div class="num" style="font-size:88px">03</div><div class="h4" style="margin-top:24px">추억</div><div class="sm" style="margin-top:8px">쌓인 겹과 나의 파랑, 공유 카드로 다시 봐요.</div></div>
+  <div class="a" style="left:1404px;top:600px;width:396px"><div class="num" style="font-size:88px">04</div><div class="h4" style="margin-top:24px">다시 찾기</div><div class="sm" style="margin-top:8px">작년 오늘의 바다와, 아직 안 간 다음 제주 바다를 제안해요.</div></div>
+</section>
+
+<!-- 웹 서비스 화면 -->
+<section class="slide" data-t="15" data-title="웹 서비스 화면"
+ data-note="가입 없이 책장에서 노트를 골라 바로 남겨요. 물때 노트는 웹에서만 쓸 수 있고, 모은 기록은 노트 내지 그대로 PDF로 받아 종이에 남길 수 있어요.">
+  <div class="a lbl" style="left:120px;top:92px"><b>04</b>웹 서비스 · 화면</div>
+  <div class="a h3" style="left:120px;top:152px;width:1100px">기록 하나가 물결 한 겹이 되는 웹, <span class="hl">한 겹</span></div>
+  <div class="a sm" style="left:1261px;top:160px;width:539px">가입 없이 사진 한 장과 한 줄. 노트 내지 그대로 종이로 남기기(PDF)까지.</div>
+  <div class="panel" style="left:0;top:272px;width:1920px;height:728px"></div>
+  <div class="a shot" style="left:120px;top:312px;width:259px;height:560px"><img src="assets/screens/shelf.png" alt="책장 화면"></div>
+  <div class="a shot" style="left:476px;top:312px;width:259px;height:560px"><img src="assets/screens/tide.png" alt="물때 노트 남기기 화면"></div>
+  <div class="a shot" style="left:833px;top:312px;width:259px;height:560px"><img src="assets/screens/layers.png" alt="쌓인 겹 화면"></div>
+  <div class="a shot" style="left:1189px;top:312px;width:259px;height:560px"><img src="assets/screens/blue.png" alt="나의 파랑 화면"></div>
+  <div class="a shot" style="left:1545px;top:312px;width:259px;height:560px"><img src="assets/screens/card.png" alt="공유 카드 화면"></div>
+  <div class="a" style="left:120px;top:896px;width:330px"><div class="sm" style="font-weight:600;color:var(--ink)"><span class="n">1</span>책장</div><div class="cap">노트 3권 중 고르기</div></div>
+  <div class="a" style="left:476px;top:896px;width:330px"><div class="sm" style="font-weight:600;color:var(--ink)"><span class="n">2</span>남기기 · 물때 노트</div><div class="cap">웹 전용, 오늘의 물때 곡선</div></div>
+  <div class="a" style="left:833px;top:896px;width:330px"><div class="sm" style="font-weight:600;color:var(--ink)"><span class="n">3</span>쌓인 겹</div><div class="cap">작년 오늘 · 종이로 남기기(PDF)</div></div>
+  <div class="a" style="left:1189px;top:896px;width:330px"><div class="sm" style="font-weight:600;color:var(--ink)"><span class="n">4</span>나의 파랑</div><div class="cap">사진 색으로 쌓이는 책장</div></div>
+  <div class="a" style="left:1545px;top:896px;width:330px"><div class="sm" style="font-weight:600;color:var(--ink)"><span class="n">5</span>공유 카드</div><div class="cap">4:5 이미지로 저장</div></div>
+</section>
+
+<!-- 9 · 시연 -->
+<section class="slide" data-t="35" data-title="시연" data-demo="1"
+ data-note="직접 남기는 과정을 보여 드릴게요. &lt;b&gt;[자동 시연 버튼 누르기]&lt;/b&gt; 책장에서 잔물결 노트를 고르고, 사진 한 장을 올리면 날짜와 물때가 채워져요. 한 줄을 쓰고 남기면 바로 공유 카드가 되고, 쌓인 겹과 나의 파랑에서 다시 볼 수 있어요. &lt;b&gt;(버튼을 누르면 약 15초 동안 저절로 움직여요. 멈추려면 ‘처음 화면으로’)&lt;/b&gt;">
+  <div class="a lbl" style="left:120px;top:92px"><b>05</b>시연</div>
+  <div class="a h2" style="left:120px;top:176px;width:824px">직접 한 겹<br>남겨 볼게요</div>
+  <img class="a" src="assets/qr.png" alt="파랑성 한 겹 웹으로 가는 QR 코드" style="left:509px;top:176px;width:176px;height:176px">
+  <div class="a" style="left:709px;top:176px;width:240px"><div class="mk">QR로 들어가기</div><div class="mv">휴대폰으로<br>직접 한 겹 남겨 보세요</div></div>
+  <div class="a steps" style="left:120px;top:400px;width:682px">
+    <div><span class="n">1</span><span class="body" style="color:var(--ink)">책장에서 노트 고르기</span></div>
+    <div><span class="n">2</span><span class="body" style="color:var(--ink)">사진 한 장 → 날짜·바다·물때 자동</span></div>
+    <div><span class="n">3</span><span class="body" style="color:var(--ink)">한 줄 남기기 → 파랑성의 판단</span></div>
+    <div><span class="n">4</span><span class="body" style="color:var(--ink)">쌓인 겹에서 공유 카드 저장</span></div>
+    <div><span class="n">5</span><span class="body" style="color:var(--ink)">나의 파랑에서 쌓인 책장 보기</span></div>
+  </div>
+  <div class="a" style="left:120px;top:792px"><div class="mk">웹 주소</div><div class="mv">parang-three.vercel.app</div></div>
+  <div class="a btns" style="left:120px;top:880px">
+    <button class="btn fill" id="demoAuto" type="button">자동 시연 (15초)</button>
+    <button class="btn" id="demoReset" type="button">처음 화면으로</button>
+    <button class="btn" id="demoVideo" type="button" hidden>영상으로 보기</button>
+  </div>
+  <div class="phone" style="left:1160px;top:62px;width:457px;height:956px">
+    <div class="scaler" id="demoScaler" style="transform:scale(1.1)">
+      <iframe id="demoFrame" title="파랑성 한 겹 시연" data-src="../prototype/index.html"></iframe>
+      <video id="demoVid" playsinline muted controls hidden></video>
+    </div>
+    <div class="tap" id="demoTap"></div>
+  </div>
+</section>
+
+<!-- 10 · 마무리 -->
+<section class="slide inv" data-t="6" data-title="마무리"
+ data-note="다른 다이어리는 하루를 기록하고, 파랑성 한 겹은 하루를 제주 바다에 기록해요. 감사합니다.">
+  <div class="a lbl" style="left:120px;top:92px"><b>06</b>마무리</div>
+  <div class="a serif" style="left:120px;top:248px;font-size:80px;line-height:1.3;letter-spacing:-.02em">다른 다이어리는 하루를 기록하고,<br>파랑성 한 겹은 하루를<br><span class="hl">제주 바다</span>에 기록해요.</div>
+  <div class="a rule" style="left:120px;top:704px;width:1680px"></div>
+  <div class="a serif" style="left:120px;top:752px;font-size:52px">감사합니다.</div>
+  <div class="a" style="left:120px;top:856px"><div class="mk">발표</div><div class="mv">이채원</div></div>
+  <div class="a" style="left:1118px;top:752px"><div class="mk">웹</div><div class="mv">parang-three.vercel.app</div></div>
+  <div class="a" style="left:1118px;top:856px"><div class="mk">같은 내용 (GitHub Pages)</div><div class="mv">chae-nn.github.io/parang</div></div>
+  <div class="a" style="left:1546px;top:752px;width:254px;color:#F4F1EA"><svg class="logo" width="100%" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="6 10 68 60"> <path class="cls-1" d="M8.89,64.05h0c-.01.82.73,1.49,1.67,1.5l54.47.71c1.13.01,2.23-.33,3.11-.96,2.6-1.87,2.78-3.99,2.78-3.99,2.48-16.58-21.01-12.58-30.13-10.43-2.44.57-5.06.2-7.09-1.13-11.57-7.58-8.08-16.37-3.73-21.99,3.24-4.18,9.01-6.23,14.54-5.08,10.09,2.1,9.3,8.63,7.63,12.77-1.09,2.7-4.18,4.47-7.3,3.84-4.89-.99-3.92-6.28-2.63-9.86.58-1.63-1.23-3.13-3.02-2.53-7.85,2.62-7.16,10.11-6.9,11.79.03.21.08.41.16.61,3.85,10.61,17.12,8.34,18.24,8.02.08-.02.16,0,.24-.02,8.18-2.25,11.88-6.27,13.51-8.92.84-1.37,1.23-2.91,1.24-4.47.21-27.53-31.37-18.9-31.37-18.9-18.41,3.4-23.83,15.48-24.82,26.24"/> </svg></div>
+</section>
+
+</div>
+
+<div id="bar"></div>
+<div id="hud"><span id="hudSlide"></span><span id="hudTime"></span></div>
+<div id="notes"></div>
+<div id="help">← → 넘기기 · F 전체 화면 · T 시간 · N 대본 · P 발표자 창</div>
+
+<div id="pv">
+  <div>
+    <div class="now" id="pvNow"></div>
+    <div class="script" id="pvScript"></div>
+  </div>
+  <div class="side">
+    <div class="clock" id="pvClock">0:00<small>2:30 목표</small></div>
+    <div class="row"><button id="pvPrev" type="button">이전</button><button id="pvNext" type="button">다음</button></div>
+    <button id="pvReset" type="button">시간 다시 재기</button>
+    <div class="next" id="pvNext2"></div>
+    <div class="plan" id="pvPlan"></div>
+  </div>
+</div>
+
+<script>
+(()=>{
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')];
+const N=slides.length, TOTAL=slides.reduce((s,e)=>s+(+e.dataset.t||0),0);
+const presenter=new URLSearchParams(location.search).get('presenter')==='1';
+const ch=('BroadcastChannel' in window)?new BroadcastChannel('parang-deck'):null;
+let cur=0;
+
+/* 쪽 번호 */
+slides.forEach((s,i)=>{if(i===0)return;const f=document.createElement('div');f.className='foot';
+  f.innerHTML=`<span class="pg">${String(i+1).padStart(2,'0')}</span><span>파랑성 한 겹 · 2026 콘텐츠AI 부트캠프</span>`;s.appendChild(f)});
+
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);
+  stage.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`}
+addEventListener('resize',fit);fit();
+
+/* 시간 */
+const T0='parangDeckStart';
+const start=()=>{if(!localStorage.getItem(T0))localStorage.setItem(T0,Date.now())};
+const elapsed=()=>{const t=+localStorage.getItem(T0);return t?Math.floor((Date.now()-t)/1000):0};
+const mmss=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+const planAt=i=>slides.slice(0,i+1).reduce((s,e)=>s+(+e.dataset.t||0),0);
+
+function go(i,from){
+  i=Math.max(0,Math.min(N-1,i));
+  if(cur===0&&i===1&&from!=='ch'&&from!=='init')localStorage.setItem(T0,Date.now());else if(i!==0&&from!=='init')start();
+  cur=i;
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  document.getElementById('bar').style.width=(i/(N-1)*100)+'%';
+  if(location.hash!=='#'+(i+1))history.replaceState(null,'','#'+(i+1)+(presenter?'':''));
+  const s=slides[i];
+  document.getElementById('notes').innerHTML=`<b>${i+1}/${N} · ${s.dataset.title} · ${s.dataset.t}초</b><br>${s.dataset.note||''}`;
+  if(s.dataset.demo)loadDemo();
+  renderPV();
+  if(ch&&from!=='ch')ch.postMessage({i});
+}
+if(ch)ch.onmessage=e=>{if(typeof e.data.i==='number')go(e.data.i,'ch');if(e.data.reset)renderPV()};
+
+/* 시연: 화면에 올 때 웹을 불러와요. 같은 주소에서 열면 넘기기 키가 웹 안에서도 동작해요 */
+const fr=document.getElementById('demoFrame'),vid=document.getElementById('demoVid');
+/* 웹 안에서 scrollIntoView를 쓰면 바깥 폰 틀까지 밀려 올라가요. 폰 틀과 그 위 상자들은 늘 제자리에 고정해요 */
+for(let n=fr.parentElement;n;n=n.parentElement){const el=n;el.addEventListener('scroll',()=>{if(el.scrollTop||el.scrollLeft){el.scrollTop=0;el.scrollLeft=0}})}
+function loadDemo(){if(!fr.src){fr.src=fr.dataset.src}}
+fr.addEventListener('load',()=>{try{fr.contentWindow.addEventListener('keydown',e=>{if(['PageDown','PageUp'].includes(e.key)){e.preventDefault();key(e)}})}catch(_){}});
+document.getElementById('demoReset').onclick=()=>{stopAuto();vid.hidden=true;vid.pause();fr.hidden=false;fr.src=fr.dataset.src+'?t='+Date.now()};
+/* 자동 시연: 버튼을 누르면 약 15초 동안 웹이 저절로 움직여요.
+   주소 뒤에 ?demo 를 붙여 열기 때문에 기록은 브라우저에 저장되지 않아요(새로 고치면 사라짐). */
+let demoRun=0;const demoBtn=document.getElementById('demoAuto'),tapEl=document.getElementById('demoTap');
+function stopAuto(){demoRun++;demoBtn.disabled=false;demoBtn.textContent='자동 시연 (15초)'}
+async function autoDemo(){
+  const run=++demoRun;demoBtn.disabled=true;demoBtn.textContent='시연 중…';
+  vid.hidden=true;vid.pause();fr.hidden=false;
+  const alive=()=>run===demoRun&&slides[cur].dataset.demo;
+  const wait=ms=>new Promise((ok,no)=>setTimeout(()=>alive()?ok():no('stop'),ms));
+  try{
+    await new Promise(r=>{fr.addEventListener('load',r,{once:true});fr.src=fr.dataset.src+'?demo='+Date.now()});
+    const w=fr.contentWindow,d=w.document,$=s=>d.querySelector(s),E=s=>w.eval(s);
+    const center=el=>{const r=el.getBoundingClientRect();w.scrollBy(0,r.top-(w.innerHeight-r.height)/2)};
+    const tap=async(el,click)=>{if(!el)throw 'no-el';center(el);await wait(220);const r=el.getBoundingClientRect(),k=1.1;
+      tapEl.style.left=(r.left+r.width/2)*k+'px';tapEl.style.top=(r.top+r.height/2)*k+'px';tapEl.classList.remove('on');void tapEl.offsetWidth;tapEl.classList.add('on');await wait(300);if(click!==false)el.click()};
+    /* 화면이 바뀔 때까지 기다려요 (컴퓨터마다 애니메이션 속도가 달라서 시간 대신 화면을 봐요) */
+    const until=async(ok,max=6000)=>{const t=Date.now();while(!ok()){if(Date.now()-t>max)throw 'timeout';await wait(100)}};
+    await wait(400);
+    /* 1 책장에서 잔물결 노트 고르기 */
+    await tap($('.bk[data-peek="ripple"],.bk[data-open="ripple"]'));await wait(800);
+    if($('[data-openfrom="ripple"]')){await tap($('[data-openfrom="ripple"]'))}
+    await until(()=>$('[data-photo]')&&!d.querySelector('.opener:not(.out)'));await wait(300);
+    E("DB.entries=sampleEntries('ripple')"); /* 쌓인 겹이 보이도록 예시 기록을 먼저 깔아 둬요 */
+    /* 2 사진 한 장 → 날짜·바다 채우기 (시연용 바다 그림을 사진처럼 만들어 넣어요) */
+    const c=d.createElement('canvas');c.width=1200;c.height=900;const g=c.getContext('2d');
+    let gr=g.createLinearGradient(0,0,0,430);gr.addColorStop(0,'#9fd0ea');gr.addColorStop(1,'#e6f3f7');g.fillStyle=gr;g.fillRect(0,0,1200,430);
+    gr=g.createLinearGradient(0,430,0,760);gr.addColorStop(0,'#1f6a9a');gr.addColorStop(.6,'#2f9bbd');gr.addColorStop(1,'#7fd3d6');g.fillStyle=gr;g.fillRect(0,430,1200,330);
+    g.fillStyle='#eadfc8';g.beginPath();g.moveTo(0,760);for(let x=0;x<=1200;x+=40)g.lineTo(x,760+Math.sin(x/90)*14);g.lineTo(1200,900);g.lineTo(0,900);g.fill();
+    g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=5;for(let y=520;y<760;y+=48){g.beginPath();for(let x=0;x<=1200;x+=20)g.lineTo(x,y+Math.sin(x/60+y)*6);g.stroke()}
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));
+    await tap($('[data-photo]').closest('label')||$('[data-photo]').parentElement,false); /* 진짜로 누르면 파일 창이 열려서 누르는 표시만 해요 */
+    w.pickPhotos([new w.File([blob],'jeju-sea.jpg',{type:'image/jpeg',lastModified:Date.now()})]);
+    await until(()=>E('!!S.draft.photo'));await wait(300);
+    E("S.draft.sea='hyeopjae';render()");await wait(500);
+    /* 3 한 줄 쓰기 */
+    const line='물빛이 투명해서 한참 서 있었다.',tx=()=>$('#text');
+    center(tx());
+    for(let i=1;i<=line.length;i++){const t=tx();t.value=line.slice(0,i);t.oninput&&t.oninput();await wait(55)}
+    await wait(400);
+    await tap($('[data-save]'));await until(()=>$('button.mbtn[data-closemodal]'));await wait(1600); /* 공유 카드 */
+    await tap($('button.mbtn[data-closemodal]'));await until(()=>$('[data-tab="blue"]'));await wait(1600); /* 쌓인 겹 */
+    await tap($('[data-tab="blue"]'));await wait(2000); /* 나의 파랑 */
+    w.scrollTo({top:0});
+  }catch(e){if(e!=='stop')console.warn('자동 시연 멈춤',e)}
+  if(run===demoRun){demoBtn.disabled=false;demoBtn.textContent='다시 자동 시연'}
+}
+demoBtn.onclick=autoDemo;
+
+/* 녹화 영상이 있으면 (presentation/demo.mp4 또는 demo.mov) 버튼이 나타나요 */
+const vb=document.getElementById('demoVideo');
+(async()=>{for(const f of ['demo.mp4','demo.mov','demo.webm']){try{const r=await fetch(f,{method:'HEAD'});if(r.ok){vid.src=f;vb.hidden=false;break}}catch(_){}}})();
+vb.onclick=()=>{const showV=vid.hidden;vid.hidden=!showV;fr.hidden=showV;vb.textContent=showV?'웹으로 보기':'영상으로 보기';if(showV){vid.currentTime=0;vid.play()}else vid.pause()};
+
+/* 키보드 */
+function key(e){
+  const k=e.key;
+  if(['ArrowRight','PageDown',' ','Enter'].includes(k)){if(k===' '&&e.target.tagName==='BUTTON')return;e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0);else if(k==='End')go(N-1);
+  else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+  else if(k==='t'||k==='T')document.getElementById('hud').classList.toggle('on');
+  else if(k==='n'||k==='N')document.getElementById('notes').classList.toggle('on');
+  else if(k==='p'||k==='P')window.open(location.pathname+'?presenter=1#'+(cur+1),'parangPresenter','width=1200,height=760');
+  else if(k==='r'||k==='R'){localStorage.removeItem(T0);if(ch)ch.postMessage({reset:1});renderPV()}
+}
+addEventListener('keydown',key);
+let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+addEventListener('touchend',e=>{if(tx==null||slides[cur].dataset.demo)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));tx=null});
+
+/* 발표 도구 */
+function renderPV(){
+  const s=slides[cur],el=elapsed(),plan=planAt(cur);
+  document.getElementById('hudSlide').textContent=`${cur+1}/${N} ${s.dataset.title}`;
+  const ht=document.getElementById('hudTime');ht.textContent=`${mmss(el)} / ${mmss(TOTAL)} (여기까지 ${mmss(plan)})`;ht.className=el>plan?'over':'';
+  if(!presenter)return;
+  document.getElementById('pvNow').textContent=`${cur+1} / ${N} · ${s.dataset.title} · ${s.dataset.t}초`;
+  document.getElementById('pvScript').innerHTML=s.dataset.note||'';
+  const c=document.getElementById('pvClock');c.innerHTML=`${mmss(el)}<small>여기까지 ${mmss(plan)} · 전체 ${mmss(TOTAL)}</small>`;c.classList.toggle('over',el>plan);
+  document.getElementById('pvNext2').textContent=cur<N-1?`다음 → ${slides[cur+1].dataset.title}`:'마지막 쪽이에요';
+  document.getElementById('pvPlan').innerHTML=slides.map((x,k)=>`<div class="${k===cur?'cur':''}">${k+1}. ${x.dataset.title} · ${x.dataset.t}초</div>`).join('');
+}
+setInterval(renderPV,500);
+if(presenter){document.body.classList.add('presenter');
+  document.getElementById('pvPrev').onclick=()=>go(cur-1);document.getElementById('pvNext').onclick=()=>go(cur+1);
+  document.getElementById('pvReset').onclick=()=>{localStorage.removeItem(T0);if(ch)ch.postMessage({reset:1});renderPV()};}
+else{const h=document.getElementById('help');h.classList.add('on');setTimeout(()=>h.classList.remove('on'),4000)}
+
+go(Math.max(0,(parseInt(location.hash.slice(1))||1)-1),'init');
+})();
+</script>
+</body>
+</html>
